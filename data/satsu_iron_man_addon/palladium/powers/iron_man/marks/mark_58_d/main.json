@@ -1,7 +1,7 @@
 {
   "name": { "translate": "ability.title.satsu.mark.58_d" },
   "allow_bar_shrinking": true,
-  "ability_bar_texture": "#satsu_iron_man_addon:armor_hud/ability_bar",
+  "ability_bar_texture": "#satsu_iron_man_addon:iron_man/armor_hud/ability_bar_dark_tech",
   "background": "satsu_iron_man_addon:textures/block/d52_crafting_table_top.png",
   "icon": "satsu_iron_man_addon:textures/gui/armors/armadura_completa/mark_head_icon_58_d.png",
   "gui_display_type": "tree",
@@ -896,9 +896,6 @@
             "property": "satsu_iron_man_addon_nano_water_movement",
             "comparator": "equals",
             "compare_to": "on"
-          },
-          {
-            "type": "palladium:is_under_water"
           },
           {
             "type": "palladium:ability_unlocked",
@@ -4267,12 +4264,22 @@
       "conditions": {
         "enabling": [
           {
-            "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
-            "nbtKey": "right_repulsor_heat",
-            "min": 1000,
-            "max": 25555555555555,
-            "mode": "range"
+            "type": "palladium:or",
+            "conditions": [
+              {
+                "type": "satsu_iron_man_addon:slot_nbt_range_check",
+                "slot": "chest",
+                "nbtKey": "right_repulsor_heat",
+                "min": 1000,
+                "max": 25555555555555,
+                "mode": "range"
+              },
+              {
+                "type": "palladium:ability_enabled",
+                "power": "null",
+                "ability": "refresh_heat"
+              }
+            ]
           }
         ]
       }
@@ -4287,12 +4294,22 @@
       "conditions": {
         "enabling": [
           {
-            "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
-            "nbtKey": "left_repulsor_heat",
-            "min": 1000,
-            "max": 25555555555555,
-            "mode": "range"
+            "type": "palladium:or",
+            "conditions": [
+              {
+                "type": "satsu_iron_man_addon:slot_nbt_range_check",
+                "slot": "chest",
+                "nbtKey": "left_repulsor_heat",
+                "min": 1000,
+                "max": 25555555555555,
+                "mode": "range"
+              },
+              {
+                "type": "palladium:ability_enabled",
+                "power": "null",
+                "ability": "refresh_heat"
+              }
+            ]
           }
         ]
       }
@@ -4398,6 +4415,94 @@
                 "type": "palladium:ability_enabled",
                 "ability": "no-list:aim_off_arm"
               },
+              {
+                "type": "satsu_iron_man_addon:slot_nbt_check",
+                "slot": "chest",
+                "nbtKey": "left_repulsor_heat_not_use",
+                "mode": "exists"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "remove_reroute_right_repulsor_heat": {
+      "type": "satsu_iron_man_addon:nbt_modifier",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "slot": "chest",
+      "nbtKey": "right_repulsor_heat",
+      "adjustment_type": "subtract",
+      "adjustment_amount": 9,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:string_property",
+            "property": "satsu_iron_man_addon_repulser_strenght",
+            "comparator": "equals",
+            "compare_to": "stronger"
+          },
+          {
+            "type": "satsu_iron_man_addon:slot_nbt_range_check",
+            "slot": "chest",
+            "nbtKey": "right_repulsor_heat",
+            "min": 25,
+            "max": 25555555555555,
+            "mode": "range"
+          },
+          {
+            "type": "palladium:string_property",
+            "property": "satsu_iron_man_addon_armor_activated",
+            "comparator": "equals",
+            "compare_to": "on"
+          },
+          {
+            "type": "palladium:not",
+            "conditions": [
+              {
+                "type": "satsu_iron_man_addon:slot_nbt_check",
+                "slot": "chest",
+                "nbtKey": "right_repulsor_heat_not_use",
+                "mode": "exists"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "remove_reroute_left_repulsor_heat": {
+      "type": "satsu_iron_man_addon:nbt_modifier",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "slot": "chest",
+      "nbtKey": "left_repulsor_heat",
+      "adjustment_type": "subtract",
+      "adjustment_amount": 9,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:string_property",
+            "property": "satsu_iron_man_addon_repulser_strenght",
+            "comparator": "equals",
+            "compare_to": "stronger"
+          },
+          {
+            "type": "satsu_iron_man_addon:slot_nbt_range_check",
+            "slot": "chest",
+            "nbtKey": "left_repulsor_heat",
+            "min": 25,
+            "max": 25555555555555,
+            "mode": "range"
+          },
+          {
+            "type": "palladium:string_property",
+            "property": "satsu_iron_man_addon_armor_activated",
+            "comparator": "equals",
+            "compare_to": "on"
+          },
+          {
+            "type": "palladium:not",
+            "conditions": [
               {
                 "type": "satsu_iron_man_addon:slot_nbt_check",
                 "slot": "chest",
@@ -4515,6 +4620,180 @@
         ]
       }
     },
+    "refresh_heat": {
+      "type": "palladium:dummy",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "satsu_iron_man_addon:pdata_boolean",
+            "data": "satsu_iron_man_addon.refresh_heat_pressed",
+            "value": true
+          },
+          {
+            "type": "palladium:or",
+            "conditions": [
+              {
+                "type": "satsu_iron_man_addon:slot_nbt_range_check",
+                "slot": "chest",
+                "nbtKey": "right_repulsor_heat",
+                "min": 500,
+                "max": 25555555555555,
+                "mode": "range"
+              },
+              {
+                "type": "satsu_iron_man_addon:slot_nbt_range_check",
+                "slot": "chest",
+                "nbtKey": "left_repulsor_heat",
+                "min": 500,
+                "max": 25555555555555,
+                "mode": "range"
+              }
+            ]
+          },
+          {
+            "type": "palladium:not",
+            "conditions": [
+              {
+                "type": "palladium:or",
+                "conditions": [
+                  {
+                    "type": "satsu_iron_man_addon:slot_nbt_check",
+                    "slot": "chest",
+                    "nbtKey": "right_repulsor_heat_not_use",
+                    "mode": "exists"
+                  },
+                  {
+                    "type": "satsu_iron_man_addon:slot_nbt_check",
+                    "slot": "chest",
+                    "nbtKey": "left_repulsor_heat_not_use",
+                    "mode": "exists"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "set_refresh_repulsors": {
+      "type": "satsu_iron_man_addon:item_nbt_modifier",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "slot": "chest",
+      "nbtKey": "refresh_repulsors",
+      "nbtValue": "true",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:ability_enabled",
+            "power": "null",
+            "ability": "refresh_heat"
+          }
+        ]
+      }
+    },
+    "refresh_heat.right_repulsor": {
+      "type": "satsu_iron_man_addon:nbt_modifier",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "slot": "chest",
+      "nbtKey": "right_repulsor_heat",
+      "adjustment_type": "subtract",
+      "adjustment_amount": 25,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "satsu_iron_man_addon:slot_nbt_range_check",
+            "slot": "chest",
+            "nbtKey": "right_repulsor_heat",
+            "min": 1,
+            "max": 25555555555555,
+            "mode": "range"
+          },
+          {
+            "type": "satsu_iron_man_addon:slot_nbt_check",
+            "slot": "chest",
+            "nbtKey": "refresh_repulsors",
+            "mode": "exists"
+          },
+          {
+            "type": "satsu_iron_man_addon:slot_nbt_check",
+            "slot": "chest",
+            "nbtKey": "right_repulsor_heat_not_use",
+            "mode": "exists"
+          }
+        ]
+      }
+    },
+    "refresh_heat.left_repulsor": {
+      "type": "satsu_iron_man_addon:nbt_modifier",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "slot": "chest",
+      "nbtKey": "left_repulsor_heat",
+      "adjustment_type": "subtract",
+      "adjustment_amount": 25,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "satsu_iron_man_addon:slot_nbt_range_check",
+            "slot": "chest",
+            "nbtKey": "left_repulsor_heat",
+            "min": 1,
+            "max": 25555555555555,
+            "mode": "range"
+          },
+          {
+            "type": "satsu_iron_man_addon:slot_nbt_check",
+            "slot": "chest",
+            "nbtKey": "refresh_repulsors",
+            "mode": "exists"
+          },
+          {
+            "type": "satsu_iron_man_addon:slot_nbt_check",
+            "slot": "chest",
+            "nbtKey": "left_repulsor_heat_not_use",
+            "mode": "exists"
+          }
+        ]
+      }
+    },
+    "remove_refresh_repulsors": {
+      "type": "satsu_iron_man_addon:item_nbt_modifier",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "slot": "chest",
+      "nbtKey": "refresh_repulsors",
+      "nbtValue": "remove",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "satsu_iron_man_addon:slot_nbt_check",
+            "slot": "chest",
+            "nbtKey": "refresh_repulsors",
+            "mode": "exists"
+          },
+          {
+            "type": "satsu_iron_man_addon:slot_nbt_range_check",
+            "slot": "chest",
+            "nbtKey": "right_repulsor_heat",
+            "min": -25555555555555,
+            "max": 0,
+            "mode": "range"
+          },
+          {
+            "type": "satsu_iron_man_addon:slot_nbt_range_check",
+            "slot": "chest",
+            "nbtKey": "left_repulsor_heat",
+            "min": -25555555555555,
+            "max": 0,
+            "mode": "range"
+          }
+        ]
+      }
+    },
     "heat_right_particle": {
       "type": "palladium:particles",
       "hidden": true,
@@ -4523,6 +4802,12 @@
       "particle_type": "minecraft:cloud",
       "conditions": {
         "enabling": [
+          {
+            "type": "palladium:string_property",
+            "property": "satsu_iron_man_addon_armor_activated",
+            "comparator": "equals",
+            "compare_to": "on"
+          },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
             "slot": "chest",
@@ -4553,6 +4838,12 @@
       "particle_type": "minecraft:cloud",
       "conditions": {
         "enabling": [
+          {
+            "type": "palladium:string_property",
+            "property": "satsu_iron_man_addon_armor_activated",
+            "comparator": "equals",
+            "compare_to": "on"
+          },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
             "slot": "chest",
@@ -4599,6 +4890,35 @@
                 "ability": "heat_left_particle"
               }
             ]
+          }
+        ]
+      }
+    },
+    "cooldown_already.play_sound": {
+      "type": "palladium:play_sound",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "sound": "minecraft:ui.button.click",
+      "volume": 1,
+      "pitch": 1,
+      "looping": false,
+      "play_self": true,
+      "play_others": false,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:string_property",
+            "property": "satsu_iron_man_addon_armor_activated",
+            "comparator": "equals",
+            "compare_to": "on"
+          },
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "remove_right_repulsor_heat_not_use"
+          },
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "remove_left_repulsor_heat_not_use"
           }
         ]
       }
@@ -7616,6 +7936,55 @@
                 "max": 13
               }
             ]
+          }
+        ]
+      }
+    },
+    "Through_walls": {
+      "type": "palladium:intangibility",
+      "icon": "satsu_iron_man_addon:textures/gui/armors/abilities/intangibility.png",
+      "title": { "translate": "ability.title.satsu.intangibility" },
+      "description": { "translate": "description.satsu.intangibility" },
+      "hidden": false,
+      "hidden_in_bar": false,
+      "list_index": 13,
+      "gui_position": [-1, -4],
+      "vertical": false,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:toggle",
+            "cooldown": 0,
+            "key_type": "key_bind",
+            "needs_empty_hand": false,
+            "allow_scrolling_when_crouching": true
+          }
+        ],
+        "unlocking": [
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "armor"
+          },
+          {
+            "type": "satsu_iron_man_addon:slot_nbt_range_check",
+            "slot": "chest",
+            "nbtKey": "Energy",
+            "min": 1,
+            "max": 2147483647
+          },
+          {
+            "type": "palladium:not",
+            "conditions": []
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "armor"
+          },
+          {
+            "type": "palladium:string_property",
+            "property": "satsu_iron_man_addon_armor_activated",
+            "comparator": "equals",
+            "compare_to": "on"
           }
         ]
       }
