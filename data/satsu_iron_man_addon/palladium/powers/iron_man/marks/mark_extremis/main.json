@@ -1,5 +1,5 @@
 {
-  "name": { "translate": "ability.title.satsu.mark.extremis" },
+  "name": { "translate": "ability.title.satsu.mark_extremis" },
   "allow_bar_shrinking": true,
   "ability_bar_texture": "#satsu_iron_man_addon:armor_hud/ability_bar",
   "background": "satsu_iron_man_addon:textures/block/crafting_table_top.png",
@@ -178,8 +178,8 @@
     "armor": {
       "type": "palladium:dummy",
       "icon": "#satsu_iron_man_addon:armor_icon_ability",
-      "title": { "translate": "ability.title.satsu.mark.extremis" },
-      "description": { "translate": "description.iron.man.mark.extremis" },
+      "title": { "translate": "ability.title.satsu.mark_extremis" },
+      "description": { "translate": "description.iron.man.mark_extremis" },
       "hidden": false,
       "hidden_in_bar": true,
       "gui_position": [0, 0],
@@ -694,7 +694,7 @@
         "enabling": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -941,7 +941,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -1150,7 +1150,7 @@
       "type": "satsu_iron_man_addon:item_nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Flight_velocity",
       "nbtValue": "0",
       "conditions": {
@@ -1161,7 +1161,7 @@
             "conditions": [
               {
                 "type": "satsu_iron_man_addon:slot_nbt_range_check",
-                "slot": "chest",
+                "slot": "curios:tecnology_armor",
                 "nbtKey": "Flight_velocity",
                 "min": -2147483647,
                 "max": 2147483647
@@ -1175,7 +1175,7 @@
       "type": "satsu_iron_man_addon:item_nbt_property_sync",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Flight_velocity",
       "propertyKey": "satsu_iron_man_flight_speed_choose",
       "syncMode": "nbt",
@@ -1794,7 +1794,7 @@
         "enabling": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -2677,10 +2677,11 @@
         ]
       }
     },
-    "lock": {
-      "type": "palladium:lock_armor",
+    "curse_of_binding_modifier": {
+      "type": "satsu_iron_man_addon:curse_of_binding_modifier",
       "hidden": true,
       "hidden_in_bar": true,
+      "slot": "curios:tecnology_armor",
       "conditions": {
         "enabling": [
           {
@@ -2704,7 +2705,7 @@
       "type": "palladium:restrict_slots",
       "hidden": true,
       "hidden_in_bar": true,
-      "slots": ["feet", "legs", "head", "curios:back"],
+      "slots": ["chest","feet", "legs", "head", "curios:back"],
       "conditions": {
         "enabling": [
           {
@@ -4163,7 +4164,7 @@
       "name": "satsu_iron_man_addon_flame_color",
       "test_value": "ffd5a0"
     },
-    "set.scoreboard.armor.mark.extremis": {
+    "set.scoreboard.armor.mark_extremis": {
       "type": "palladium:command",
       "hidden": true,
       "hidden_in_bar": true,
@@ -4709,6 +4710,23 @@
         ]
       }
     },
+    "mask.on.animation_timer": {
+      "type": "palladium:animation_timer",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "start_value": 0,
+      "max_value": 1,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:integer_property",
+            "property": "satsu_mask_value",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
+    },
     "mask.up.animation_timer": {
       "type": "palladium:animation_timer",
       "hidden": true,
@@ -4736,6 +4754,13 @@
       "conditions": {
         "enabling": [
           {
+            "type": "palladium:ability_integer_property",
+            "ability": "head_animation",
+            "property": "value",
+            "min": 19,
+            "max": 19
+          },
+          {
             "type": "palladium:integer_property",
             "property": "satsu_mask_value",
             "min": 0,
@@ -4761,14 +4786,34 @@
       "conditions": {
         "enabling": [
           {
-            "type": "palladium:integer_property",
-            "property": "satsu_mask_value",
-            "min": 1,
-            "max": 1
-          },
-          {
-            "type": "palladium:ability_enabled",
-            "ability": "mask_activate"
+            "type": "palladium:or",
+            "conditions": [
+              {
+                "type": "palladium:and",
+                "conditions": [
+                  {
+                    "type": "palladium:ability_integer_property",
+                    "ability": "head_animation",
+                    "property": "value",
+                    "min": 19,
+                    "max": 19
+                  },
+                  {
+                    "type": "palladium:integer_property",
+                    "property": "satsu_mask_value",
+                    "min": 1,
+                    "max": 1
+                  },
+                  {
+                    "type": "palladium:ability_integer_property",
+                    "ability": "mask.on.animation_timer",
+                    "property": "value",
+                    "min": 1,
+                    "max": 1
+                  }
+                ]
+              }
+            ]
           }
         ]
       }
@@ -4785,6 +4830,13 @@
       "play_others": false,
       "conditions": {
         "enabling": [
+          {
+            "type": "palladium:ability_integer_property",
+            "ability": "head_animation",
+            "property": "value",
+            "min": 19,
+            "max": 19
+          },
           {
             "type": "palladium:integer_property",
             "property": "satsu_animation_armor",
@@ -4811,6 +4863,13 @@
       "play_others": false,
       "conditions": {
         "enabling": [
+          {
+            "type": "palladium:ability_integer_property",
+            "ability": "head_animation",
+            "property": "value",
+            "min": 19,
+            "max": 19
+          },
           {
             "type": "palladium:integer_property",
             "property": "satsu_animation_armor",
@@ -5000,7 +5059,7 @@
         "unlocking": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -5486,7 +5545,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -5632,7 +5691,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -5741,7 +5800,7 @@
         "unlocking": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -5859,7 +5918,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -5977,7 +6036,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -6125,7 +6184,7 @@
         "unlocking": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -6173,7 +6232,7 @@
                   },
                   {
                     "type": "satsu_iron_man_addon:slot_nbt_check",
-                    "slot": "chest",
+                    "slot": "curios:tecnology_armor",
                     "nbtKey": "right_repulsor_heat_not_use",
                     "mode": "exists"
                   },
@@ -6215,7 +6274,7 @@
         "unlocking": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -6269,7 +6328,7 @@
                   },
                   {
                     "type": "satsu_iron_man_addon:slot_nbt_check",
-                    "slot": "chest",
+                    "slot": "curios:tecnology_armor",
                     "nbtKey": "left_repulsor_heat_not_use",
                     "mode": "exists"
                   },
@@ -6337,7 +6396,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -6405,7 +6464,7 @@
         "unlocking": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -6456,7 +6515,7 @@
         "unlocking": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -6506,7 +6565,7 @@
         "unlocking": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -6564,7 +6623,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Energy",
       "adjustment_type": "subtract",
       "adjustment_amount": 10,
@@ -6600,7 +6659,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Energy",
       "adjustment_type": "subtract",
       "adjustment_amount": 20,
@@ -6636,7 +6695,7 @@
       "type": "satsu_iron_man_addon:item_nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "right_repulsor_heat",
       "nbtValue": "0",
       "conditions": {
@@ -6646,7 +6705,7 @@
             "conditions": [
               {
                 "type": "satsu_iron_man_addon:slot_nbt_check",
-                "slot": "chest",
+                "slot": "curios:tecnology_armor",
                 "nbtKey": "right_repulsor_heat",
                 "nbtValue": "0",
                 "mode": "exists"
@@ -6660,7 +6719,7 @@
       "type": "satsu_iron_man_addon:item_nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "left_repulsor_heat",
       "nbtValue": "0",
       "conditions": {
@@ -6670,7 +6729,7 @@
             "conditions": [
               {
                 "type": "satsu_iron_man_addon:slot_nbt_check",
-                "slot": "chest",
+                "slot": "curios:tecnology_armor",
                 "nbtKey": "left_repulsor_heat",
                 "nbtValue": "0",
                 "mode": "exists"
@@ -6684,7 +6743,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "right_repulsor_heat",
       "adjustment_type": "add",
       "adjustment_amount": 200,
@@ -6708,7 +6767,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "left_repulsor_heat",
       "adjustment_type": "add",
       "adjustment_amount": 200,
@@ -6732,7 +6791,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "right_repulsor_heat",
       "adjustment_type": "add",
       "adjustment_amount": 7,
@@ -6754,7 +6813,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "left_repulsor_heat",
       "adjustment_type": "add",
       "adjustment_amount": 7,
@@ -6776,7 +6835,7 @@
       "type": "satsu_iron_man_addon:item_nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "right_repulsor_heat_not_use",
       "nbtValue": "true",
       "conditions": {
@@ -6786,7 +6845,7 @@
             "conditions": [
               {
                 "type": "satsu_iron_man_addon:slot_nbt_range_check",
-                "slot": "chest",
+                "slot": "curios:tecnology_armor",
                 "nbtKey": "right_repulsor_heat",
                 "min": 1000,
                 "max": 25555555555555,
@@ -6794,7 +6853,6 @@
               },
               {
                 "type": "palladium:ability_enabled",
-                "power": "null",
                 "ability": "refresh_heat"
               }
             ]
@@ -6806,7 +6864,7 @@
       "type": "satsu_iron_man_addon:item_nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "left_repulsor_heat_not_use",
       "nbtValue": "true",
       "conditions": {
@@ -6816,7 +6874,7 @@
             "conditions": [
               {
                 "type": "satsu_iron_man_addon:slot_nbt_range_check",
-                "slot": "chest",
+                "slot": "curios:tecnology_armor",
                 "nbtKey": "left_repulsor_heat",
                 "min": 1000,
                 "max": 25555555555555,
@@ -6824,7 +6882,6 @@
               },
               {
                 "type": "palladium:ability_enabled",
-                "power": "null",
                 "ability": "refresh_heat"
               }
             ]
@@ -6864,7 +6921,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "right_repulsor_heat",
       "adjustment_type": "subtract",
       "adjustment_amount": 25,
@@ -6872,7 +6929,7 @@
         "enabling": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "right_repulsor_heat",
             "min": 25,
             "max": 25555555555555,
@@ -6893,7 +6950,7 @@
               },
               {
                 "type": "satsu_iron_man_addon:slot_nbt_check",
-                "slot": "chest",
+                "slot": "curios:tecnology_armor",
                 "nbtKey": "right_repulsor_heat_not_use",
                 "mode": "exists"
               }
@@ -6906,7 +6963,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "left_repulsor_heat",
       "adjustment_type": "subtract",
       "adjustment_amount": 25,
@@ -6914,7 +6971,7 @@
         "enabling": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "left_repulsor_heat",
             "min": 25,
             "max": 25555555555555,
@@ -6935,7 +6992,7 @@
               },
               {
                 "type": "satsu_iron_man_addon:slot_nbt_check",
-                "slot": "chest",
+                "slot": "curios:tecnology_armor",
                 "nbtKey": "left_repulsor_heat_not_use",
                 "mode": "exists"
               }
@@ -6948,7 +7005,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "right_repulsor_heat",
       "adjustment_type": "subtract",
       "adjustment_amount": 9,
@@ -6962,7 +7019,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "right_repulsor_heat",
             "min": 25,
             "max": 25555555555555,
@@ -6979,7 +7036,7 @@
             "conditions": [
               {
                 "type": "satsu_iron_man_addon:slot_nbt_check",
-                "slot": "chest",
+                "slot": "curios:tecnology_armor",
                 "nbtKey": "right_repulsor_heat_not_use",
                 "mode": "exists"
               }
@@ -6992,7 +7049,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "left_repulsor_heat",
       "adjustment_type": "subtract",
       "adjustment_amount": 9,
@@ -7006,7 +7063,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "left_repulsor_heat",
             "min": 25,
             "max": 25555555555555,
@@ -7023,7 +7080,7 @@
             "conditions": [
               {
                 "type": "satsu_iron_man_addon:slot_nbt_check",
-                "slot": "chest",
+                "slot": "curios:tecnology_armor",
                 "nbtKey": "left_repulsor_heat_not_use",
                 "mode": "exists"
               }
@@ -7036,7 +7093,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "right_repulsor_heat",
       "adjustment_type": "subtract",
       "adjustment_amount": 8,
@@ -7044,7 +7101,7 @@
         "enabling": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "right_repulsor_heat",
             "min": 1,
             "max": 25555555555555,
@@ -7058,7 +7115,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "right_repulsor_heat_not_use",
             "mode": "exists"
           }
@@ -7069,7 +7126,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "left_repulsor_heat",
       "adjustment_type": "subtract",
       "adjustment_amount": 8,
@@ -7077,7 +7134,7 @@
         "enabling": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "left_repulsor_heat",
             "min": 1,
             "max": 25555555555555,
@@ -7091,7 +7148,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "left_repulsor_heat_not_use",
             "mode": "exists"
           }
@@ -7102,14 +7159,14 @@
       "type": "satsu_iron_man_addon:item_nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "right_repulsor_heat_not_use",
       "nbtValue": "remove",
       "conditions": {
         "enabling": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "right_repulsor_heat",
             "min": -25555555555555,
             "max": 0,
@@ -7122,14 +7179,14 @@
       "type": "satsu_iron_man_addon:item_nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "left_repulsor_heat_not_use",
       "nbtValue": "remove",
       "conditions": {
         "enabling": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "left_repulsor_heat",
             "min": -25555555555555,
             "max": 0,
@@ -7154,7 +7211,7 @@
             "conditions": [
               {
                 "type": "satsu_iron_man_addon:slot_nbt_range_check",
-                "slot": "chest",
+                "slot": "curios:tecnology_armor",
                 "nbtKey": "right_repulsor_heat",
                 "min": 500,
                 "max": 25555555555555,
@@ -7162,7 +7219,7 @@
               },
               {
                 "type": "satsu_iron_man_addon:slot_nbt_range_check",
-                "slot": "chest",
+                "slot": "curios:tecnology_armor",
                 "nbtKey": "left_repulsor_heat",
                 "min": 500,
                 "max": 25555555555555,
@@ -7178,13 +7235,13 @@
                 "conditions": [
                   {
                     "type": "satsu_iron_man_addon:slot_nbt_check",
-                    "slot": "chest",
+                    "slot": "curios:tecnology_armor",
                     "nbtKey": "right_repulsor_heat_not_use",
                     "mode": "exists"
                   },
                   {
                     "type": "satsu_iron_man_addon:slot_nbt_check",
-                    "slot": "chest",
+                    "slot": "curios:tecnology_armor",
                     "nbtKey": "left_repulsor_heat_not_use",
                     "mode": "exists"
                   }
@@ -7199,7 +7256,7 @@
       "type": "satsu_iron_man_addon:item_nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "refresh_repulsors",
       "nbtValue": "true",
       "conditions": {
@@ -7216,7 +7273,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "right_repulsor_heat",
       "adjustment_type": "subtract",
       "adjustment_amount": 25,
@@ -7224,7 +7281,7 @@
         "enabling": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "right_repulsor_heat",
             "min": 1,
             "max": 25555555555555,
@@ -7232,13 +7289,13 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "refresh_repulsors",
             "mode": "exists"
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "right_repulsor_heat_not_use",
             "mode": "exists"
           }
@@ -7249,7 +7306,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "left_repulsor_heat",
       "adjustment_type": "subtract",
       "adjustment_amount": 25,
@@ -7257,7 +7314,7 @@
         "enabling": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "left_repulsor_heat",
             "min": 1,
             "max": 25555555555555,
@@ -7265,13 +7322,13 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "refresh_repulsors",
             "mode": "exists"
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "left_repulsor_heat_not_use",
             "mode": "exists"
           }
@@ -7282,20 +7339,20 @@
       "type": "satsu_iron_man_addon:item_nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "refresh_repulsors",
       "nbtValue": "remove",
       "conditions": {
         "enabling": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "refresh_repulsors",
             "mode": "exists"
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "right_repulsor_heat",
             "min": -25555555555555,
             "max": 0,
@@ -7303,7 +7360,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "left_repulsor_heat",
             "min": -25555555555555,
             "max": 0,
@@ -7328,7 +7385,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "right_repulsor_heat",
             "min": 500,
             "max": 25555555555555,
@@ -7339,7 +7396,7 @@
             "conditions": [
               {
                 "type": "satsu_iron_man_addon:slot_nbt_check",
-                "slot": "chest",
+                "slot": "curios:tecnology_armor",
                 "nbtKey": "right_repulsor_heat_not_use",
                 "mode": "exists"
               }
@@ -7364,7 +7421,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "left_repulsor_heat",
             "min": 500,
             "max": 25555555555555,
@@ -7375,7 +7432,7 @@
             "conditions": [
               {
                 "type": "satsu_iron_man_addon:slot_nbt_check",
-                "slot": "chest",
+                "slot": "curios:tecnology_armor",
                 "nbtKey": "left_repulsor_heat_not_use",
                 "mode": "exists"
               }
@@ -7388,9 +7445,9 @@
       "type": "palladium:play_sound",
       "hidden": true,
       "hidden_in_bar": true,
-      "sound": "block.conduit.deactivate",
+      "sound": "minecraft:ui.button.click",
       "volume": 10,
-      "pitch": 2,
+      "pitch": 1,
       "looping": false,
       "play_self": true,
       "play_others": false,
@@ -7472,7 +7529,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -7553,7 +7610,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -7597,7 +7654,7 @@
         "unlocking": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -7645,7 +7702,7 @@
                 "conditions": [
                   {
                     "type": "satsu_iron_man_addon:slot_nbt_check",
-                    "slot": "chest",
+                    "slot": "curios:tecnology_armor",
                     "nbtKey": "right_repulsor_heat_not_use",
                     "mode": "exists"
                   },
@@ -7677,7 +7734,7 @@
         "unlocking": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -7731,7 +7788,7 @@
                 "conditions": [
                   {
                     "type": "satsu_iron_man_addon:slot_nbt_check",
-                    "slot": "chest",
+                    "slot": "curios:tecnology_armor",
                     "nbtKey": "left_repulsor_heat_not_use",
                     "mode": "exists"
                   },
@@ -7750,7 +7807,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Energy",
       "adjustment_type": "subtract",
       "adjustment_amount": 3,
@@ -7787,7 +7844,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Energy",
       "adjustment_type": "subtract",
       "adjustment_amount": 6,
@@ -7819,7 +7876,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Energy",
       "adjustment_type": "subtract",
       "adjustment_amount": 9,
@@ -8029,7 +8086,7 @@
         "unlocking": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -8106,7 +8163,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -8128,7 +8185,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Flight_velocity",
       "adjustment_type": "add",
       "adjustment_amount": 2,
@@ -8142,7 +8199,7 @@
         "unlocking": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -8171,7 +8228,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Flight_velocity",
       "adjustment_type": "subtract",
       "adjustment_amount": 2,
@@ -8185,7 +8242,7 @@
         "unlocking": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -8214,7 +8271,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Flight_velocity",
       "adjustment_type": "set",
       "adjustment_amount": 232,
@@ -8232,7 +8289,7 @@
         "unlocking": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -8265,7 +8322,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Flight_velocity",
       "adjustment_type": "set",
       "adjustment_amount": 0,
@@ -8283,7 +8340,7 @@
         "unlocking": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -8350,7 +8407,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -8460,7 +8517,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -8606,7 +8663,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -9703,7 +9760,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Energy",
       "adjustment_type": "subtract",
       "adjustment_amount": 12,
@@ -9736,7 +9793,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Energy",
       "adjustment_type": "subtract",
       "adjustment_amount": 15,
@@ -9757,7 +9814,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Energy",
       "adjustment_type": "subtract",
       "adjustment_amount": 20,
@@ -9860,7 +9917,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Energy",
       "adjustment_type": "subtract",
       "adjustment_amount": 1,
@@ -9868,7 +9925,7 @@
         "enabling": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 2147483647
@@ -9905,7 +9962,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Energy",
       "adjustment_type": "subtract",
       "adjustment_amount": 4,
@@ -9936,7 +9993,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Energy",
       "adjustment_type": "subtract",
       "adjustment_amount": 8,
@@ -9962,7 +10019,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Energy",
       "adjustment_type": "subtract",
       "adjustment_amount": 16,
@@ -10030,7 +10087,7 @@
         "enabling": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 1,
             "max": 800
@@ -10049,7 +10106,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Energy",
       "adjustment_type": "add",
       "adjustment_amount": 27,
@@ -10088,7 +10145,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": -2147483647,
             "max": 90001
@@ -10101,7 +10158,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Energy",
       "adjustment_type": "add",
       "adjustment_amount": 50,
@@ -10121,7 +10178,7 @@
           },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": -2147483647,
             "max": 90001
@@ -10151,7 +10208,7 @@
       "type": "satsu_iron_man_addon:nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "Energy",
       "adjustment_type": "set",
       "adjustment_amount": 90000,
@@ -10159,7 +10216,7 @@
         "enabling": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 90001,
             "max": 2147483647
@@ -10179,7 +10236,7 @@
         "enabling": [
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "chest",
+            "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
             "min": 0,
             "max": 2147483647
@@ -10192,7 +10249,7 @@
       "type": "satsu_iron_man_addon:item_nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "main_color",
       "nbtValue": "0xdd1c18",
       "conditions": {
@@ -10202,7 +10259,7 @@
             "conditions": [
               {
                 "type": "satsu_iron_man_addon:slot_nbt_check",
-                "slot": "chest",
+                "slot": "curios:tecnology_armor",
                 "nbtKey": "main_color",
                 "mode": "exists"
               }
@@ -10216,7 +10273,7 @@
       "type": "satsu_iron_man_addon:item_nbt_property_sync",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "main_color",
       "propertyKey": "satsu_iron_man_addon.PrimaryColour",
       "syncMode": "nbt",
@@ -10229,9 +10286,9 @@
       "type": "satsu_iron_man_addon:item_nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "secondary_color",
-      "nbtValue": "0xffe867",
+      "nbtValue": "0xffee90",
       "conditions": {
         "enabling": [
           {
@@ -10239,7 +10296,7 @@
             "conditions": [
               {
                 "type": "satsu_iron_man_addon:slot_nbt_check",
-                "slot": "chest",
+                "slot": "curios:tecnology_armor",
                 "nbtKey": "secondary_color",
                 "mode": "exists"
               }
@@ -10253,7 +10310,7 @@
       "type": "satsu_iron_man_addon:item_nbt_property_sync",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "secondary_color",
       "propertyKey": "satsu_iron_man_addon.SecondaryColour",
       "syncMode": "nbt",
@@ -10266,7 +10323,7 @@
       "type": "satsu_iron_man_addon:item_nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "thirty_color",
       "nbtValue": "0x1f1f1f",
       "conditions": {
@@ -10276,7 +10333,7 @@
             "conditions": [
               {
                 "type": "satsu_iron_man_addon:slot_nbt_check",
-                "slot": "chest",
+                "slot": "curios:tecnology_armor",
                 "nbtKey": "thirty_color",
                 "mode": "exists"
               }
@@ -10290,7 +10347,7 @@
       "type": "satsu_iron_man_addon:item_nbt_property_sync",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "thirty_color",
       "propertyKey": "satsu_iron_man_addon.TertiaryColour",
       "syncMode": "nbt",
@@ -10303,7 +10360,7 @@
       "type": "satsu_iron_man_addon:item_nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "beam_core_color",
       "nbtValue": "0xc9fff1",
       "conditions": {
@@ -10313,7 +10370,7 @@
             "conditions": [
               {
                 "type": "satsu_iron_man_addon:slot_nbt_check",
-                "slot": "chest",
+                "slot": "curios:tecnology_armor",
                 "nbtKey": "beam_core_color",
                 "mode": "exists"
               }
@@ -10327,7 +10384,7 @@
       "type": "satsu_iron_man_addon:item_nbt_property_sync",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "beam_core_color",
       "propertyKey": "satsu_iron_man_addon_beam_core_color",
       "syncMode": "nbt",
@@ -10340,7 +10397,7 @@
       "type": "satsu_iron_man_addon:item_nbt_modifier",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "beam_glow_color",
       "nbtValue": "0x3ab2d7",
       "conditions": {
@@ -10350,7 +10407,7 @@
             "conditions": [
               {
                 "type": "satsu_iron_man_addon:slot_nbt_check",
-                "slot": "chest",
+                "slot": "curios:tecnology_armor",
                 "nbtKey": "beam_glow_color",
                 "mode": "exists"
               }
@@ -10364,7 +10421,7 @@
       "type": "satsu_iron_man_addon:item_nbt_property_sync",
       "hidden": true,
       "hidden_in_bar": true,
-      "slot": "chest",
+      "slot": "curios:tecnology_armor",
       "nbtKey": "beam_glow_color",
       "propertyKey": "satsu_iron_man_addon_beam_glow_color",
       "syncMode": "nbt",
