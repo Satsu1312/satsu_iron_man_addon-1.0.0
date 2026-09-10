@@ -466,6 +466,33 @@
         ]
       }
     },
+    "flames_chest": {
+      "type": "palladium:animation_timer",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "start_value": 0,
+      "max_value": 1,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:is_hovering_or_flying"
+          },
+          {
+            "type": "palladium:string_property",
+            "property": "satsu_iron_man_addon_armor_activated",
+            "comparator": "equals",
+            "compare_to": "on"
+          },
+          {
+            "type": "palladium:ability_integer_property",
+            "ability": "chest_animation",
+            "property": "value",
+            "min": 17,
+            "max": 17
+          }
+        ]
+      }
+    },
     "flames_up_right": {
       "type": "palladium:animation_timer",
       "hidden": true,
@@ -916,6 +943,18 @@
                         ]
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "type": "palladium:and",
+                "conditions": [
+                  {
+                    "type": "palladium:ability_integer_property",
+                    "ability": "chest_animation",
+                    "property": "value",
+                    "min": 17,
+                    "max": 17
                   }
                 ]
               }
@@ -14990,6 +15029,138 @@
             "type": "palladium:is_hovering_or_flying"
           }
         ]
+      }
+    },
+    "wings": {
+      "main": {
+        "type": "palladium:animation_timer",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "start_value": 1,
+        "max_value": 16,
+        "conditions": {
+          "enabling": [],
+          "unlocking": [
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "armor"
+            },
+            {
+              "type": "palladium:is_hovering_or_flying"
+            },
+            {
+              "type": "palladium:ability_integer_property",
+              "ability": "chest_animation",
+              "property": "value",
+              "min": 17,
+              "max": 17
+            },
+            {
+              "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
+              "powers": [
+                "satsu_iron_man_addon:extremis/main",
+                "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
+              ],
+              "namespaces": [],
+              "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
+            }
+          ]
+        }
+      },
+      "nano_stabilizer_flexibility": {
+        "type": "palladium:attribute_modifier",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "attribute": "palladium:flight_flexibility",
+        "uuid": "42218bf2-9bb5-4572-a04b-183870217aca",
+        "amount": -600000,
+        "operation": 0,
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_integer_property",
+              "ability": "wings.main",
+              "property": "value",
+              "min": 16,
+              "max": 16
+            }
+          ]
+        }
+      },
+      "nano_stabilizer_effect_immunity": {
+        "type": "satsu_iron_man_addon:effect_immunity",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "effect": "satsu_iron_man_addon:flight_desestablization",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_integer_property",
+              "ability": "wings.main",
+              "property": "value",
+              "min": 16,
+              "max": 16
+            }
+          ]
+        }
+      },
+      "nano_stabilizer_particle_up.right": {
+        "type": "palladium:particles",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "emitter": ["satsu_iron_man_addon:chest/stabilizer_right_up"],
+        "particle_type": "minecraft:smoke",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:is_hovering_or_flying"
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:is_under_water"
+                }
+              ]
+            },
+            {
+              "type": "palladium:ability_integer_property",
+              "ability": "wings.main",
+              "property": "value",
+              "min": 16,
+              "max": 16
+            }
+          ]
+        }
+      },
+      "nano_stabilizer_particle_up.left": {
+        "type": "palladium:particles",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "emitter": ["satsu_iron_man_addon:chest/stabilizer_left_up"],
+        "particle_type": "minecraft:smoke",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:is_hovering_or_flying"
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:is_under_water"
+                }
+              ]
+            },
+            {
+              "type": "palladium:ability_integer_property",
+              "ability": "wings.main",
+              "property": "value",
+              "min": 16,
+              "max": 16
+            }
+          ]
+        }
       }
     },
     "energy": {
