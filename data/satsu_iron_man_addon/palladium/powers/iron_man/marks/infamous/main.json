@@ -255,6 +255,62 @@
         ]
       }
     },
+    "scale": {
+      "damage": {
+        "type": "satsu_iron_man_addon:pehkui_property_scale",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "property_value": "satsu_iron_man_addon_scale_damage",
+        "Division_Amount": "1",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_armor_activated",
+              "comparator": "equals",
+              "compare_to": "on"
+            },
+            {
+              "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
+              "powers": [
+                "satsu_iron_man_addon:extremis/main",
+                "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
+              ],
+              "namespaces": [],
+              "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
+            }
+          ],
+          "unlocking": []
+        }
+      },
+      "defense": {
+        "type": "satsu_iron_man_addon:pehkui_property_defense_scale",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "property_value": "satsu_iron_man_addon_scale_damage",
+        "Division_Amount": "1",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_armor_activated",
+              "comparator": "equals",
+              "compare_to": "on"
+            },
+            {
+              "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
+              "powers": [
+                "satsu_iron_man_addon:extremis/main",
+                "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
+              ],
+              "namespaces": [],
+              "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
+            }
+          ],
+          "unlocking": []
+        }
+      }
+    },
     "walk.sound": {
       "type": "palladium:play_sound",
       "hidden": true,
@@ -2417,229 +2473,231 @@
         ]
       }
     },
-    "mark_50.anim": {
-      "type": "palladium:player_animation",
-      "hidden": true,
-      "hidden_in_bar": true,
-      "animation": "satsu_iron_man_addon:nanoactivation",
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:ability_integer_property",
-            "ability": "armor_activate.animation_timer.mark_50",
-            "property": "value",
-            "min": 1,
-            "max": 15
-          },
-          {
-            "type": "palladium:ability_enabled",
-            "ability": "armor_activate.animation_timer.mark_50"
-          },
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:command_result",
-                "command": "execute if entity @e[tag=sentinel,sort=nearest,distance=0..] if score @s grave.ID = @e[tag=sentinel,limit=1,sort=nearest] grave.ID"
-              },
-              {
-                "type": "palladium:or",
-                "conditions": [
-                  {
-                    "type": "palladium:ability_integer_property",
-                    "power": "satsu_iron_man_addon:kube_animations",
-                    "ability": "armor_sentinel_anim",
-                    "property": "value",
-                    "min": 1,
-                    "max": 6
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:objective_score",
-                "objective": "satsu.iron.man.armor.remote",
-                "min_score": 1,
-                "max_score": 1
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "armor_activate.animation_timer.mark_50": {
-      "type": "palladium:animation_timer",
-      "hidden": true,
-      "hidden_in_bar": true,
-      "start_value": 0,
-      "max_value": 20,
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:integer_property",
-            "property": "satsu_animation_armor",
-            "min": 1,
-            "max": 1
-          }
-        ],
-        "unlocking": []
-      }
-    },
-    "armor_activate.command": {
-      "type": "satsu_iron_man_addon:set_property_string",
-      "hidden": true,
-      "hidden_in_bar": true,
-      "name": "satsu_iron_man_addon_armor_activated",
-      "test_value": "on",
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:integer_property",
-            "property": "satsu_animation_armor",
-            "min": 1,
-            "max": 1
-          },
-          {
-            "type": "palladium:ability_integer_property",
-            "ability": "armor_activate.animation_timer.mark_50",
-            "property": "value",
-            "min": 18,
-            "max": 19
-          }
-        ],
-        "unlocking": []
-      }
-    },
-    "armor_activate.animation_timer.command": {
-      "type": "palladium:dummy",
-      "icon": "#satsu_iron_man_addon:enable_armor_icon",
-      "title": { "translate": "ability.title.satsu.enable_armor" },
-      "hidden": true,
-      "hidden_in_bar": false,
-      "list_index": 0,
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:action",
-            "cooldown": 0,
-            "key_type": "key_bind",
-            "needs_empty_hand": false,
-            "allow_scrolling_when_crouching": true
-          }
-        ],
-        "unlocking": [
-          {
-            "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "curios:tecnology_armor",
-            "nbtKey": "Energy",
-            "min": 1,
-            "max": 2147483647
-          },
-          {
-            "type": "palladium:or",
-            "conditions": [
-              {
-                "type": "palladium:and",
-                "conditions": [
-                  {
-                    "type": "palladium:item_in_slot",
-                    "item": {
-                      "tag": "satsu_iron_man_addon:armors/main"
+    "activation": {
+      "mark_50.anim": {
+        "type": "palladium:player_animation",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "animation": "satsu_iron_man_addon:nanoactivation",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_integer_property",
+              "ability": "activation.armor_activate.animation_timer.mark_50",
+              "property": "value",
+              "min": 1,
+              "max": 15
+            },
+            {
+              "type": "palladium:ability_enabled",
+              "ability": "activation.armor_activate.animation_timer.mark_50"
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:command_result",
+                  "command": "execute if entity @e[tag=sentinel,sort=nearest,distance=0..] if score @s grave.ID = @e[tag=sentinel,limit=1,sort=nearest] grave.ID"
+                },
+                {
+                  "type": "palladium:or",
+                  "conditions": [
+                    {
+                      "type": "palladium:ability_integer_property",
+                      "power": "satsu_iron_man_addon:kube_animations",
+                      "ability": "armor_sentinel_anim",
+                      "property": "value",
+                      "min": 1,
+                      "max": 6
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:objective_score",
+                  "objective": "satsu.iron.man.armor.remote",
+                  "min_score": 1,
+                  "max_score": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "armor_activate.animation_timer.mark_50": {
+        "type": "palladium:animation_timer",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "start_value": 0,
+        "max_value": 20,
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:integer_property",
+              "property": "satsu_animation_armor",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "unlocking": []
+        }
+      },
+      "armor_activate.command": {
+        "type": "satsu_iron_man_addon:set_property_string",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "name": "satsu_iron_man_addon_armor_activated",
+        "test_value": "on",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:integer_property",
+              "property": "satsu_animation_armor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "type": "palladium:ability_integer_property",
+              "ability": "activation.armor_activate.animation_timer.mark_50",
+              "property": "value",
+              "min": 18,
+              "max": 19
+            }
+          ],
+          "unlocking": []
+        }
+      },
+      "armor_activate.animation_timer.command": {
+        "type": "palladium:dummy",
+        "icon": "#satsu_iron_man_addon:enable_armor_icon",
+        "title": { "translate": "ability.title.satsu.enable_armor" },
+        "hidden": true,
+        "hidden_in_bar": false,
+        "list_index": 0,
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:action",
+              "cooldown": 0,
+              "key_type": "key_bind",
+              "needs_empty_hand": false,
+              "allow_scrolling_when_crouching": true
+            }
+          ],
+          "unlocking": [
+            {
+              "type": "satsu_iron_man_addon:slot_nbt_range_check",
+              "slot": "curios:tecnology_armor",
+              "nbtKey": "Energy",
+              "min": 1,
+              "max": 2147483647
+            },
+            {
+              "type": "palladium:or",
+              "conditions": [
+                {
+                  "type": "palladium:and",
+                  "conditions": [
+                    {
+                      "type": "palladium:item_in_slot",
+                      "item": {
+                        "tag": "satsu_iron_man_addon:armors/main"
+                      },
+                      "slot": "curios:tecnology_armor"
                     },
-                    "slot": "curios:tecnology_armor"
-                  },
-                  {
-                    "type": "palladium:ability_unlocked",
-                    "ability": "armor"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:objective_score",
-                "objective": "satsu.iron.man.armor.remote",
-                "min_score": 1,
-                "max_score": 1
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "set.0": {
-      "type": "satsu_iron_man_addon:set_property",
-      "hidden": true,
-      "hidden_in_bar": true,
-      "name": "satsu_animation_armor",
-      "number": 0,
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:ability_enabled",
-            "ability": "armor_activate.animation_timer.command"
-          },
-          {
-            "type": "palladium:integer_property",
-            "property": "satsu_animation_armor",
-            "min": 1,
-            "max": 1
-          },
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:ability_enabled",
-                "ability": "set.1"
-              }
-            ]
-          }
-        ],
-        "unlocking": []
-      }
-    },
-    "set.1": {
-      "type": "satsu_iron_man_addon:set_property",
-      "hidden": true,
-      "hidden_in_bar": true,
-      "name": "satsu_animation_armor",
-      "number": 1,
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:ability_enabled",
-            "ability": "armor_activate.animation_timer.command"
-          },
-          {
-            "type": "palladium:integer_property",
-            "property": "satsu_animation_armor",
-            "min": 0,
-            "max": 1000
-          },
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:ability_enabled",
-                "ability": "set.0"
-              },
-              {
-                "type": "palladium:integer_property",
-                "property": "satsu_animation_armor",
-                "min": 1,
-                "max": 1
-              }
-            ]
-          }
-        ],
-        "unlocking": []
+                    {
+                      "type": "palladium:ability_unlocked",
+                      "ability": "armor"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:objective_score",
+                  "objective": "satsu.iron.man.armor.remote",
+                  "min_score": 1,
+                  "max_score": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "set.0": {
+        "type": "satsu_iron_man_addon:set_property",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "name": "satsu_animation_armor",
+        "number": 0,
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_enabled",
+              "ability": "activation.armor_activate.animation_timer.command"
+            },
+            {
+              "type": "palladium:integer_property",
+              "property": "satsu_animation_armor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:ability_enabled",
+                  "ability": "activation.set.1"
+                }
+              ]
+            }
+          ],
+          "unlocking": []
+        }
+      },
+      "set.1": {
+        "type": "satsu_iron_man_addon:set_property",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "name": "satsu_animation_armor",
+        "number": 1,
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_enabled",
+              "ability": "activation.armor_activate.animation_timer.command"
+            },
+            {
+              "type": "palladium:integer_property",
+              "property": "satsu_animation_armor",
+              "min": 0,
+              "max": 1000
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:ability_enabled",
+                  "ability": "activation.set.0"
+                },
+                {
+                  "type": "palladium:integer_property",
+                  "property": "satsu_animation_armor",
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "unlocking": []
+        }
       }
     },
     "mask_activate": {
@@ -5082,7 +5140,7 @@
       "hidden": true,
       "hidden_in_bar": true,
       "first_tick_commands": [
-        "execute at @s run particle explosion ~ ~ ~ 0.3 0.1 0.3 0.05 5 normal",
+        "execute at @s run particle satsu_iron_man_addon:sonic_explosion ~ ~ ~ 0.3 0.1 0.3 0.05 5 normal",
         "execute at @s run playsound entity.generic.explode player @s ~ ~ ~ 1.0 1.8"
       ],
       "last_tick_commands": [],
@@ -11061,428 +11119,428 @@
           ]
         }
       },
-    "magic_energy_aoe": {
-      "type": "satsu_iron_man_addon:set_property_string",
-      "icon": "satsu_iron_man_addon:textures/gui/armors/marks_abilities/infamous/magic_energy_aoe.png",
-      "title": { "translate": "ability.title.satsu.magic_energy_aoe" },
-      "hidden": true,
-      "hidden_in_bar": false,
-      "gui_position": "null",
-      "description": "null",
-      "name": "satsu_iron_man_addon_mana_ability",
-      "test_value": "magic_energy_aoe",
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:ability_wheel",
-            "cooldown": 0
-          }
-        ],
-        "unlocking": [
-          {
-            "type": "palladium:ability_unlocked",
-            "ability": "armor"
-          },
-          {
-            "type": "palladium:ability_unlocked",
-            "ability": "magic_wheel.main"
-          },
-          {
-            "type": "palladium:integer_property",
-            "property": "satsu_iron_man_addon_mana",
-            "min": 1,
-            "max": 25555555555555
-          },
-          {
-            "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
-            "powers": [
-              "satsu_iron_man_addon:extremis/main",
-              "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
-            ],
-            "namespaces": [],
-            "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
-          },
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:ability_enabled",
-                "ability": "hulkbuster"
-              }
-            ]
-          }
-        ]
+      "magic_energy_aoe": {
+        "type": "satsu_iron_man_addon:set_property_string",
+        "icon": "satsu_iron_man_addon:textures/gui/armors/marks_abilities/infamous/magic_energy_aoe.png",
+        "title": { "translate": "ability.title.satsu.magic_energy_aoe" },
+        "hidden": true,
+        "hidden_in_bar": false,
+        "gui_position": "null",
+        "description": "null",
+        "name": "satsu_iron_man_addon_mana_ability",
+        "test_value": "magic_energy_aoe",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_wheel",
+              "cooldown": 0
+            }
+          ],
+          "unlocking": [
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "armor"
+            },
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "magic_wheel.main"
+            },
+            {
+              "type": "palladium:integer_property",
+              "property": "satsu_iron_man_addon_mana",
+              "min": 1,
+              "max": 25555555555555
+            },
+            {
+              "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
+              "powers": [
+                "satsu_iron_man_addon:extremis/main",
+                "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
+              ],
+              "namespaces": [],
+              "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:ability_enabled",
+                  "ability": "hulkbuster"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "magic_teleport": {
+        "type": "satsu_iron_man_addon:set_property_string",
+        "icon": "satsu_iron_man_addon:textures/gui/armors/marks_abilities/infamous/magic_teleport.png",
+        "title": { "translate": "ability.title.satsu.magic_teleport" },
+        "hidden": true,
+        "hidden_in_bar": false,
+        "gui_position": "null",
+        "description": "null",
+        "name": "satsu_iron_man_addon_mana_ability",
+        "test_value": "magic_teleport",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_wheel",
+              "cooldown": 0
+            }
+          ],
+          "unlocking": [
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "armor"
+            },
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "magic_wheel.main"
+            },
+            {
+              "type": "palladium:integer_property",
+              "property": "satsu_iron_man_addon_mana",
+              "min": 1,
+              "max": 25555555555555
+            },
+            {
+              "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
+              "powers": [
+                "satsu_iron_man_addon:extremis/main",
+                "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
+              ],
+              "namespaces": [],
+              "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:ability_enabled",
+                  "ability": "hulkbuster"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "magic_telekinesis": {
+        "type": "satsu_iron_man_addon:set_property_string",
+        "icon": "satsu_iron_man_addon:textures/gui/armors/marks_abilities/infamous/magic_telekinesis.png",
+        "title": { "translate": "ability.title.satsu.magic_telekinesis" },
+        "hidden": true,
+        "hidden_in_bar": false,
+        "gui_position": "null",
+        "description": "null",
+        "name": "satsu_iron_man_addon_mana_ability",
+        "test_value": "magic_telekinesis",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_wheel",
+              "cooldown": 0
+            }
+          ],
+          "unlocking": [
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "armor"
+            },
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "magic_wheel.main"
+            },
+            {
+              "type": "palladium:integer_property",
+              "property": "satsu_iron_man_addon_mana",
+              "min": 1,
+              "max": 25555555555555
+            },
+            {
+              "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
+              "powers": [
+                "satsu_iron_man_addon:extremis/main",
+                "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
+              ],
+              "namespaces": [],
+              "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:ability_enabled",
+                  "ability": "hulkbuster"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "magic_shield": {
+        "type": "satsu_iron_man_addon:set_property_string",
+        "icon": "satsu_iron_man_addon:textures/gui/armors/marks_abilities/infamous/magic_shield.png",
+        "title": { "translate": "ability.title.satsu.magic_shield" },
+        "hidden": true,
+        "hidden_in_bar": false,
+        "gui_position": "null",
+        "description": "null",
+        "name": "satsu_iron_man_addon_mana_ability",
+        "test_value": "magic_shield",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_wheel",
+              "cooldown": 0
+            }
+          ],
+          "unlocking": [
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "armor"
+            },
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "magic_wheel.main"
+            },
+            {
+              "type": "palladium:integer_property",
+              "property": "satsu_iron_man_addon_mana",
+              "min": 1,
+              "max": 25555555555555
+            },
+            {
+              "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
+              "powers": [
+                "satsu_iron_man_addon:extremis/main",
+                "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
+              ],
+              "namespaces": [],
+              "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:ability_enabled",
+                  "ability": "hulkbuster"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "magic_whip": {
+        "type": "satsu_iron_man_addon:set_property_string",
+        "icon": "satsu_iron_man_addon:textures/gui/armors/marks_abilities/infamous/magic_whip.png",
+        "title": { "translate": "ability.title.satsu.magic_whip" },
+        "hidden": true,
+        "hidden_in_bar": false,
+        "gui_position": "null",
+        "description": "null",
+        "name": "satsu_iron_man_addon_mana_ability",
+        "test_value": "magic_whip",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_wheel",
+              "cooldown": 0
+            }
+          ],
+          "unlocking": [
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "armor"
+            },
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "magic_wheel.main"
+            },
+            {
+              "type": "palladium:integer_property",
+              "property": "satsu_iron_man_addon_mana",
+              "min": 1,
+              "max": 25555555555555
+            },
+            {
+              "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
+              "powers": [
+                "satsu_iron_man_addon:extremis/main",
+                "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
+              ],
+              "namespaces": [],
+              "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:ability_enabled",
+                  "ability": "hulkbuster"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "magic_electrokinesis": {
+        "type": "satsu_iron_man_addon:set_property_string",
+        "icon": "satsu_iron_man_addon:textures/gui/armors/marks_abilities/infamous/magic_electrokinesis.png",
+        "title": { "translate": "ability.title.satsu.magic_electrokinesis" },
+        "hidden": true,
+        "hidden_in_bar": false,
+        "gui_position": "null",
+        "description": "null",
+        "name": "satsu_iron_man_addon_mana_ability",
+        "test_value": "magic_electrokinesis",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_wheel",
+              "cooldown": 0
+            }
+          ],
+          "unlocking": [
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "armor"
+            },
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "magic_wheel.main"
+            },
+            {
+              "type": "palladium:integer_property",
+              "property": "satsu_iron_man_addon_mana",
+              "min": 1,
+              "max": 25555555555555
+            },
+            {
+              "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
+              "powers": [
+                "satsu_iron_man_addon:extremis/main",
+                "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
+              ],
+              "namespaces": [],
+              "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:ability_enabled",
+                  "ability": "hulkbuster"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "magic_bolt": {
+        "type": "satsu_iron_man_addon:set_property_string",
+        "icon": "satsu_iron_man_addon:textures/gui/armors/marks_abilities/infamous/magic_bolt.png",
+        "title": { "translate": "ability.title.satsu.magic_bolt" },
+        "hidden": true,
+        "hidden_in_bar": false,
+        "gui_position": "null",
+        "description": "null",
+        "name": "satsu_iron_man_addon_mana_ability",
+        "test_value": "magic_bolt",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_wheel",
+              "cooldown": 0
+            }
+          ],
+          "unlocking": [
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "armor"
+            },
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "magic_wheel.main"
+            },
+            {
+              "type": "palladium:integer_property",
+              "property": "satsu_iron_man_addon_mana",
+              "min": 1,
+              "max": 25555555555555
+            },
+            {
+              "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
+              "powers": [
+                "satsu_iron_man_addon:extremis/main",
+                "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
+              ],
+              "namespaces": [],
+              "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:ability_enabled",
+                  "ability": "hulkbuster"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "magic_cape": {
+        "type": "palladium:dummy",
+        "icon": "satsu_iron_man_addon:textures/gui/armors/marks_abilities/infamous/cape.png",
+        "title": { "translate": "ability.title.satsu.magic_cape" },
+        "description": { "translate": "description.satsu.magic_cape" },
+        "hidden": true,
+        "hidden_in_bar": false,
+        "gui_position": [-1, -3],
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_wheel",
+              "cooldown": 0
+            }
+          ],
+          "unlocking": [
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "armor"
+            },
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "magic_wheel.main"
+            },
+            {
+              "type": "palladium:integer_property",
+              "property": "satsu_iron_man_addon_mana",
+              "min": 1,
+              "max": 25555555555555
+            },
+            {
+              "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
+              "powers": [
+                "satsu_iron_man_addon:extremis/main",
+                "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
+              ],
+              "namespaces": [],
+              "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:ability_enabled",
+                  "ability": "hulkbuster"
+                }
+              ]
+            }
+          ]
+        }
       }
-    },
-    "magic_teleport": {
-      "type": "satsu_iron_man_addon:set_property_string",
-      "icon": "satsu_iron_man_addon:textures/gui/armors/marks_abilities/infamous/magic_teleport.png",
-      "title": { "translate": "ability.title.satsu.magic_teleport" },
-      "hidden": true,
-      "hidden_in_bar": false,
-      "gui_position": "null",
-      "description": "null",
-      "name": "satsu_iron_man_addon_mana_ability",
-      "test_value": "magic_teleport",
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:ability_wheel",
-            "cooldown": 0
-          }
-        ],
-        "unlocking": [
-          {
-            "type": "palladium:ability_unlocked",
-            "ability": "armor"
-          },
-          {
-            "type": "palladium:ability_unlocked",
-            "ability": "magic_wheel.main"
-          },
-          {
-            "type": "palladium:integer_property",
-            "property": "satsu_iron_man_addon_mana",
-            "min": 1,
-            "max": 25555555555555
-          },
-          {
-            "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
-            "powers": [
-              "satsu_iron_man_addon:extremis/main",
-              "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
-            ],
-            "namespaces": [],
-            "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
-          },
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:ability_enabled",
-                "ability": "hulkbuster"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "magic_telekinesis": {
-      "type": "satsu_iron_man_addon:set_property_string",
-      "icon": "satsu_iron_man_addon:textures/gui/armors/marks_abilities/infamous/magic_telekinesis.png",
-      "title": { "translate": "ability.title.satsu.magic_telekinesis" },
-      "hidden": true,
-      "hidden_in_bar": false,
-      "gui_position": "null",
-      "description": "null",
-      "name": "satsu_iron_man_addon_mana_ability",
-      "test_value": "magic_telekinesis",
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:ability_wheel",
-            "cooldown": 0
-          }
-        ],
-        "unlocking": [
-          {
-            "type": "palladium:ability_unlocked",
-            "ability": "armor"
-          },
-          {
-            "type": "palladium:ability_unlocked",
-            "ability": "magic_wheel.main"
-          },
-          {
-            "type": "palladium:integer_property",
-            "property": "satsu_iron_man_addon_mana",
-            "min": 1,
-            "max": 25555555555555
-          },
-          {
-            "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
-            "powers": [
-              "satsu_iron_man_addon:extremis/main",
-              "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
-            ],
-            "namespaces": [],
-            "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
-          },
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:ability_enabled",
-                "ability": "hulkbuster"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "magic_shield": {
-      "type": "satsu_iron_man_addon:set_property_string",
-      "icon": "satsu_iron_man_addon:textures/gui/armors/marks_abilities/infamous/magic_shield.png",
-      "title": { "translate": "ability.title.satsu.magic_shield" },
-      "hidden": true,
-      "hidden_in_bar": false,
-      "gui_position": "null",
-      "description": "null",
-      "name": "satsu_iron_man_addon_mana_ability",
-      "test_value": "magic_shield",
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:ability_wheel",
-            "cooldown": 0
-          }
-        ],
-        "unlocking": [
-          {
-            "type": "palladium:ability_unlocked",
-            "ability": "armor"
-          },
-          {
-            "type": "palladium:ability_unlocked",
-            "ability": "magic_wheel.main"
-          },
-          {
-            "type": "palladium:integer_property",
-            "property": "satsu_iron_man_addon_mana",
-            "min": 1,
-            "max": 25555555555555
-          },
-          {
-            "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
-            "powers": [
-              "satsu_iron_man_addon:extremis/main",
-              "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
-            ],
-            "namespaces": [],
-            "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
-          },
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:ability_enabled",
-                "ability": "hulkbuster"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "magic_whip": {
-      "type": "satsu_iron_man_addon:set_property_string",
-      "icon": "satsu_iron_man_addon:textures/gui/armors/marks_abilities/infamous/magic_whip.png",
-      "title": { "translate": "ability.title.satsu.magic_whip" },
-      "hidden": true,
-      "hidden_in_bar": false,
-      "gui_position": "null",
-      "description": "null",
-      "name": "satsu_iron_man_addon_mana_ability",
-      "test_value": "magic_whip",
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:ability_wheel",
-            "cooldown": 0
-          }
-        ],
-        "unlocking": [
-          {
-            "type": "palladium:ability_unlocked",
-            "ability": "armor"
-          },
-          {
-            "type": "palladium:ability_unlocked",
-            "ability": "magic_wheel.main"
-          },
-          {
-            "type": "palladium:integer_property",
-            "property": "satsu_iron_man_addon_mana",
-            "min": 1,
-            "max": 25555555555555
-          },
-          {
-            "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
-            "powers": [
-              "satsu_iron_man_addon:extremis/main",
-              "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
-            ],
-            "namespaces": [],
-            "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
-          },
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:ability_enabled",
-                "ability": "hulkbuster"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "magic_electrokinesis": {
-      "type": "satsu_iron_man_addon:set_property_string",
-      "icon": "satsu_iron_man_addon:textures/gui/armors/marks_abilities/infamous/magic_electrokinesis.png",
-      "title": { "translate": "ability.title.satsu.magic_electrokinesis" },
-      "hidden": true,
-      "hidden_in_bar": false,
-      "gui_position": "null",
-      "description": "null",
-      "name": "satsu_iron_man_addon_mana_ability",
-      "test_value": "magic_electrokinesis",
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:ability_wheel",
-            "cooldown": 0
-          }
-        ],
-        "unlocking": [
-          {
-            "type": "palladium:ability_unlocked",
-            "ability": "armor"
-          },
-          {
-            "type": "palladium:ability_unlocked",
-            "ability": "magic_wheel.main"
-          },
-          {
-            "type": "palladium:integer_property",
-            "property": "satsu_iron_man_addon_mana",
-            "min": 1,
-            "max": 25555555555555
-          },
-          {
-            "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
-            "powers": [
-              "satsu_iron_man_addon:extremis/main",
-              "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
-            ],
-            "namespaces": [],
-            "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
-          },
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:ability_enabled",
-                "ability": "hulkbuster"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "magic_bolt": {
-      "type": "satsu_iron_man_addon:set_property_string",
-      "icon": "satsu_iron_man_addon:textures/gui/armors/marks_abilities/infamous/magic_bolt.png",
-      "title": { "translate": "ability.title.satsu.magic_bolt" },
-      "hidden": true,
-      "hidden_in_bar": false,
-      "gui_position": "null",
-      "description": "null",
-      "name": "satsu_iron_man_addon_mana_ability",
-      "test_value": "magic_bolt",
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:ability_wheel",
-            "cooldown": 0
-          }
-        ],
-        "unlocking": [
-          {
-            "type": "palladium:ability_unlocked",
-            "ability": "armor"
-          },
-          {
-            "type": "palladium:ability_unlocked",
-            "ability": "magic_wheel.main"
-          },
-          {
-            "type": "palladium:integer_property",
-            "property": "satsu_iron_man_addon_mana",
-            "min": 1,
-            "max": 25555555555555
-          },
-          {
-            "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
-            "powers": [
-              "satsu_iron_man_addon:extremis/main",
-              "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
-            ],
-            "namespaces": [],
-            "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
-          },
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:ability_enabled",
-                "ability": "hulkbuster"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "magic_cape": {
-      "type": "palladium:dummy",
-      "icon": "satsu_iron_man_addon:textures/gui/armors/marks_abilities/infamous/cape.png",
-      "title": { "translate": "ability.title.satsu.magic_cape" },
-      "description": { "translate": "description.satsu.magic_cape" },
-      "hidden": true,
-      "hidden_in_bar": false,
-      "gui_position": [-1, -3],
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:ability_wheel",
-            "cooldown": 0
-          }
-        ],
-        "unlocking": [
-          {
-            "type": "palladium:ability_unlocked",
-            "ability": "armor"
-          },
-          {
-            "type": "palladium:ability_unlocked",
-            "ability": "magic_wheel.main"
-          },
-          {
-            "type": "palladium:integer_property",
-            "property": "satsu_iron_man_addon_mana",
-            "min": 1,
-            "max": 25555555555555
-          },
-          {
-            "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
-            "powers": [
-              "satsu_iron_man_addon:extremis/main",
-              "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
-            ],
-            "namespaces": [],
-            "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
-          },
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:ability_enabled",
-                "ability": "hulkbuster"
-              }
-            ]
-          }
-        ]
-      }
-    }
     },
     "magic_cape.set.on": {
       "type": "satsu_iron_man_addon:set_property_string",
@@ -13019,200 +13077,202 @@
         ]
       }
     },
-    "energy_pulse_projectile.right_normal": {
-      "type": "satsu_iron_man_addon:projectile_with_offset",
-      "hidden": true,
-      "hidden_in_bar": true,
-      "entity_type": "palladium:custom_projectile",
-      "velocity": 2.5,
-      "yawOffset": 20,
-      "pitchOffset": 25,
-      "source_property_2": "satsu_iron_man_addon_beam_core_color",
-      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
-      "source_property": "satsu_iron_man_addon_beam_glow_color",
-      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
-      "damage_from_player": false,
-      "ignore_player_movement": false,
-      "entity_data": {
-        "SetEntityOnFireSeconds": 8,
-        "KnockbackStrength": 1.5,
-        "Damage": 13.5,
-        "Size": 0.1,
-        "Gravity": 0.0,
-        "Lifetime": 60,
-        "DieOnEntityHit": true,
-        "DieOnBlockHit": true,
-        "CommandOnEntityHit": "function satsu_iron_man_addon:projectiles/superior_iron_man_pulse",
-        "CommandOnBlockHit": "function satsu_iron_man_addon:projectiles/superior_iron_man_pulse",
-        "Appearances": [
-          {
-            "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
-          }
-        ]
+    "projectiles": {
+      "energy_pulse_projectile.right_normal": {
+        "type": "satsu_iron_man_addon:projectile_with_offset",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "entity_type": "palladium:custom_projectile",
+        "velocity": 2.5,
+        "yawOffset": 20,
+        "pitchOffset": 25,
+        "source_property_2": "satsu_iron_man_addon_beam_core_color",
+        "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+        "source_property": "satsu_iron_man_addon_beam_glow_color",
+        "projectile_property": "satsu_iron_man_addon_beam_glow_color",
+        "damage_from_player": false,
+        "ignore_player_movement": false,
+        "entity_data": {
+          "SetEntityOnFireSeconds": 8,
+          "KnockbackStrength": 1.5,
+          "Damage": 13.5,
+          "Size": 0.1,
+          "Gravity": 0.0,
+          "Lifetime": 60,
+          "DieOnEntityHit": true,
+          "DieOnBlockHit": true,
+          "CommandOnEntityHit": "function satsu_iron_man_addon:projectiles/superior_iron_man_pulse",
+          "CommandOnBlockHit": "function satsu_iron_man_addon:projectiles/superior_iron_man_pulse",
+          "Appearances": [
+            {
+              "Type": "trail",
+              "Trail": "satsu_iron_man_addon:blast/custom_color/main"
+            }
+          ]
+        },
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_repulser_strenght",
+              "comparator": "equals",
+              "compare_to": "normal"
+            },
+            {
+              "type": "palladium:animation_timer_ability",
+              "ability": "energy.pulse_right",
+              "min": 5,
+              "max": 5
+            }
+          ]
+        }
       },
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:string_property",
-            "property": "satsu_iron_man_addon_repulser_strenght",
-            "comparator": "equals",
-            "compare_to": "normal"
-          },
-          {
-            "type": "palladium:animation_timer_ability",
-            "ability": "energy.pulse_right",
-            "min": 5,
-            "max": 5
-          }
-        ]
-      }
-    },
-    "energy_pulse_projectile.left_normal": {
-      "type": "satsu_iron_man_addon:projectile_with_offset",
-      "hidden": true,
-      "hidden_in_bar": true,
-      "entity_type": "palladium:custom_projectile",
-      "velocity": 2.5,
-      "yawOffset": -20,
-      "pitchOffset": 25,
-      "source_property_2": "satsu_iron_man_addon_beam_core_color",
-      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
-      "source_property": "satsu_iron_man_addon_beam_glow_color",
-      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
-      "damage_from_player": false,
-      "ignore_player_movement": false,
-      "entity_data": {
-        "SetEntityOnFireSeconds": 8,
-        "KnockbackStrength": 1.5,
-        "Damage": 13.5,
-        "Size": 0.1,
-        "Gravity": 0.0,
-        "Lifetime": 60,
-        "DieOnEntityHit": true,
-        "DieOnBlockHit": true,
-        "CommandOnEntityHit": "function satsu_iron_man_addon:projectiles/superior_iron_man_pulse",
-        "CommandOnBlockHit": "function satsu_iron_man_addon:projectiles/superior_iron_man_pulse",
-        "Appearances": [
-          {
-            "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
-          }
-        ]
+      "energy_pulse_projectile.left_normal": {
+        "type": "satsu_iron_man_addon:projectile_with_offset",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "entity_type": "palladium:custom_projectile",
+        "velocity": 2.5,
+        "yawOffset": -20,
+        "pitchOffset": 25,
+        "source_property_2": "satsu_iron_man_addon_beam_core_color",
+        "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+        "source_property": "satsu_iron_man_addon_beam_glow_color",
+        "projectile_property": "satsu_iron_man_addon_beam_glow_color",
+        "damage_from_player": false,
+        "ignore_player_movement": false,
+        "entity_data": {
+          "SetEntityOnFireSeconds": 8,
+          "KnockbackStrength": 1.5,
+          "Damage": 13.5,
+          "Size": 0.1,
+          "Gravity": 0.0,
+          "Lifetime": 60,
+          "DieOnEntityHit": true,
+          "DieOnBlockHit": true,
+          "CommandOnEntityHit": "function satsu_iron_man_addon:projectiles/superior_iron_man_pulse",
+          "CommandOnBlockHit": "function satsu_iron_man_addon:projectiles/superior_iron_man_pulse",
+          "Appearances": [
+            {
+              "Type": "trail",
+              "Trail": "satsu_iron_man_addon:blast/custom_color/main"
+            }
+          ]
+        },
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_repulser_strenght",
+              "comparator": "equals",
+              "compare_to": "normal"
+            },
+            {
+              "type": "palladium:animation_timer_ability",
+              "ability": "energy.pulse_left",
+              "min": 5,
+              "max": 5
+            }
+          ]
+        }
       },
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:string_property",
-            "property": "satsu_iron_man_addon_repulser_strenght",
-            "comparator": "equals",
-            "compare_to": "normal"
-          },
-          {
-            "type": "palladium:animation_timer_ability",
-            "ability": "energy.pulse_left",
-            "min": 5,
-            "max": 5
-          }
-        ]
-      }
-    },
-    "energy_pulse_projectile.right_stronger": {
-      "type": "satsu_iron_man_addon:projectile_with_offset",
-      "hidden": true,
-      "hidden_in_bar": true,
-      "entity_type": "palladium:custom_projectile",
-      "velocity": 2.5,
-      "yawOffset": 20,
-      "pitchOffset": 25,
-      "source_property_2": "satsu_iron_man_addon_beam_core_color",
-      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
-      "source_property": "satsu_iron_man_addon_beam_glow_color",
-      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
-      "damage_from_player": false,
-      "ignore_player_movement": false,
-      "entity_data": {
-        "SetEntityOnFireSeconds": 8,
-        "KnockbackStrength": 1.5,
-        "Damage": 14,
-        "Size": 0.1,
-        "Gravity": 0.0,
-        "Lifetime": 60,
-        "DieOnEntityHit": true,
-        "DieOnBlockHit": true,
-        "CommandOnEntityHit": "function satsu_iron_man_addon:projectiles/superior_iron_man_pulse",
-        "CommandOnBlockHit": "function satsu_iron_man_addon:projectiles/superior_iron_man_pulse",
-        "Appearances": [
-          {
-            "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
-          }
-        ]
+      "energy_pulse_projectile.right_stronger": {
+        "type": "satsu_iron_man_addon:projectile_with_offset",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "entity_type": "palladium:custom_projectile",
+        "velocity": 2.5,
+        "yawOffset": 20,
+        "pitchOffset": 25,
+        "source_property_2": "satsu_iron_man_addon_beam_core_color",
+        "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+        "source_property": "satsu_iron_man_addon_beam_glow_color",
+        "projectile_property": "satsu_iron_man_addon_beam_glow_color",
+        "damage_from_player": false,
+        "ignore_player_movement": false,
+        "entity_data": {
+          "SetEntityOnFireSeconds": 8,
+          "KnockbackStrength": 1.5,
+          "Damage": 14,
+          "Size": 0.1,
+          "Gravity": 0.0,
+          "Lifetime": 60,
+          "DieOnEntityHit": true,
+          "DieOnBlockHit": true,
+          "CommandOnEntityHit": "function satsu_iron_man_addon:projectiles/superior_iron_man_pulse",
+          "CommandOnBlockHit": "function satsu_iron_man_addon:projectiles/superior_iron_man_pulse",
+          "Appearances": [
+            {
+              "Type": "trail",
+              "Trail": "satsu_iron_man_addon:blast/custom_color/main"
+            }
+          ]
+        },
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_repulser_strenght",
+              "comparator": "equals",
+              "compare_to": "stronger"
+            },
+            {
+              "type": "palladium:animation_timer_ability",
+              "ability": "energy.pulse_right",
+              "min": 5,
+              "max": 5
+            }
+          ]
+        }
       },
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:string_property",
-            "property": "satsu_iron_man_addon_repulser_strenght",
-            "comparator": "equals",
-            "compare_to": "stronger"
-          },
-          {
-            "type": "palladium:animation_timer_ability",
-            "ability": "energy.pulse_right",
-            "min": 5,
-            "max": 5
-          }
-        ]
-      }
-    },
-    "energy_pulse_projectile.left_stronger": {
-      "type": "satsu_iron_man_addon:projectile_with_offset",
-      "hidden": true,
-      "hidden_in_bar": true,
-      "entity_type": "palladium:custom_projectile",
-      "velocity": 2.5,
-      "yawOffset": -20,
-      "pitchOffset": 25,
-      "source_property_2": "satsu_iron_man_addon_beam_core_color",
-      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
-      "source_property": "satsu_iron_man_addon_beam_glow_color",
-      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
-      "damage_from_player": false,
-      "ignore_player_movement": false,
-      "entity_data": {
-        "SetEntityOnFireSeconds": 8,
-        "KnockbackStrength": 1.5,
-        "Damage": 14,
-        "Size": 0.1,
-        "Gravity": 0.0,
-        "Lifetime": 60,
-        "DieOnEntityHit": true,
-        "DieOnBlockHit": true,
-        "CommandOnEntityHit": "function satsu_iron_man_addon:projectiles/superior_iron_man_pulse",
-        "CommandOnBlockHit": "function satsu_iron_man_addon:projectiles/superior_iron_man_pulse",
-        "Appearances": [
-          {
-            "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
-          }
-        ]
-      },
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:string_property",
-            "property": "satsu_iron_man_addon_repulser_strenght",
-            "comparator": "equals",
-            "compare_to": "stronger"
-          },
-          {
-            "type": "palladium:animation_timer_ability",
-            "ability": "energy.pulse_left",
-            "min": 5,
-            "max": 5
-          }
-        ]
+      "energy_pulse_projectile.left_stronger": {
+        "type": "satsu_iron_man_addon:projectile_with_offset",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "entity_type": "palladium:custom_projectile",
+        "velocity": 2.5,
+        "yawOffset": -20,
+        "pitchOffset": 25,
+        "source_property_2": "satsu_iron_man_addon_beam_core_color",
+        "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+        "source_property": "satsu_iron_man_addon_beam_glow_color",
+        "projectile_property": "satsu_iron_man_addon_beam_glow_color",
+        "damage_from_player": false,
+        "ignore_player_movement": false,
+        "entity_data": {
+          "SetEntityOnFireSeconds": 8,
+          "KnockbackStrength": 1.5,
+          "Damage": 14,
+          "Size": 0.1,
+          "Gravity": 0.0,
+          "Lifetime": 60,
+          "DieOnEntityHit": true,
+          "DieOnBlockHit": true,
+          "CommandOnEntityHit": "function satsu_iron_man_addon:projectiles/superior_iron_man_pulse",
+          "CommandOnBlockHit": "function satsu_iron_man_addon:projectiles/superior_iron_man_pulse",
+          "Appearances": [
+            {
+              "Type": "trail",
+              "Trail": "satsu_iron_man_addon:blast/custom_color/main"
+            }
+          ]
+        },
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_repulser_strenght",
+              "comparator": "equals",
+              "compare_to": "stronger"
+            },
+            {
+              "type": "palladium:animation_timer_ability",
+              "ability": "energy.pulse_left",
+              "min": 5,
+              "max": 5
+            }
+          ]
+        }
       }
     },
     "nano_rial.projectile.right_normal": {
@@ -15161,6 +15221,31 @@
               "property": "satsu_animation_armor",
               "min": 1,
               "max": 1
+            }
+          ],
+          "unlocking": []
+        }
+      },
+      "recharge_energy_value": {
+        "type": "satsu_iron_man_addon:nbt_modifier",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "slot": "curios:tecnology_armor",
+        "nbtKey": "Energy_Charge",
+        "adjustment_type": "add",
+        "adjustment_amount": "270",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "satsu_iron_man_addon:slot_nbt_check",
+                  "slot": "curios:tecnology_armor",
+                  "nbtKey": "Energy_Charge",
+                  "mode": "exists"
+                }
+              ]
             }
           ],
           "unlocking": []
