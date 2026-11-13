@@ -42,7 +42,7 @@ StartupEvents.registry("palladium:abilities", (event) => {
       "The particle to show along the missile path",
     )
 
-    // Propiedades de Homing y Combate (Sin cooldown en KubeJS)
+    // Propiedades de Homing y Combate
     .addProperty("range", "float", 40.0, "Target search range")
     .addProperty(
       "max_targets",
@@ -52,9 +52,7 @@ StartupEvents.registry("palladium:abilities", (event) => {
     )
     .addProperty("speed", "float", 2.75, "Speed of the missile")
     .addProperty("turn", "float", 0.3, "Steering turn rate")
-    .addProperty("direct_damage", "float", 25.0, "Direct damage on impact")
-    .addProperty("splash_damage", "float", 8.0, "Splash damage")
-    .addProperty("blast_radius", "float", 2.5, "Blast radius")
+    .addProperty("direct_damage", "float", 25.0, "Direct damage per missile") // <-- Daño directo activo
     .addProperty(
       "launch_ticks",
       "integer",
@@ -92,14 +90,12 @@ StartupEvents.registry("palladium:abilities", (event) => {
       let COUNT = entry.getPropertyByName("missiles_count");
       let SPEED = entry.getPropertyByName("speed");
       let TURN = entry.getPropertyByName("turn");
+      let DIRECT_DMG = entry.getPropertyByName("direct_damage");
       let LAUNCH_TICKS = entry.getPropertyByName("launch_ticks");
       let LIFE = entry.getPropertyByName("life");
 
       let TRAIL_PARTICLE = entry.getPropertyByName("trail_particle");
 
-      let DIRECT_DMG = entry.getPropertyByName("direct_damage");
-      let SPLASH_DMG = entry.getPropertyByName("splash_damage");
-      let BLAST_RAD = entry.getPropertyByName("blast_radius");
       let REAL_EXP = entry.getPropertyByName("real_explosion");
       let EXP_STR = entry.getPropertyByName("explosion_strength");
       let EXP_BREAKS = entry.getPropertyByName("explosion_breaks_blocks");
@@ -166,13 +162,10 @@ StartupEvents.registry("palladium:abilities", (event) => {
           vz: vz,
           speed: SPEED,
           turn: TURN,
+          directDamage: DIRECT_DMG,
           launchTicks: LAUNCH_TICKS,
           life: LIFE,
           trailParticle: TRAIL_PARTICLE,
-          directDamage: DIRECT_DMG,
-          stackHits: true,
-          splashDamage: SPLASH_DMG,
-          blastRadius: BLAST_RAD,
           realExplosion: REAL_EXP,
           explosionStrength: EXP_STR,
           explosionBreaksBlocks: EXP_BREAKS,
