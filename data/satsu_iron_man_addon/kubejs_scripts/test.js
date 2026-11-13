@@ -20,7 +20,6 @@ function isTarget(e, owner) {
     try { return e.isMonster(); } catch (err) { return e.living && e.type != 'minecraft:armor_stand'; }
 }
 
-// Hacemos global la función para que startup_scripts pueda verla y usarla
 global.findTargets = function(player, range, maxTargets) {
     let found = [];
     let nearby = around(player.level, player.x, player.y, player.z, range);
@@ -84,9 +83,6 @@ function detonate(m) {
         } catch (err) {}
     }
     if (!exploded) {
-        let server = e.server;
-        server.runCommandSilent('particle minecraft:explosion ' + m.x + ' ' + m.y + ' ' + m.z + ' 0 0 0 0 1 force');
-        server.runCommandSilent('playsound minecraft:entity.generic.explode player @a ' + m.x + ' ' + m.y + ' ' + m.z + ' 0.6 1.6');
         let nearby = around(e.level, m.x, m.y, m.z, m.blastRadius);
         for (let t of nearby) { if (isTarget(t, null)) { hurt(t, m.splashDamage); } }
     }
@@ -133,9 +129,13 @@ ServerEvents.tick(event => {
             e.setMotion(m.vx, m.vy, m.vz);
             try { e.hurtMarked = true; } catch (err) {}
 
-            e.level.runCommandSilent(
-                'particle minecraft:flame ' + e.x + ' ' + e.y + ' ' + e.z + ' 0 0 0 0 1 force'
-            );
+            // Rastro de partículas configurado desde el JSON
+            if (m.trailParticle && m.trailParticle.trim() !== "") {
+                e.level.runCommandSilent(
+                    'particle ' + m.trailParticle + ' ' + e.x + ' ' + e.y + ' ' + e.z + ' 0 0 0 0 1 force'
+                );
+            }
+
         } catch (err) {
             list.splice(i, 1);
         }

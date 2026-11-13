@@ -33,7 +33,11 @@ StartupEvents.registry("palladium:abilities", (event) => {
     .addProperty("pitch_offset", "float", -5.0, "Pitch offset")
     .addProperty("yaw_inaccuracy", "float", 4.0, "Yaw inaccuracy")
     .addProperty("pitch_inaccuracy", "float", 4.0, "Pitch inaccuracy")
-    // Propiedades de Homing y Combate
+    
+    // Propiedad de Apariencia (Partícula de rastro)
+    .addProperty("trail_particle", "string", "minecraft:flame", "The particle to show along the missile path")
+
+    // Propiedades de Homing y Combate (Sin cooldown en KubeJS)
     .addProperty("range", "float", 40.0, "Target search range")
     .addProperty(
       "max_targets",
@@ -43,7 +47,6 @@ StartupEvents.registry("palladium:abilities", (event) => {
     )
     .addProperty("speed", "float", 2.75, "Speed of the missile")
     .addProperty("turn", "float", 0.3, "Steering turn rate")
-    .addProperty("cooldown", "integer", 40, "Cooldown ticks between volleys")
     .addProperty("direct_damage", "float", 25.0, "Direct damage on impact")
     .addProperty("splash_damage", "float", 8.0, "Splash damage")
     .addProperty("blast_radius", "float", 2.5, "Blast radius")
@@ -54,6 +57,7 @@ StartupEvents.registry("palladium:abilities", (event) => {
       "Ticks flying upward before homing",
     )
     .addProperty("life", "integer", 140, "Max lifetime ticks")
+    
     // Propiedades de Explosión
     .addProperty(
       "real_explosion",
@@ -69,15 +73,9 @@ StartupEvents.registry("palladium:abilities", (event) => {
       "Explosion breaks blocks",
     )
     .addProperty("explosion_fire", "boolean", false, "Explosion sets fire")
+    
     .tick((entity, entry, holder, enabled) => {
       if (!enabled || !entity.isPlayer()) return;
-
-      let cooldown = entry.getPropertyByName("cooldown");
-      let cd = entity.persistentData.getInt("satsu_homing_cd");
-      if (cd > 0) {
-        entity.persistentData.putInt("satsu_homing_cd", cd - 1);
-        return;
-      }
 
       let range = entry.getPropertyByName("range");
       let maxTargets = entry.getPropertyByName("max_targets");
@@ -91,6 +89,8 @@ StartupEvents.registry("palladium:abilities", (event) => {
       let TURN = entry.getPropertyByName("turn");
       let LAUNCH_TICKS = entry.getPropertyByName("launch_ticks");
       let LIFE = entry.getPropertyByName("life");
+
+      let TRAIL_PARTICLE = entry.getPropertyByName("trail_particle");
 
       let DIRECT_DMG = entry.getPropertyByName("direct_damage");
       let SPLASH_DMG = entry.getPropertyByName("splash_damage");
@@ -162,6 +162,7 @@ StartupEvents.registry("palladium:abilities", (event) => {
           turn: TURN,
           launchTicks: LAUNCH_TICKS,
           life: LIFE,
+          trailParticle: TRAIL_PARTICLE,
           directDamage: DIRECT_DMG,
           stackHits: true,
           splashDamage: SPLASH_DMG,
@@ -172,6 +173,5 @@ StartupEvents.registry("palladium:abilities", (event) => {
           explosionFire: EXP_FIRE,
         });
       }
-      entity.persistentData.putInt("satsu_homing_cd", cooldown);
     });
 });
