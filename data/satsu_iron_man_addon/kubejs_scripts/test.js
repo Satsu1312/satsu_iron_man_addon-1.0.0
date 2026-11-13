@@ -15,9 +15,20 @@ function centerY(e) {
     try { return e.y + e.bbHeight * 0.5; } catch (err) { return e.y + 0.8; }
 }
 
+// Valida si la entidad es un objetivo válido: excluye al dueño y a los soportes de armadura, pero permite jugadores y mobs
 function isTarget(e, owner) {
-    if (e === owner || e.isPlayer() || !e.alive) return false;
-    try { return e.isMonster(); } catch (err) { return e.living && e.type != 'minecraft:armor_stand'; }
+    // Si es el dueño, o la entidad está muerta, se descarta al instante
+    if (e === owner || !e.alive) return false;
+
+    // Si es cualquier otro jugador, SÍ es un objetivo válido (permite PvP)
+    if (e.isPlayer()) return true;
+
+    // Para los mobs, mantiene tu lógica original de monstruos y entidades vivas sin soportes de armadura
+    try { 
+        return e.isMonster(); 
+    } catch (err) { 
+        return e.living && e.type != 'minecraft:armor_stand'; 
+    }
 }
 
 global.findTargets = function(player, range, maxTargets) {
@@ -36,11 +47,14 @@ global.findTargets = function(player, range, maxTargets) {
 function nearestTarget(missile) {
     let best = null;
     let bestDist = 20;
-    let nearby = around(missile.level, missile.x, missile.y, missile.z, 20);
+    let nearby = around(missile.entity.level, missile.entity.x, missile.entity.y, missile.entity.z, 20);
     for (let e of nearby) {
-        if (isTarget(e, null)) {
-            let d = dist(e.x, e.y, e.z, missile.x, missile.y, missile.z);
-            if (d < bestDist) { bestDist = d; best = e; }
+        if (isTarget(e, missile.owner)) {
+            let d = dist(e.x, e.y, e.z, missile.entity.x, missile.entity.y, missile.entity.z);
+            if (d < bestDist) {
+                bestDist = d;
+                best = e;
+            }
         }
     }
     return best;
@@ -54,37 +68,44 @@ function hurt(t, amount) {
     try { t.attack(amount); } catch (err) { t.setHealth(Math.max(0, t.health - amount)); }
 }
 
-function directHit(m, directDamage, stackHits) {
+function directHit(m) {
     let best = null;
     let bestD = 2.5;
     let nearby = around(m.entity.level, m.x, m.y, m.z, 2.5);
     for (let t of nearby) {
-        if (isTarget(t, null)) {
+        if (isTarget(t, m.owner)) {
             let d = dist(t.x, centerY(t), t.z, m.x, m.y, m.z);
-            if (d < bestD) { bestD = d; best = t; }
+            if (d < bestD) {
+                bestD = d;
+                best = t;
+            }
         }
     }
     if (best) {
-        if (stackHits) { try { best.invulnerableTime = 0; } catch (err) {} }
-        hurt(best, directDamage);
-        if (stackHits) { try { best.invulnerableTime = 0; } catch (err) {} }
+        if (m.stackHits) { try { best.invulnerableTime = 0; } catch (err) {} }
+        hurt(best, m.directDamage);
+        if (m.stackHits) { try { best.invulnerableTime = 0; } catch (err) {} }
     }
 }
 
 function detonate(m) {
     let e = m.entity;
-    directHit(m, m.directDamage, m.stackHits);
+    directHit(m);
     let exploded = false;
     if (m.realExplosion) {
         try {
             let interaction = m.explosionBreaksBlocks ? SatsuHomingExplosionInteraction.BLOCK : SatsuHomingExplosionInteraction.NONE;
-            e.level.explode(null, m.x, m.y, m.z, m.explosionStrength, m.explosionFire, interaction);
+            e.level.explode(m.owner, m.x, m.y, m.z, m.explosionStrength, m.explosionFire, interaction);
             exploded = true;
         } catch (err) {}
     }
     if (!exploded) {
         let nearby = around(e.level, m.x, m.y, m.z, m.blastRadius);
-        for (let t of nearby) { if (isTarget(t, null)) { hurt(t, m.splashDamage); } }
+        for (let t of nearby) {
+            if (isTarget(t, m.owner)) {
+                hurt(t, m.splashDamage);
+            }
+        }
     }
     if (e.alive) removeEntity(e);
 }
@@ -106,7 +127,7 @@ ServerEvents.tick(event => {
             m.x = e.x; m.y = e.y; m.z = e.z;
 
             if (m.age >= m.launchTicks) {
-                if (!m.target || !m.target.alive) m.target = nearestTarget(e);
+                if (!m.target || !m.target.alive) m.target = nearestTarget(m);
 
                 if (m.target) {
                     let dx = m.target.x - e.x;
@@ -129,7 +150,6 @@ ServerEvents.tick(event => {
             e.setMotion(m.vx, m.vy, m.vz);
             try { e.hurtMarked = true; } catch (err) {}
 
-            // Rastro de partículas configurado desde el JSON
             if (m.trailParticle && m.trailParticle.trim() !== "") {
                 e.level.runCommandSilent(
                     'particle ' + m.trailParticle + ' ' + e.x + ' ' + e.y + ' ' + e.z + ' 0 0 0 0 1 force'

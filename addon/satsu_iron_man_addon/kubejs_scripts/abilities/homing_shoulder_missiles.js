@@ -33,9 +33,14 @@ StartupEvents.registry("palladium:abilities", (event) => {
     .addProperty("pitch_offset", "float", -5.0, "Pitch offset")
     .addProperty("yaw_inaccuracy", "float", 4.0, "Yaw inaccuracy")
     .addProperty("pitch_inaccuracy", "float", 4.0, "Pitch inaccuracy")
-    
+
     // Propiedad de Apariencia (Partícula de rastro)
-    .addProperty("trail_particle", "string", "minecraft:flame", "The particle to show along the missile path")
+    .addProperty(
+      "trail_particle",
+      "string",
+      "minecraft:flame",
+      "The particle to show along the missile path",
+    )
 
     // Propiedades de Homing y Combate (Sin cooldown en KubeJS)
     .addProperty("range", "float", 40.0, "Target search range")
@@ -57,7 +62,7 @@ StartupEvents.registry("palladium:abilities", (event) => {
       "Ticks flying upward before homing",
     )
     .addProperty("life", "integer", 140, "Max lifetime ticks")
-    
+
     // Propiedades de Explosión
     .addProperty(
       "real_explosion",
@@ -73,7 +78,7 @@ StartupEvents.registry("palladium:abilities", (event) => {
       "Explosion breaks blocks",
     )
     .addProperty("explosion_fire", "boolean", false, "Explosion sets fire")
-    
+
     .tick((entity, entry, holder, enabled) => {
       if (!enabled || !entity.isPlayer()) return;
 
@@ -150,6 +155,7 @@ StartupEvents.registry("palladium:abilities", (event) => {
 
         global.satsuHomingMissiles.push({
           entity: projectile,
+          owner: entity,
           target: targets[i % targets.length],
           age: 0,
           x: projectile.x,
@@ -175,3 +181,7 @@ StartupEvents.registry("palladium:abilities", (event) => {
       }
     });
 });
+
+function toRadians(degrees) {
+  return (degrees * Math.PI) / 180;
+}
