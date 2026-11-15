@@ -72,7 +72,7 @@ function hurt(t, amount) {
 function detonate(m) {
     let e = m.entity;
 
-    // Aplica el daño directo fijo de 0.1 anulando la inmunidad temporal
+    // 1. Aplica el daño directo fijo de 0.1 anulando i-frames
     if (m.directDamage > 0) {
         let nearby = around(e.level, m.x, m.y, m.z, 2.5);
         for (let t of nearby) {
@@ -88,10 +88,11 @@ function detonate(m) {
         }
     }
 
+    // 2. Ejecuta la explosión real de forma nativa
     if (m.realExplosion) {
         try {
             let interaction = m.explosionBreaksBlocks ? SatsuHomingExplosionInteraction.BLOCK : SatsuHomingExplosionInteraction.NONE;
-            e.level.explode(m.owner, m.x, m.y, m.z, m.explosionStrength, m.explosionFire, interaction);
+            e.level.explode(m.owner, m.x, m.y, m.z, Number(m.explosionStrength), false, interaction);
         } catch (err) {}
     }
 
