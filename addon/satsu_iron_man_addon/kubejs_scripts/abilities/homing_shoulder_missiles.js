@@ -42,7 +42,7 @@ StartupEvents.registry("palladium:abilities", (event) => {
       "The particle to show along the missile path",
     )
 
-    // Propiedades de Homing y Combate
+    // Propiedades de Homing y Combate (Sin direct_damage)
     .addProperty("range", "float", 40.0, "Target search range")
     .addProperty(
       "max_targets",
@@ -52,7 +52,6 @@ StartupEvents.registry("palladium:abilities", (event) => {
     )
     .addProperty("speed", "float", 2.75, "Speed of the missile")
     .addProperty("turn", "float", 0.3, "Steering turn rate")
-    .addProperty("direct_damage", "float", 25.0, "Direct damage per missile") // <-- Daño directo activo
     .addProperty(
       "launch_ticks",
       "integer",
@@ -90,7 +89,6 @@ StartupEvents.registry("palladium:abilities", (event) => {
       let COUNT = entry.getPropertyByName("missiles_count");
       let SPEED = entry.getPropertyByName("speed");
       let TURN = entry.getPropertyByName("turn");
-      let DIRECT_DMG = entry.getPropertyByName("direct_damage");
       let LAUNCH_TICKS = entry.getPropertyByName("launch_ticks");
       let LIFE = entry.getPropertyByName("life");
 
@@ -162,7 +160,7 @@ StartupEvents.registry("palladium:abilities", (event) => {
           vz: vz,
           speed: SPEED,
           turn: TURN,
-          directDamage: DIRECT_DMG,
+          directDamage: 0.1, // <-- Daño directo fijo e interno por defecto
           launchTicks: LAUNCH_TICKS,
           life: LIFE,
           trailParticle: TRAIL_PARTICLE,

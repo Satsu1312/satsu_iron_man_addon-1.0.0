@@ -15,15 +15,16 @@ function centerY(e) {
     try { return e.y + e.bbHeight * 0.5; } catch (err) { return e.y + 0.8; }
 }
 
-// Valida si la entidad es un objetivo válido: excluye al dueño y a los soportes de armadura, pero permite jugadores y mobs
 function isTarget(e, owner) {
-    // Si es el dueño, o la entidad está muerta, se descarta al instante
     if (e === owner || !e.alive) return false;
 
-    // Si es cualquier otro jugador, SÍ es un objetivo válido (permite PvP)
+    let type = '' + e.type;
+    if (type.includes('item') || type.includes('experience_orb')) {
+        return false;
+    }
+
     if (e.isPlayer()) return true;
 
-    // Para los mobs, mantiene tu lógica original de monstruos y entidades vivas sin soportes de armadura
     try { 
         return e.isMonster(); 
     } catch (err) { 
@@ -68,45 +69,32 @@ function hurt(t, amount) {
     try { t.attack(amount); } catch (err) { t.setHealth(Math.max(0, t.health - amount)); }
 }
 
-function directHit(m) {
-    let best = null;
-    let bestD = 2.5;
-    let nearby = around(m.entity.level, m.x, m.y, m.z, 2.5);
-    for (let t of nearby) {
-        if (isTarget(t, m.owner)) {
-            let d = dist(t.x, centerY(t), t.z, m.x, m.y, m.z);
-            if (d < bestD) {
-                bestD = d;
-                best = t;
+function detonate(m) {
+    let e = m.entity;
+
+    // Aplica el daño directo fijo de 0.1 anulando la inmunidad temporal
+    if (m.directDamage > 0) {
+        let nearby = around(e.level, m.x, m.y, m.z, 2.5);
+        for (let t of nearby) {
+            if (isTarget(t, m.owner)) {
+                let d = dist(t.x, centerY(t), t.z, m.x, m.y, m.z);
+                if (d <= 2.5) {
+                    try { t.invulnerableTime = 0; } catch (err) {}
+                    hurt(t, m.directDamage);
+                    try { t.invulnerableTime = 0; } catch (err) {}
+                    break;
+                }
             }
         }
     }
-    if (best) {
-        if (m.stackHits) { try { best.invulnerableTime = 0; } catch (err) {} }
-        hurt(best, m.directDamage);
-        if (m.stackHits) { try { best.invulnerableTime = 0; } catch (err) {} }
-    }
-}
 
-function detonate(m) {
-    let e = m.entity;
-    directHit(m);
-    let exploded = false;
     if (m.realExplosion) {
         try {
             let interaction = m.explosionBreaksBlocks ? SatsuHomingExplosionInteraction.BLOCK : SatsuHomingExplosionInteraction.NONE;
             e.level.explode(m.owner, m.x, m.y, m.z, m.explosionStrength, m.explosionFire, interaction);
-            exploded = true;
         } catch (err) {}
     }
-    if (!exploded) {
-        let nearby = around(e.level, m.x, m.y, m.z, m.blastRadius);
-        for (let t of nearby) {
-            if (isTarget(t, m.owner)) {
-                hurt(t, m.splashDamage);
-            }
-        }
-    }
+
     if (e.alive) removeEntity(e);
 }
 
