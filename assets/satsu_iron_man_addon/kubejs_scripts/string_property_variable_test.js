@@ -682,17 +682,17 @@ PalladiumEvents.registerPropertiesClientSided((event) => {
   event.registerProperty(
     "satsu_iron_man_addon.PrimaryColour",
     "integer",
-    0xc7001d,
+    0xffffff,
   );
   event.registerProperty(
     "satsu_iron_man_addon.SecondaryColour",
     "integer",
-    0xffce6b,
+    0xffffff,
   );
   event.registerProperty(
     "satsu_iron_man_addon.TertiaryColour",
     "integer",
-    0x1f1f1f,
+    0xffffff,
   );
   event.registerProperty(
     "satsu_iron_man_addon_beam_core_color",
