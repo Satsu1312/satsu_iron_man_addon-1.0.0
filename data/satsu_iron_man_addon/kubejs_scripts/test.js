@@ -1,152 +1,320 @@
-const SatsuHomingExplosionInteraction = Java.loadClass('net.minecraft.world.level.Level$ExplosionInteraction');
-
 global.satsuHomingMissiles = global.satsuHomingMissiles || [];
 
-function dist(ax, ay, az, bx, by, bz) {
-    let dx = ax - bx, dy = ay - by, dz = az - bz;
-    return Math.sqrt(dx * dx + dy * dy + dz * dz);
+function distSq(ax, ay, az, bx, by, bz) {
+  let dx = ax - bx,
+    dy = ay - by,
+    dz = az - bz;
+  return dx * dx + dy * dy + dz * dz;
 }
 
 function around(level, x, y, z, r) {
-    return level.getEntitiesWithin(AABB.of(x - r, y - r, z - r, x + r, y + r, z + r));
+  return level.getEntitiesWithin(
+    AABB.of(x - r, y - r, z - r, x + r, y + r, z + r),
+  );
 }
 
 function centerY(e) {
-    try { return e.y + e.bbHeight * 0.5; } catch (err) { return e.y + 0.8; }
+  try {
+    return e.y + e.bbHeight * 0.5;
+  } catch (err) {
+    return e.y + 0.8;
+  }
 }
 
 function isTarget(e, owner) {
-    if (e === owner || !e.alive) return false;
+  if (e === owner || !e.alive) return false;
 
-    let type = '' + e.type;
-    if (type.includes('item') || type.includes('experience_orb')) {
-        return false;
-    }
+  let type = "" + e.type;
+  if (type.includes("item") || type.includes("experience_orb")) {
+    return false;
+  }
 
-    if (e.isPlayer()) return true;
+  if (e.isPlayer()) return true;
 
-    try { 
-        return e.isMonster(); 
-    } catch (err) { 
-        return e.living && e.type != 'minecraft:armor_stand'; 
-    }
+  try {
+    return e.isMonster();
+  } catch (err) {
+    return e.living && e.type != "minecraft:armor_stand";
+  }
 }
 
-global.findTargets = function(player, range, maxTargets) {
-    let found = [];
-    let nearby = around(player.level, player.x, player.y, player.z, range);
-    for (let e of nearby) {
-        if (isTarget(e, player)) {
-            let d = dist(e.x, e.y, e.z, player.x, player.y, player.z);
-            if (d <= range) found.push({ entity: e, d: d });
-        }
-    }
-    found.sort((a, b) => a.d - b.d);
-    return found.slice(0, maxTargets).map(f => f.entity);
+global.findTargets = function (player, range, maxTargets) {
+  let rSq = range * range;
+  let found = [];
+  let nearby = around(player.level, player.x, player.y, player.z, range);
+
+  for (let i = 0; i < nearby.length; i++) {
+    let e = nearby[i];
+    if (!isTarget(e, player)) continue;
+    let d2 = distSq(e.x, e.y, e.z, player.x, player.y, player.z);
+    if (d2 <= rSq) found.push({ entity: e, d2: d2 });
+  }
+
+  found.sort((a, b) => a.d2 - b.d2);
+  let limit = Math.min(maxTargets, found.length);
+  let result = [];
+  for (let i = 0; i < limit; i++) {
+    result.push(found[i].entity);
+  }
+  return result;
 };
 
 function nearestTarget(missile) {
-    let best = null;
-    let bestDist = 20;
-    let nearby = around(missile.entity.level, missile.entity.x, missile.entity.y, missile.entity.z, 20);
-    for (let e of nearby) {
-        if (isTarget(e, missile.owner)) {
-            let d = dist(e.x, e.y, e.z, missile.entity.x, missile.entity.y, missile.entity.z);
-            if (d < bestDist) {
-                bestDist = d;
-                best = e;
-            }
-        }
+  let e = missile.entity;
+  let best = null;
+  let bestDistSq = 400;
+  let nearby = around(e.level, e.x, e.y, e.z, 20);
+
+  for (let i = 0; i < nearby.length; i++) {
+    let candidate = nearby[i];
+    if (!isTarget(candidate, missile.owner)) continue;
+    let d2 = distSq(candidate.x, candidate.y, candidate.z, e.x, e.y, e.z);
+    if (d2 < bestDistSq) {
+      bestDistSq = d2;
+      best = candidate;
     }
-    return best;
+  }
+  return best;
 }
 
 function removeEntity(e) {
-    try { e.discard(); } catch (err) { try { e.kill(); } catch (err2) {} }
+  if (!e) return;
+  try {
+    e.discard();
+  } catch (err) {
+    try {
+      e.kill();
+    } catch (err2) {}
+  }
 }
 
 function hurt(t, amount) {
-    try { t.attack(amount); } catch (err) { t.setHealth(Math.max(0, t.health - amount)); }
+  try {
+    t.attack(amount);
+  } catch (err) {
+    t.setHealth(Math.max(0, t.health - amount));
+  }
+}
+
+function isProtectedBlock(id) {
+  return (
+    id === "minecraft:air" ||
+    id === "minecraft:cave_air" ||
+    id === "minecraft:void_air" ||
+    id === "minecraft:bedrock" ||
+    id === "minecraft:barrier" ||
+    id === "minecraft:command_block" ||
+    id === "minecraft:chain_command_block" ||
+    id === "minecraft:repeating_command_block" ||
+    id === "minecraft:structure_block" ||
+    id === "minecraft:structure_void" ||
+    id === "minecraft:light" ||
+    id === "minecraft:jigsaw" ||
+    id === "minecraft:end_portal" ||
+    id === "minecraft:end_portal_frame" ||
+    id === "minecraft:end_gateway" ||
+    id === "minecraft:nether_portal"
+  );
+}
+
+function destroyBlocksInRadius(level, cx, cy, cz, radius, dropItems) {
+  if (!level || radius <= 0) return;
+
+  let r = Math.ceil(radius);
+  let rSq = radius * radius;
+  let baseX = Math.floor(cx);
+  let baseY = Math.floor(cy);
+  let baseZ = Math.floor(cz);
+  let brokenCount = 0;
+
+  for (let x = -r; x <= r; x++) {
+    let x2 = x * x;
+    if (x2 > rSq) continue;
+
+    for (let y = -r; y <= r; y++) {
+      let xy2 = x2 + y * y;
+      if (xy2 > rSq) continue;
+
+      for (let z = -r; z <= r; z++) {
+        if (xy2 + z * z > rSq) continue;
+
+        let bx = baseX + x;
+        let by = baseY + y;
+        let bz = baseZ + z;
+
+        try {
+          let block = level.getBlock(bx, by, bz);
+          if (!block) continue;
+
+          let id = "" + block.getId();
+          if (isProtectedBlock(id)) continue;
+
+          if (dropItems) {
+            try {
+              block.popItemFromFace(block.item, "up");
+            } catch (errDrop) {}
+          }
+          block.set("minecraft:air");
+          brokenCount++;
+        } catch (err) {
+          console.warn(
+            "[SATSU DEBUG] Error rompiendo en " +
+              bx +
+              "," +
+              by +
+              "," +
+              bz +
+              ": " +
+              err,
+          );
+        }
+      }
+    }
+  }
+
+  console.info(
+    "[SATSU DEBUG] Detonacion en (" +
+      baseX +
+      "," +
+      baseY +
+      "," +
+      baseZ +
+      ") radio=" +
+      radius +
+      " bloques rotos=" +
+      brokenCount,
+  );
 }
 
 function detonate(m) {
-    let e = m.entity;
+  let e = m.entity;
+  let level = e ? e.level : null;
+  if (!level) {
+    console.warn("[SATSU DEBUG] detonate sin level");
+    return;
+  }
 
-    // 1. Aplica el daño directo fijo de 0.1 anulando i-frames
-    if (m.directDamage > 0) {
-        let nearby = around(e.level, m.x, m.y, m.z, 2.5);
-        for (let t of nearby) {
-            if (isTarget(t, m.owner)) {
-                let d = dist(t.x, centerY(t), t.z, m.x, m.y, m.z);
-                if (d <= 2.5) {
-                    try { t.invulnerableTime = 0; } catch (err) {}
-                    hurt(t, m.directDamage);
-                    try { t.invulnerableTime = 0; } catch (err) {}
-                    break;
-                }
-            }
-        }
-    }
+  let dxPos = m.x;
+  let dyPos = m.y;
+  let dzPos = m.z;
+  let strength = Number(m.explosionStrength) || 0;
 
-    // 2. Ejecuta la explosión real de forma nativa
-    if (m.realExplosion) {
+  console.info(
+    "[SATSU DEBUG] detonate() breaks=" +
+      m.explosionBreaksBlocks +
+      " strength=" +
+      strength +
+      " pos=" +
+      dxPos.toFixed(1) +
+      "," +
+      dyPos.toFixed(1) +
+      "," +
+      dzPos.toFixed(1),
+  );
+
+  if (m.directDamage > 0) {
+    let nearbyDirect = around(level, dxPos, dyPos, dzPos, 2.5);
+    for (let i = 0; i < nearbyDirect.length; i++) {
+      let t = nearbyDirect[i];
+      if (!isTarget(t, m.owner)) continue;
+      let d2 = distSq(t.x, centerY(t), t.z, dxPos, dyPos, dzPos);
+      if (d2 <= 6.25) {
         try {
-            let interaction = m.explosionBreaksBlocks ? SatsuHomingExplosionInteraction.BLOCK : SatsuHomingExplosionInteraction.NONE;
-            e.level.explode(m.owner, m.x, m.y, m.z, Number(m.explosionStrength), false, interaction);
+          t.invulnerableTime = 0;
         } catch (err) {}
+        hurt(t, m.directDamage);
+        try {
+          t.invulnerableTime = 0;
+        } catch (err) {}
+        break;
+      }
     }
+  }
 
-    if (e.alive) removeEntity(e);
+  if (m.explosionBreaksBlocks && strength > 0) {
+    let blockRadius = Math.max(0.75, strength * 1.6);
+    destroyBlocksInRadius(level, dxPos, dyPos, dzPos, blockRadius, true);
+  }
+
+  if (e && e.alive) removeEntity(e);
 }
 
-ServerEvents.tick(event => {
-    let list = global.satsuHomingMissiles;
-    for (let i = list.length - 1; i >= 0; i--) {
-        let m = list[i];
-        try {
-            let e = m.entity;
+ServerEvents.tick((event) => {
+  let list = global.satsuHomingMissiles;
+  if (!list || list.length === 0) return;
 
-            if (!e.alive || m.age > m.life) {
-                detonate(m);
-                list.splice(i, 1);
-                continue;
-            }
+  for (let i = list.length - 1; i >= 0; i--) {
+    let m = list[i];
+    try {
+      let e = m.entity;
+      if (!e) {
+        list.splice(i, 1);
+        continue;
+      }
 
-            m.age++;
-            m.x = e.x; m.y = e.y; m.z = e.z;
+      if (e.alive) {
+        m.x = e.x;
+        m.y = e.y;
+        m.z = e.z;
+      }
 
-            if (m.age >= m.launchTicks) {
-                if (!m.target || !m.target.alive) m.target = nearestTarget(m);
+      if (!e.alive || m.age >= m.life) {
+        detonate(m);
+        list.splice(i, 1);
+        continue;
+      }
 
-                if (m.target) {
-                    let dx = m.target.x - e.x;
-                    let dy = centerY(m.target) - e.y;
-                    let dz = m.target.z - e.z;
-                    let len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+      m.age++;
 
-                    if (len < 1.5) {
-                        detonate(m);
-                        list.splice(i, 1);
-                        continue;
-                    }
-
-                    m.vx += (dx / len * m.speed - m.vx) * m.turn;
-                    m.vy += (dy / len * m.speed - m.vy) * m.turn;
-                    m.vz += (dz / len * m.speed - m.vz) * m.turn;
-                }
-            }
-
-            e.setMotion(m.vx, m.vy, m.vz);
-            try { e.hurtMarked = true; } catch (err) {}
-
-            if (m.trailParticle && m.trailParticle.trim() !== "") {
-                e.level.runCommandSilent(
-                    'particle ' + m.trailParticle + ' ' + e.x + ' ' + e.y + ' ' + e.z + ' 0 0 0 0 1 force'
-                );
-            }
-
-        } catch (err) {
-            list.splice(i, 1);
+      if (m.age >= m.launchTicks) {
+        if (!m.target || !m.target.alive) {
+          m.target = nearestTarget(m);
         }
+
+        if (m.target) {
+          let dx = m.target.x - e.x;
+          let dy = centerY(m.target) - e.y;
+          let dz = m.target.z - e.z;
+          let lenSq = dx * dx + dy * dy + dz * dz;
+
+          if (lenSq < 2.25) {
+            detonate(m);
+            list.splice(i, 1);
+            continue;
+          }
+
+          let invLen = 1 / Math.sqrt(lenSq);
+          let desiredVx = dx * invLen * m.speed;
+          let desiredVy = dy * invLen * m.speed;
+          let desiredVz = dz * invLen * m.speed;
+
+          m.vx += (desiredVx - m.vx) * m.turn;
+          m.vy += (desiredVy - m.vy) * m.turn;
+          m.vz += (desiredVz - m.vz) * m.turn;
+        }
+      }
+
+      e.setMotion(m.vx, m.vy, m.vz);
+      try {
+        e.hurtMarked = true;
+      } catch (err) {}
+
+      if (m.trailParticle && m.trailParticle.trim() !== "") {
+        e.level.runCommandSilent(
+          "particle " +
+            m.trailParticle +
+            " " +
+            e.x.toFixed(2) +
+            " " +
+            e.y.toFixed(2) +
+            " " +
+            e.z.toFixed(2) +
+            " 0 0 0 0 1 force",
+        );
+      }
+    } catch (err) {
+      console.warn("[SATSU DEBUG] Error en tick de misil: " + err);
+      list.splice(i, 1);
     }
+  }
 });

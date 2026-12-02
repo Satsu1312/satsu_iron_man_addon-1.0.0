@@ -1,11 +1,11 @@
 StartupEvents.registry("palladium:abilities", (event) => {
+
   event
     .create("satsu_iron_man_addon:homing_shoulder_missiles")
     .icon(palladium.createItemIcon("minecraft:firework_rocket"))
     .documentationDescription(
       "Fires configurable homing micro-missiles from shoulder offsets.",
     )
-    // Propiedades de Proyectil y Offset
     .addProperty(
       "entity_type",
       "string",
@@ -33,16 +33,12 @@ StartupEvents.registry("palladium:abilities", (event) => {
     .addProperty("pitch_offset", "float", -5.0, "Pitch offset")
     .addProperty("yaw_inaccuracy", "float", 4.0, "Yaw inaccuracy")
     .addProperty("pitch_inaccuracy", "float", 4.0, "Pitch inaccuracy")
-
-    // Propiedad de Apariencia (Partícula de rastro)
     .addProperty(
       "trail_particle",
       "string",
       "minecraft:flame",
       "The particle to show along the missile path",
     )
-
-    // Propiedades de Homing y Combate (Sin direct_damage)
     .addProperty("range", "float", 40.0, "Target search range")
     .addProperty(
       "max_targets",
@@ -59,29 +55,28 @@ StartupEvents.registry("palladium:abilities", (event) => {
       "Ticks flying upward before homing",
     )
     .addProperty("life", "integer", 140, "Max lifetime ticks")
-
-    // Propiedades de Explosión
     .addProperty(
       "real_explosion",
       "boolean",
       true,
-      "Use real Minecraft explosion",
+      "Enable area blast damage on detonation",
     )
-    .addProperty("explosion_strength", "float", 0.85, "Explosion strength")
+    .addProperty("explosion_strength", "float", 0.85, "Blast radius and power")
     .addProperty(
       "explosion_breaks_blocks",
       "boolean",
       true,
-      "Explosion breaks blocks",
+      "Destroy blocks within blast area when enabled",
     )
-    .addProperty("explosion_fire", "boolean", false, "Explosion sets fire")
 
     .tick((entity, entry, holder, enabled) => {
       if (!enabled || !entity.isPlayer()) return;
 
       let range = entry.getPropertyByName("range");
       let maxTargets = entry.getPropertyByName("max_targets");
-      let targets = global.findTargets(entity, range, maxTargets);
+      let targets = global.findTargets
+        ? global.findTargets(entity, range, maxTargets)
+        : [];
       if (targets.length === 0) return;
 
       let TYPE = entry.getPropertyByName("entity_type");
@@ -91,13 +86,19 @@ StartupEvents.registry("palladium:abilities", (event) => {
       let TURN = entry.getPropertyByName("turn");
       let LAUNCH_TICKS = entry.getPropertyByName("launch_ticks");
       let LIFE = entry.getPropertyByName("life");
-
       let TRAIL_PARTICLE = entry.getPropertyByName("trail_particle");
-
       let REAL_EXP = entry.getPropertyByName("real_explosion");
       let EXP_STR = entry.getPropertyByName("explosion_strength");
       let EXP_BREAKS = entry.getPropertyByName("explosion_breaks_blocks");
-      let EXP_FIRE = entry.getPropertyByName("explosion_fire");
+
+      console.info(
+        "[SATSU DEBUG] Tick disparo -> breaks=" +
+          EXP_BREAKS +
+          " str=" +
+          EXP_STR +
+          " count=" +
+          COUNT,
+      );
 
       const YAW_OFFSET = entry.getPropertyByName("yaw_offset");
       const PITCH_OFFSET = entry.getPropertyByName("pitch_offset");
@@ -108,7 +109,6 @@ StartupEvents.registry("palladium:abilities", (event) => {
 
       for (let i = 0; i < COUNT; i++) {
         let sideYawOffset = i % 2 === 0 ? YAW_OFFSET : -YAW_OFFSET;
-
         let calcYawInacc = Math.random() * 2 * YAW_INACC - YAW_INACC;
         let calcPitchInacc = Math.random() * 2 * PITCH_INACC - PITCH_INACC;
 
@@ -160,14 +160,13 @@ StartupEvents.registry("palladium:abilities", (event) => {
           vz: vz,
           speed: SPEED,
           turn: TURN,
-          directDamage: 0.1, // <-- Daño directo fijo e interno por defecto
+          directDamage: 0.1,
           launchTicks: LAUNCH_TICKS,
           life: LIFE,
           trailParticle: TRAIL_PARTICLE,
           realExplosion: REAL_EXP,
           explosionStrength: EXP_STR,
           explosionBreaksBlocks: EXP_BREAKS,
-          explosionFire: EXP_FIRE,
         });
       }
     });
@@ -176,3 +175,5 @@ StartupEvents.registry("palladium:abilities", (event) => {
 function toRadians(degrees) {
   return (degrees * Math.PI) / 180;
 }
+
+global.satsuHomingMissiles = global.satsuHomingMissiles || [];
