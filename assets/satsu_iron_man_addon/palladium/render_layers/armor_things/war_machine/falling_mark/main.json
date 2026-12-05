@@ -5,7 +5,7 @@
       "type": "geckolib:default",
       "model": "satsu_iron_man_addon:geo/armor_models/iron_man/full_body_fall/main.geo.json",
       "texture": {
-        "base": "satsu_iron_man_addon:textures/models/war_machine/no_light/#Y_#X.png",
+        "base": "satsu_iron_man_addon:textures/models/war_machine/no_light/#Y_#X_primary.png",
         "transformers": [
           {
             "type": "palladium:alpha_mask",
@@ -43,7 +43,110 @@
           }
         }
       ],
-      "conditions": []
+      "conditions": [],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.PrimaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/full_body_fall/main.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/war_machine/no_light/#Y_#X_secondary.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/sentry/main/transformation_#TIMER.png"
+          }
+        ],
+        "variables": {
+          "X": {
+            "type": "palladium:string_property",
+            "property": "satsu_iron_man_addon_mark_property",
+            "fallback": "mark_1"
+          },
+          "Y": {
+            "type": "palladium:string_property",
+            "property": "satsu_iron_man_war_machine_or_iron_patriot",
+            "fallback": "war_machine"
+          },
+          "TIMER": {
+            "type": "palladium:ability_integer_property",
+            "power": "satsu_iron_man_addon:war_machine/marks/mecano_calll",
+            "ability": "give_armor.falling",
+            "property": "value",
+            "min": 0,
+            "max": 16
+          }
+        }
+      },
+      "animation_file": "satsu_iron_man_addon:animations/fall_mark_animation.geo.json",
+      "animation_controller": [
+        {
+          "name": "call_it",
+          "transition_tick_time": 10,
+          "triggers": {
+            "call_to_you": "call"
+          }
+        }
+      ],
+      "conditions": [],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.SecondaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/full_body_fall/main.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/war_machine/no_light/#Y_#X_thirty.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/sentry/main/transformation_#TIMER.png"
+          }
+        ],
+        "variables": {
+          "X": {
+            "type": "palladium:string_property",
+            "property": "satsu_iron_man_addon_mark_property",
+            "fallback": "mark_1"
+          },
+          "Y": {
+            "type": "palladium:string_property",
+            "property": "satsu_iron_man_war_machine_or_iron_patriot",
+            "fallback": "war_machine"
+          },
+          "TIMER": {
+            "type": "palladium:ability_integer_property",
+            "power": "satsu_iron_man_addon:war_machine/marks/mecano_calll",
+            "ability": "give_armor.falling",
+            "property": "value",
+            "min": 0,
+            "max": 16
+          }
+        }
+      },
+      "animation_file": "satsu_iron_man_addon:animations/fall_mark_animation.geo.json",
+      "animation_controller": [
+        {
+          "name": "call_it",
+          "transition_tick_time": 10,
+          "triggers": {
+            "call_to_you": "call"
+          }
+        }
+      ],
+      "conditions": [],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.TertiaryColour",
+        "fallback": 0
+      }
     },
     {
       "type": "geckolib:default",
@@ -104,7 +207,12 @@
             }
           ]
         }
-      ]
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon_beam_core_color",
+        "fallback": 0
+      }
     }
   ]
 }

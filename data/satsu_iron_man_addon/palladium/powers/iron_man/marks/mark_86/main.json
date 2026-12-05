@@ -48,179 +48,200 @@
   },
   "abilities": {
     "hud_armor": {
-      "type": "palladium:gui_overlay",
-      "texture": "#satsu_iron_man_addon:armor_hud/armor_hud",
-      "texture_width": 256,
-      "texture_height": 256,
-      "translate": [0, 0, 0],
-      "rotate": [0, 0, 0],
-      "scale": [1, 1, 1],
-      "alignment": "stretch",
-      "hidden": true,
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:or",
-            "conditions": [
-              {
-                "type": "palladium:and",
-                "conditions": [
-                  {
-                    "type": "palladium:ability_integer_property",
-                    "ability": "mask_animation_timer",
-                    "property": "value",
-                    "min": 17,
-                    "max": 17
-                  },
-                  {
-                    "type": "gravestone:perspective",
-                    "looking": "FIRST_PERSON"
-                  },
-                  {
-                    "type": "palladium:not",
-                    "conditions": [
-                      {
-                        "type": "palladium:or",
-                        "conditions": [
-                          {
-                            "type": "palladium:integer_property",
-                            "property": "satsu_mask_value",
-                            "min": 0,
-                            "max": 0
-                          },
-                          {
-                            "type": "palladium:objective_score",
-                            "objective": "satsu.iron.man.armor.86.old.mask",
-                            "min_score": 0,
-                            "max_score": 0
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "palladium:string_property",
-                    "property": "satsu_iron_man_armor_hud_perspective",
-                    "comparator": "equals",
-                    "compare_to": "first_person"
-                  }
-                ]
-              },
-              {
-                "type": "palladium:and",
-                "conditions": [
-                  {
-                    "type": "palladium:ability_integer_property",
-                    "ability": "mask_animation_timer",
-                    "property": "value",
-                    "min": 17,
-                    "max": 17
-                  },
-                  {
-                    "type": "palladium:not",
-                    "conditions": [
-                      {
-                        "type": "palladium:or",
-                        "conditions": [
-                          {
-                            "type": "palladium:integer_property",
-                            "property": "satsu_mask_value",
-                            "min": 0,
-                            "max": 0
-                          },
-                          {
-                            "type": "palladium:objective_score",
-                            "objective": "satsu.iron.man.armor.86.old.mask",
-                            "min_score": 0,
-                            "max_score": 0
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "palladium:string_property",
-                    "property": "satsu_iron_man_armor_hud_perspective",
-                    "comparator": "equals",
-                    "compare_to": "third_person"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_armor_hud_perspective",
-                "comparator": "equals",
-                "compare_to": "false"
-              }
-            ]
-          },
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:item_in_slot",
-                "item": {
-                  "item": "satsu_iron_man_addon:ia_glases"
+      "main": {
+        "type": "palladium:gui_overlay",
+        "texture": "#satsu_iron_man_addon:armor_hud/armor_hud",
+        "texture_width": 256,
+        "texture_height": 256,
+        "translate": [0, 0, 0],
+        "rotate": [0, 0, 0],
+        "scale": [1, 1, 1],
+        "alignment": "stretch",
+        "hidden": true,
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:or",
+              "conditions": [
+                {
+                  "type": "palladium:and",
+                  "conditions": [
+                    {
+                      "type": "palladium:ability_integer_property",
+                      "ability": "mask_animation_timer",
+                      "property": "value",
+                      "min": 17,
+                      "max": 17
+                    },
+                    {
+                      "type": "gravestone:perspective",
+                      "looking": "FIRST_PERSON"
+                    },
+                    {
+                      "type": "palladium:not",
+                      "conditions": [
+                        {
+                          "type": "palladium:or",
+                          "conditions": [
+                            {
+                              "type": "palladium:integer_property",
+                              "property": "satsu_mask_value",
+                              "min": 0,
+                              "max": 0
+                            },
+                            {
+                              "type": "palladium:objective_score",
+                              "objective": "satsu.iron.man.armor.86.old.mask",
+                              "min_score": 0,
+                              "max_score": 0
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "palladium:string_property",
+                      "property": "satsu_iron_man_armor_hud_perspective",
+                      "comparator": "equals",
+                      "compare_to": "first_person"
+                    }
+                  ]
                 },
-                "slot": "curios:head"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "hud_armor_variable.enable": {
-      "type": "satsu_iron_man_addon:set_property_string",
-      "hidden": true,
-      "hidden_in_bar": true,
-      "name": "satsu_iron_man_armor_hud_enabled",
-      "test_value": "true",
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:ability_enabled",
-            "ability": "hud_armor"
-          }
-        ],
-        "unlocking": []
-      }
-    },
-    "hud_armor_variable.disable": {
-      "type": "satsu_iron_man_addon:set_property_string",
-      "hidden": true,
-      "hidden_in_bar": true,
-      "name": "satsu_iron_man_armor_hud_enabled",
-      "test_value": "false",
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:ability_enabled",
-                "ability": "hud_armor"
-              }
-            ]
-          },
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:item_in_slot",
-                "item": {
-                  "item": "satsu_iron_man_addon:ia_glases"
-                },
-                "slot": "curios:head"
-              }
-            ]
-          }
-        ],
-        "unlocking": []
+                {
+                  "type": "palladium:and",
+                  "conditions": [
+                    {
+                      "type": "palladium:ability_integer_property",
+                      "ability": "mask_animation_timer",
+                      "property": "value",
+                      "min": 17,
+                      "max": 17
+                    },
+                    {
+                      "type": "palladium:not",
+                      "conditions": [
+                        {
+                          "type": "palladium:or",
+                          "conditions": [
+                            {
+                              "type": "palladium:integer_property",
+                              "property": "satsu_mask_value",
+                              "min": 0,
+                              "max": 0
+                            },
+                            {
+                              "type": "palladium:objective_score",
+                              "objective": "satsu.iron.man.armor.86.old.mask",
+                              "min_score": 0,
+                              "max_score": 0
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "palladium:string_property",
+                      "property": "satsu_iron_man_armor_hud_perspective",
+                      "comparator": "equals",
+                      "compare_to": "third_person"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_armor_hud_perspective",
+                  "comparator": "equals",
+                  "compare_to": "false"
+                }
+              ]
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "item": "satsu_iron_man_addon:ia_glases"
+                  },
+                  "slot": "curios:head"
+                }
+              ]
+            }
+          ],
+          "unlocking": [
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 4,
+              "operation_type": ">"
+            }
+          ]
+        }
+      },
+      "hud_armor_variable.enable": {
+        "type": "satsu_iron_man_addon:set_property_string",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "name": "satsu_iron_man_armor_hud_enabled",
+        "test_value": "true",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_enabled",
+              "ability": "hud_armor.main"
+            }
+          ],
+          "unlocking": []
+        }
+      },
+      "hud_armor_variable.disable": {
+        "type": "satsu_iron_man_addon:set_property_string",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "name": "satsu_iron_man_armor_hud_enabled",
+        "test_value": "false",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:ability_enabled",
+                  "ability": "hud_armor.main"
+                }
+              ]
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "item": "satsu_iron_man_addon:ia_glases"
+                  },
+                  "slot": "curios:head"
+                }
+              ]
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ],
+          "unlocking": []
+        }
       }
     },
     "armor": {
@@ -254,17 +275,36 @@
                 "type": "palladium:or",
                 "conditions": [
                   {
+                    "type": "satsu_iron_man_addon:uuid_nbt_check",
+                    "slot": "curios:tecnology_armor",
+                    "nbtKey": "locked_uuid",
+                    "nbtValue": "Active",
+                    "mode": "notEquals",
+                    "usePlayerUUID": "true"
+                  },
+                  {
                     "type": "palladium:string_property",
                     "property": "satsu_iron_man_addon_armor_recharge_mode",
                     "comparator": "equals",
                     "compare_to": "on"
                   },
                   {
-                    "type": "palladium:item_in_slot",
-                    "item": {
-                      "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
-                    },
-                    "slot": "curios:hulkbuster_armor"
+                    "type": "palladium:and",
+                    "conditions": [
+                      {
+                        "type": "palladium:item_in_slot",
+                        "item": {
+                          "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                        },
+                        "slot": "curios:hulkbuster_armor"
+                      },
+                      {
+                        "type": "palladium:string_property",
+                        "property": "satsu_iron_man_addon_transform_hulkbusters",
+                        "comparator": "equals",
+                        "compare_to": "on"
+                      }
+                    ]
                   },
                   {
                     "type": "palladium:has_tag",
@@ -1009,6 +1049,12 @@
         ],
         "unlocking": [
           {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 4,
+            "operation_type": ">"
+          },
+          {
             "type": "palladium:or",
             "conditions": [
               {
@@ -1240,6 +1286,14 @@
             "property": "satsu_iron_man_addon.left_leg",
             "comparator": "equals",
             "compare_to": "on"
+          }
+        ],
+        "unlocking": [
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 2,
+            "operation_type": ">"
           }
         ]
       }
@@ -2974,6 +3028,12 @@
                   "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
                 },
                 "slot": "curios:hulkbuster_armor"
+              },
+              {
+                "type": "palladium:string_property",
+                "property": "satsu_iron_man_addon_transform_hulkbusters",
+                "comparator": "equals",
+                "compare_to": "on"
               }
             ]
           }
@@ -3476,283 +3536,409 @@
         ]
       }
     },
-    "damage_immunity": {
-      "type": "palladium:damage_immunity",
-      "hidden": true,
-      "hidden_in_bar": true,
-      "damage_sources": [
-        "satsu_iron_man_addon:no_oxygen",
-        "minecraft:is_freezing",
-        "minecraft:is_drowning"
-      ],
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:mod_loaded",
-            "mod_id": "ad_astra"
-          },
-          {
-            "type": "palladium:or",
-            "conditions": [
-              {
-                "type": "palladium:and",
-                "conditions": [
-                  {
-                    "type": "palladium:string_property",
-                    "property": "satsu_iron_man_addon_armor_activated",
-                    "comparator": "equals",
-                    "compare_to": "on"
-                  },
-                  {
-                    "type": "palladium:integer_property",
-                    "property": "satsu_mask_value",
-                    "min": 1,
-                    "max": 1
-                  }
-                ]
-              },
-              {
-                "type": "palladium:and",
-                "conditions": [
-                  {
-                    "type": "palladium:objective_score",
-                    "objective": "satsu.iron.man.armor.remote",
-                    "min_score": 1,
-                    "max_score": 1
-                  },
-                  {
-                    "type": "palladium:integer_property",
-                    "property": "satsu_mask_value",
-                    "min": 0,
-                    "max": 1
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "fire_resistance": {
-      "type": "palladium:damage_immunity",
-      "icon": "satsu_iron_man_addon:textures/gui/armors/fire_resistance.png",
-      "title": { "translate": "ability.title.satsu.fire_resistance" },
-      "description": { "translate": "description.iron.man.fire_resistance" },
-      "hidden": false,
-      "hidden_in_bar": true,
-      "gui_position": [-1.35, -2.3],
-      "damage_sources": [
-        "minecraft:is_fire",
-        "minecraft:ignites_armor_stands",
-        "minecraft:is_freezing"
-      ],
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:string_property",
-            "property": "satsu_iron_man_addon_armor_activated",
-            "comparator": "equals",
-            "compare_to": "on"
-          },
-          {
-            "type": "palladium:and",
-            "conditions": [
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.head",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.chest",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.right_arm",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.left_arm",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.right_shoulder",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.left_shoulder",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.right_leg",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.left_leg",
-                "comparator": "equals",
-                "compare_to": "on"
-              }
-            ]
-          },
-          {
-            "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
-            "powers": [
-              "satsu_iron_man_addon:extremis/main",
-              "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
-            ],
-            "namespaces": [],
-            "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
-          }
+    "inmmunities": {
+      "damage_immunity": {
+        "type": "palladium:damage_immunity",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "damage_sources": [
+          "satsu_iron_man_addon:no_oxygen",
+          "minecraft:is_freezing",
+          "minecraft:is_drowning"
         ],
-        "unlocking": [
-          {
-            "type": "palladium:or",
-            "conditions": [
-              {
-                "type": "palladium:ability_unlocked",
-                "ability": "armor"
-              },
-              {
-                "type": "palladium:ability_enabled",
-                "power": "satsu_iron_man_addon:iron_man/main_power/main",
-                "ability": "enable_armor"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "fire_resistance_no_burn": {
-      "type": "gravecore:no_burn",
-      "hidden": true,
-      "hidden_in_bar": true,
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:ability_enabled",
-            "ability": "fire_resistance"
-          },
-          {
-            "type": "palladium:is_on_fire"
-          }
-        ],
-        "unlocking": []
-      }
-    },
-    "projectile_resistance": {
-      "type": "palladium:damage_immunity",
-      "icon": {
-        "type": "palladium:compound",
-        "icons": ["minecraft:arrow", "minecraft:barrier"]
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:mod_loaded",
+              "mod_id": "ad_astra"
+            },
+            {
+              "type": "palladium:or",
+              "conditions": [
+                {
+                  "type": "palladium:and",
+                  "conditions": [
+                    {
+                      "type": "palladium:string_property",
+                      "property": "satsu_iron_man_addon_armor_activated",
+                      "comparator": "equals",
+                      "compare_to": "on"
+                    },
+                    {
+                      "type": "palladium:integer_property",
+                      "property": "satsu_mask_value",
+                      "min": 1,
+                      "max": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "palladium:and",
+                  "conditions": [
+                    {
+                      "type": "palladium:objective_score",
+                      "objective": "satsu.iron.man.armor.remote",
+                      "min_score": 1,
+                      "max_score": 1
+                    },
+                    {
+                      "type": "palladium:integer_property",
+                      "property": "satsu_mask_value",
+                      "min": 0,
+                      "max": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       },
-      "title": { "translate": "ability.title.satsu.projectile_resistance" },
-      "description": {
-        "translate": "description.iron.man.projectile_resistance"
+      "freeze_prevent": {
+        "type": "satsu_iron_man_addon:freeze_prevent",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_enabled",
+              "power": "null",
+              "ability": "damage_immunity"
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "corewithstuff:block_check",
+                  "check_which_block": "minecraft:powder_snow"
+                }
+              ]
+            }
+          ]
+        }
       },
-      "hidden": false,
-      "hidden_in_bar": true,
-      "gui_position": [1.35, -1.25],
-      "damage_sources": ["minecraft:is_projectile"],
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:string_property",
-            "property": "satsu_iron_man_addon_armor_activated",
-            "comparator": "equals",
-            "compare_to": "on"
-          },
-          {
-            "type": "palladium:and",
-            "conditions": [
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.head",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.chest",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.right_arm",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.left_arm",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.right_shoulder",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.left_shoulder",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.right_leg",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.left_leg",
-                "comparator": "equals",
-                "compare_to": "on"
-              }
-            ]
-          },
-          {
-            "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
-            "powers": [
-              "satsu_iron_man_addon:extremis/main",
-              "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
-            ],
-            "namespaces": [],
-            "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
-          }
+      "fire_resistance": {
+        "type": "palladium:damage_immunity",
+        "icon": "satsu_iron_man_addon:textures/gui/armors/fire_resistance.png",
+        "title": { "translate": "ability.title.satsu.fire_resistance" },
+        "description": { "translate": "description.iron.man.fire_resistance" },
+        "hidden": false,
+        "hidden_in_bar": true,
+        "gui_position": [-1.35, -2.3],
+        "damage_sources": [
+          "minecraft:is_fire",
+          "minecraft:ignites_armor_stands",
+          "minecraft:is_freezing"
         ],
-        "unlocking": [
-          {
-            "type": "palladium:or",
-            "conditions": [
-              {
-                "type": "palladium:ability_unlocked",
-                "ability": "armor"
-              },
-              {
-                "type": "palladium:ability_enabled",
-                "power": "satsu_iron_man_addon:iron_man/main_power/main",
-                "ability": "enable_armor"
-              }
-            ]
-          }
-        ]
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_armor_activated",
+              "comparator": "equals",
+              "compare_to": "on"
+            },
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.head",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.chest",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.right_arm",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.left_arm",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.right_shoulder",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.left_shoulder",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.right_leg",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.left_leg",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            },
+            {
+              "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
+              "powers": [
+                "satsu_iron_man_addon:extremis/main",
+                "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
+              ],
+              "namespaces": [],
+              "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
+            }
+          ],
+          "unlocking": [
+            {
+              "type": "palladium:or",
+              "conditions": [
+                {
+                  "type": "palladium:ability_unlocked",
+                  "ability": "armor"
+                },
+                {
+                  "type": "palladium:ability_enabled",
+                  "power": "satsu_iron_man_addon:iron_man/main_power/main",
+                  "ability": "enable_armor"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "fire_resistance_no_burn": {
+        "type": "gravecore:no_burn",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_enabled",
+              "ability": "fire_resistance"
+            },
+            {
+              "type": "palladium:is_on_fire"
+            }
+          ],
+          "unlocking": []
+        }
+      },
+      "projectile_resistance": {
+        "type": "palladium:damage_immunity",
+        "icon": {
+          "type": "palladium:compound",
+          "icons": ["minecraft:arrow", "minecraft:barrier"]
+        },
+        "title": { "translate": "ability.title.satsu.projectile_resistance" },
+        "description": {
+          "translate": "description.iron.man.projectile_resistance"
+        },
+        "hidden": false,
+        "hidden_in_bar": true,
+        "gui_position": [1.35, -1.25],
+        "damage_sources": ["minecraft:is_projectile"],
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_armor_activated",
+              "comparator": "equals",
+              "compare_to": "on"
+            },
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.head",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.chest",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.right_arm",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.left_arm",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.right_shoulder",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.left_shoulder",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.right_leg",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.left_leg",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            },
+            {
+              "type": "satsu_iron_man_addon:disable_if_have_power_or_namespace",
+              "powers": [
+                "satsu_iron_man_addon:extremis/main",
+                "satsu_iron_man_addon:ia_stuff/block_sentinel_functions/main"
+              ],
+              "namespaces": [],
+              "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
+            }
+          ],
+          "unlocking": [
+            {
+              "type": "palladium:or",
+              "conditions": [
+                {
+                  "type": "palladium:ability_unlocked",
+                  "ability": "armor"
+                },
+                {
+                  "type": "palladium:ability_enabled",
+                  "power": "satsu_iron_man_addon:iron_man/main_power/main",
+                  "ability": "enable_armor"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "tacz": {
+        "type": "palladium:damage_immunity",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "damage_sources": ["satsu_iron_man_addon:tacz"],
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:mod_loaded",
+              "mod_id": "tacz"
+            },
+            {
+              "type": "palladium:ability_enabled",
+              "ability": "inmmunities.projectile_resistance"
+            }
+          ],
+          "unlocking": [
+            {
+              "type": "palladium:or",
+              "conditions": [
+                {
+                  "type": "palladium:ability_unlocked",
+                  "ability": "armor"
+                },
+                {
+                  "type": "palladium:ability_enabled",
+                  "power": "satsu_iron_man_addon:iron_man/main_power/main",
+                  "ability": "enable_armor"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "irradiated_effect_immunity": {
+        "type": "satsu_iron_man_addon:effect_immunity",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "effect": "alexscaves:irradiated",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:mod_loaded",
+              "mod_id": "alexscaves"
+            },
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.head",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.chest",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.right_arm",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.left_arm",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.right_shoulder",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.left_shoulder",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.right_leg",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon.left_leg",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
+        }
       }
     },
     "aquatic_breath": {
@@ -3850,73 +4036,6 @@
                 "type": "palladium:ability_enabled",
                 "power": "satsu_iron_man_addon:iron_man/main_power/main",
                 "ability": "enable_armor"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "irradiated_effect_immunity": {
-      "type": "satsu_iron_man_addon:effect_immunity",
-      "hidden": true,
-      "hidden_in_bar": true,
-      "effect": "alexscaves:irradiated",
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:mod_loaded",
-            "mod_id": "alexscaves"
-          },
-          {
-            "type": "palladium:and",
-            "conditions": [
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.head",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.chest",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.right_arm",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.left_arm",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.right_shoulder",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.left_shoulder",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.right_leg",
-                "comparator": "equals",
-                "compare_to": "on"
-              },
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon.left_leg",
-                "comparator": "equals",
-                "compare_to": "on"
               }
             ]
           }
@@ -4264,6 +4383,13 @@
             "type": "palladium:ability_unlocked",
             "ability": "call"
           }
+        ,
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
+          }
         ]
       }
     },
@@ -4287,6 +4413,13 @@
           {
             "type": "palladium:ability_unlocked",
             "ability": "call"
+          }
+        ,
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
           }
         ]
       }
@@ -4321,6 +4454,13 @@
               }
             ]
           }
+        ,
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
+          }
         ]
       }
     },
@@ -4344,6 +4484,13 @@
           {
             "type": "palladium:ability_unlocked",
             "ability": "call"
+          }
+        ,
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
           }
         ]
       }
@@ -4369,6 +4516,13 @@
             "type": "palladium:ability_unlocked",
             "ability": "call"
           }
+        ,
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
+          }
         ]
       }
     },
@@ -4392,6 +4546,13 @@
           {
             "type": "palladium:ability_unlocked",
             "ability": "call"
+          }
+        ,
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
           }
         ]
       }
@@ -4417,6 +4578,13 @@
             "type": "palladium:ability_unlocked",
             "ability": "call"
           }
+        ,
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
+          }
         ]
       }
     },
@@ -4441,6 +4609,13 @@
             "type": "palladium:ability_unlocked",
             "ability": "call"
           }
+        ,
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
+          }
         ]
       }
     },
@@ -4464,6 +4639,13 @@
           {
             "type": "palladium:ability_unlocked",
             "ability": "call"
+          }
+        ,
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
           }
         ]
       }
@@ -4510,6 +4692,13 @@
                 "ability": "nano_increase_decrease"
               }
             ]
+          }
+        ,
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
           }
         ]
       }
@@ -4561,7 +4750,15 @@
             ]
           }
         ]
-      }
+      ,
+      "unlocking": [
+        {
+          "type": "satsu_iron_man_addon:armor_durability",
+          "slot": "tecnology_armor",
+          "divider": 5,
+          "operation_type": ">"
+        }
+      ]}
     },
     "mask_old.0": {
       "type": "satsu_iron_man_addon:set_property",
@@ -4582,7 +4779,15 @@
             "max": 1
           }
         ]
-      }
+      ,
+      "unlocking": [
+        {
+          "type": "satsu_iron_man_addon:armor_durability",
+          "slot": "tecnology_armor",
+          "divider": 5,
+          "operation_type": ">"
+        }
+      ]}
     },
     "return.head": {
       "type": "satsu_iron_man_addon:superpower",
@@ -4906,6 +5111,12 @@
         ],
         "unlocking": [
           {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 3,
+            "operation_type": ">"
+          },
+          {
             "type": "palladium:ability_unlocked",
             "ability": "armor"
           },
@@ -4954,6 +5165,13 @@
                 ]
               }
             ]
+          }
+        ,
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
           }
         ]
       }
@@ -5066,6 +5284,13 @@
             "min": 17,
             "max": 17
           }
+        ,
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
+          }
         ]
       }
     },
@@ -5089,6 +5314,13 @@
           {
             "type": "palladium:ability_unlocked",
             "ability": "energy_beam_increase_wheel"
+          }
+        ,
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
           }
         ]
       }
@@ -5114,6 +5346,13 @@
             "type": "palladium:ability_unlocked",
             "ability": "energy_beam_increase_wheel"
           }
+        ,
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
+          }
         ]
       }
     },
@@ -5138,61 +5377,12 @@
             "type": "palladium:ability_unlocked",
             "ability": "energy_beam_increase_wheel"
           }
-        ]
-      }
-    },
-    "weapons_wheel.Energy.Pulse": {
-      "type": "palladium:dummy",
-      "icon": "#satsu_iron_man_addon:ark_disable_enable",
-      "title": {
-        "translate": "ability.title.satsu.disable.energy.beam.or.pulse"
-      },
-      "hidden": true,
-      "hidden_in_bar": false,
-      "conditions": {
-        "enabling": [
+        ,
           {
-            "type": "satsu_iron_man_addon:pdata_boolean",
-            "data": "satsu_iron_man_addon.weaponsSystemKey_pressed",
-            "value": true
-          }
-        ],
-        "unlocking": [
-          {
-            "type": "palladium:ability_unlocked",
-            "ability": "armor"
-          },
-          {
-            "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "curios:tecnology_armor",
-            "nbtKey": "Energy",
-            "min": 1,
-            "max": 2147483647
-          },
-          {
-            "type": "palladium:string_property",
-            "property": "satsu_iron_man_addon_armor_activated",
-            "comparator": "equals",
-            "compare_to": "on"
-          },
-          {
-            "type": "palladium:or",
-            "conditions": [
-              {
-                "type": "palladium:ability_integer_property",
-                "ability": "right_arm_animation",
-                "property": "value",
-                "min": 17,
-                "max": 17
-              },
-              {
-                "type": "palladium:ability_integer_property",
-                "ability": "left_arm_animation",
-                "property": "value",
-                "min": 17,
-                "max": 17
-              }
-            ]
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
           }
         ]
       }
@@ -5441,6 +5631,12 @@
         ],
         "unlocking": [
           {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 3,
+            "operation_type": ">"
+          },
+          {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
             "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
@@ -5559,6 +5755,12 @@
         ],
         "unlocking": [
           {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 3,
+            "operation_type": ">"
+          },
+          {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
             "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
@@ -5672,95 +5874,423 @@
       }
     },
     "weapons_wheel": {
-      "type": "palladium:ability_wheel",
-      "icon": {
-        "type": "palladium:compound",
-        "icons": [
-          "#satsu_iron_man_addon:ark_disable_enable",
-          "satsu_iron_man_addon:textures/gui/armors/personalizate_things.png"
-        ]
-      },
-      "title": { "translate": "ability.title.satsu.weapons.choose" },
-      "description": { "translate": "description.satsu.armor.weapons.choose" },
-      "hidden": true,
-      "hidden_in_bar": false,
-      "list_index": 2,
-      "gui_position": [4.3, -1],
-      "abilities": [
-        "nano_group.nano_weapons_wheel_nano_rockets",
-        "nano_group.nano_weapons_wheel_rocket",
-        "nano_group.nano_weapons_wheel_nano_flares_flames",
-        "weapons_wheel.ark_beam_for_hands",
-        "weapons_wheel.repulser",
-        "weapons_wheel.red_beams",
-        "nano_group.nano_weapons_wheel_nano_grenade_launcher",
-        "nano_group.nano_weapons_wheel_nano_rial",
-        "nano_group.nano_weapons_wheel_grab_cannon",
-        "nano_group.nano_weapons_wheel_water_movement",
-        "weapons_wheel.flight_unlock"
-      ],
-      "hide_locked": true,
-      "texture": "null",
-      "disable_mouse_scrolling": false,
-      "disable_center_icon": false,
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:held"
-          }
+      "main": {
+        "type": "palladium:ability_wheel",
+        "icon": {
+          "type": "palladium:compound",
+          "icons": [
+            "#satsu_iron_man_addon:ark_disable_enable",
+            "satsu_iron_man_addon:textures/gui/armors/personalizate_things.png"
+          ]
+        },
+        "title": { "translate": "ability.title.satsu.weapons.choose" },
+        "description": { "translate": "description.satsu.armor.weapons.choose" },
+        "hidden": true,
+        "hidden_in_bar": false,
+        "list_index": 2,
+        "gui_position": [4.3, -1],
+        "abilities": [
+          "nano_group.nano_weapons_wheel_nano_rockets",
+          "nano_group.nano_weapons_wheel_rocket",
+          "nano_group.nano_weapons_wheel_nano_flares_flames",
+          "weapons_wheel.ark_beam_for_hands",
+          "weapons_wheel.repulser",
+          "weapons_wheel.red_beams",
+          "nano_group.nano_weapons_wheel_nano_grenade_launcher",
+          "nano_group.nano_weapons_wheel_nano_rial",
+          "nano_group.nano_weapons_wheel_grab_cannon",
+          "nano_group.nano_weapons_wheel_water_movement",
+          "weapons_wheel.flight_unlock"
         ],
-        "unlocking": [
-          {
-            "type": "palladium:ability_unlocked",
-            "ability": "armor"
-          },
-          {
-            "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "curios:tecnology_armor",
-            "nbtKey": "Energy",
-            "min": 1,
-            "max": 2147483647
-          },
-          {
-            "type": "palladium:string_property",
-            "property": "satsu_iron_man_addon_armor_activated",
-            "comparator": "equals",
-            "compare_to": "on"
-          },
-          {
-            "type": "palladium:or",
-            "conditions": [
-              {
-                "type": "palladium:ability_integer_property",
-                "ability": "right_arm_animation",
-                "property": "value",
-                "min": 17,
-                "max": 17
-              },
-              {
-                "type": "palladium:ability_integer_property",
-                "ability": "left_arm_animation",
-                "property": "value",
-                "min": 17,
-                "max": 17
-              },
-              {
-                "type": "palladium:ability_integer_property",
-                "ability": "right_leg_animation",
-                "property": "value",
-                "min": 17,
-                "max": 17
-              },
-              {
-                "type": "palladium:ability_integer_property",
-                "ability": "left_leg_animation",
-                "property": "value",
-                "min": 17,
-                "max": 17
-              }
-            ]
-          }
-        ]
+        "hide_locked": true,
+        "texture": "null",
+        "disable_mouse_scrolling": false,
+        "disable_center_icon": false,
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:held"
+            }
+          ],
+          "unlocking": [
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "armor"
+            },
+            {
+              "type": "satsu_iron_man_addon:slot_nbt_range_check",
+              "slot": "curios:tecnology_armor",
+              "nbtKey": "Energy",
+              "min": 1,
+              "max": 2147483647
+            },
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_armor_activated",
+              "comparator": "equals",
+              "compare_to": "on"
+            },
+            {
+              "type": "palladium:or",
+              "conditions": [
+                {
+                  "type": "palladium:ability_integer_property",
+                  "ability": "right_arm_animation",
+                  "property": "value",
+                  "min": 17,
+                  "max": 17
+                },
+                {
+                  "type": "palladium:ability_integer_property",
+                  "ability": "left_arm_animation",
+                  "property": "value",
+                  "min": 17,
+                  "max": 17
+                },
+                {
+                  "type": "palladium:ability_integer_property",
+                  "ability": "right_leg_animation",
+                  "property": "value",
+                  "min": 17,
+                  "max": 17
+                },
+                {
+                  "type": "palladium:ability_integer_property",
+                  "ability": "left_leg_animation",
+                  "property": "value",
+                  "min": 17,
+                  "max": 17
+                }
+              ]
+            },
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
+          ]
+        }
+      },
+      "Energy.Pulse": {
+        "type": "palladium:dummy",
+        "icon": "#satsu_iron_man_addon:ark_disable_enable",
+        "title": {
+          "translate": "ability.title.satsu.disable.energy.beam.or.pulse"
+        },
+        "hidden": true,
+        "hidden_in_bar": false,
+        "conditions": {
+          "enabling": [
+            {
+              "type": "satsu_iron_man_addon:pdata_boolean",
+              "data": "satsu_iron_man_addon.weaponsSystemKey_pressed",
+              "value": true
+            }
+          ],
+          "unlocking": [
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "armor"
+            },
+            {
+              "type": "satsu_iron_man_addon:slot_nbt_range_check",
+              "slot": "curios:tecnology_armor",
+              "nbtKey": "Energy",
+              "min": 1,
+              "max": 2147483647
+            },
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_armor_activated",
+              "comparator": "equals",
+              "compare_to": "on"
+            },
+            {
+              "type": "palladium:or",
+              "conditions": [
+                {
+                  "type": "palladium:ability_integer_property",
+                  "ability": "right_arm_animation",
+                  "property": "value",
+                  "min": 17,
+                  "max": 17
+                },
+                {
+                  "type": "palladium:ability_integer_property",
+                  "ability": "left_arm_animation",
+                  "property": "value",
+                  "min": 17,
+                  "max": 17
+                }
+              ]
+            }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
+          ]
+        }
+      },
+      "ark_beam_for_hands": {
+        "type": "satsu_iron_man_addon:set_property_string",
+        "icon": "#satsu_iron_man_addon:ark_beam_hand",
+        "title": { "translate": "ability.title.satsu.ark.beam.for.hands" },
+        "description": { "translate": "description.satsu.ark.beam.for.hands" },
+        "hidden": true,
+        "hidden_in_bar": false,
+        "gui_position": [0, 2.55],
+        "name": "satsu_iron_man_addon_repulser",
+        "test_value": "beam",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_wheel",
+              "cooldown": 0
+            }
+          ],
+          "unlocking": [
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_repulser",
+                  "comparator": "equals",
+                  "compare_to": "beam"
+                }
+              ]
+            },
+            {
+              "type": "satsu_iron_man_addon:slot_nbt_range_check",
+              "slot": "curios:tecnology_armor",
+              "nbtKey": "Energy",
+              "min": 1,
+              "max": 2147483647
+            },
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_armor_activated",
+              "comparator": "equals",
+              "compare_to": "on"
+            },
+            {
+              "type": "palladium:or",
+              "conditions": [
+                {
+                  "type": "palladium:ability_integer_property",
+                  "ability": "right_arm_animation",
+                  "property": "value",
+                  "min": 17,
+                  "max": 17
+                },
+                {
+                  "type": "palladium:ability_integer_property",
+                  "ability": "left_arm_animation",
+                  "property": "value",
+                  "min": 17,
+                  "max": 17
+                }
+              ]
+            }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
+          ]
+        }
+      },
+      "repulser": {
+        "type": "satsu_iron_man_addon:set_property_string",
+        "icon": "satsu_iron_man_addon:textures/gui/armors/repulser/repulser_0_on.png",
+        "title": { "translate": "ability.title.satsu.Energy.Pulse" },
+        "description": { "translate": "description.Energy.Pulse" },
+        "hidden": true,
+        "hidden_in_bar": false,
+        "gui_position": [0, 2.55],
+        "name": "satsu_iron_man_addon_repulser",
+        "test_value": "repulser",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_wheel",
+              "cooldown": 0
+            }
+          ],
+          "unlocking": [
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_repulser",
+                  "comparator": "equals",
+                  "compare_to": "repulser"
+                }
+              ]
+            },
+            {
+              "type": "satsu_iron_man_addon:slot_nbt_range_check",
+              "slot": "curios:tecnology_armor",
+              "nbtKey": "Energy",
+              "min": 1,
+              "max": 2147483647
+            },
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_armor_activated",
+              "comparator": "equals",
+              "compare_to": "on"
+            },
+            {
+              "type": "palladium:or",
+              "conditions": [
+                {
+                  "type": "palladium:ability_integer_property",
+                  "ability": "right_arm_animation",
+                  "property": "value",
+                  "min": 17,
+                  "max": 17
+                },
+                {
+                  "type": "palladium:ability_integer_property",
+                  "ability": "left_arm_animation",
+                  "property": "value",
+                  "min": 17,
+                  "max": 17
+                }
+              ]
+            }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
+          ]
+        }
+      },
+      "red_beams": {
+        "type": "satsu_iron_man_addon:set_property_string",
+        "icon": "satsu_iron_man_addon:textures/gui/armors/red_mini_beam.png",
+        "title": { "translate": "ability.title.satsu.red.mini.beams" },
+        "description": { "translate": "description.satsu.red.mini.beams" },
+        "hidden": true,
+        "hidden_in_bar": false,
+        "list_index": 2,
+        "gui_position": [4.3, -1],
+        "name": "satsu_iron_man_addon_repulser",
+        "test_value": "red_beam",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_wheel",
+              "cooldown": 0
+            }
+          ],
+          "unlocking": [
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_repulser",
+                  "comparator": "equals",
+                  "compare_to": "red_beam"
+                }
+              ]
+            },
+            {
+              "type": "satsu_iron_man_addon:slot_nbt_range_check",
+              "slot": "curios:tecnology_armor",
+              "nbtKey": "Energy",
+              "min": 1,
+              "max": 2147483647
+            },
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_armor_activated",
+              "comparator": "equals",
+              "compare_to": "on"
+            },
+            {
+              "type": "palladium:or",
+              "conditions": [
+                {
+                  "type": "palladium:ability_integer_property",
+                  "ability": "right_arm_animation",
+                  "property": "value",
+                  "min": 17,
+                  "max": 17
+                },
+                {
+                  "type": "palladium:ability_integer_property",
+                  "ability": "left_arm_animation",
+                  "property": "value",
+                  "min": 17,
+                  "max": 17
+                }
+              ]
+            }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
+          ]
+        }
+      },
+      "flight_unlock": {
+        "type": "satsu_iron_man_addon:scoreboard_ability",
+        "icon": "satsu_iron_man_addon:textures/gui/armors/fly.png",
+        "title": { "translate": "ability.title.satsu.flight.edit" },
+        "description": { "translate": "description.satsu.flight.edit" },
+        "hidden": false,
+        "hidden_in_bar": false,
+        "gui_position": [-0, -1],
+        "score": "satsu.iron.man.flight.set",
+        "adjustment_type": "add",
+        "adjustment_amount": 1,
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_wheel",
+              "cooldown": 0
+            }
+          ],
+          "unlocking": [
+            {
+              "type": "palladium:or",
+              "conditions": [
+                {
+                  "type": "palladium:ability_unlocked",
+                  "ability": "armor"
+                },
+                {
+                  "type": "palladium:ability_enabled",
+                  "power": "satsu_iron_man_addon:iron_man/main_power/main",
+                  "ability": "enable_armor"
+                }
+              ]
+            }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
+          ]
+        }
       }
     },
     "energyblast.remove.ark.energy.normal": {
@@ -6009,199 +6539,6 @@
         ]
       }
     },
-    "weapons_wheel.ark_beam_for_hands": {
-      "type": "satsu_iron_man_addon:set_property_string",
-      "icon": "#satsu_iron_man_addon:ark_beam_hand",
-      "title": { "translate": "ability.title.satsu.ark.beam.for.hands" },
-      "description": { "translate": "description.satsu.ark.beam.for.hands" },
-      "hidden": true,
-      "hidden_in_bar": false,
-      "gui_position": [0, 2.55],
-      "name": "satsu_iron_man_addon_repulser",
-      "test_value": "beam",
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:ability_wheel",
-            "cooldown": 0
-          }
-        ],
-        "unlocking": [
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon_repulser",
-                "comparator": "equals",
-                "compare_to": "beam"
-              }
-            ]
-          },
-          {
-            "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "curios:tecnology_armor",
-            "nbtKey": "Energy",
-            "min": 1,
-            "max": 2147483647
-          },
-          {
-            "type": "palladium:string_property",
-            "property": "satsu_iron_man_addon_armor_activated",
-            "comparator": "equals",
-            "compare_to": "on"
-          },
-          {
-            "type": "palladium:or",
-            "conditions": [
-              {
-                "type": "palladium:ability_integer_property",
-                "ability": "right_arm_animation",
-                "property": "value",
-                "min": 17,
-                "max": 17
-              },
-              {
-                "type": "palladium:ability_integer_property",
-                "ability": "left_arm_animation",
-                "property": "value",
-                "min": 17,
-                "max": 17
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "weapons_wheel.repulser": {
-      "type": "satsu_iron_man_addon:set_property_string",
-      "icon": "satsu_iron_man_addon:textures/gui/armors/repulser/repulser_0_on.png",
-      "title": { "translate": "ability.title.satsu.Energy.Pulse" },
-      "description": { "translate": "description.Energy.Pulse" },
-      "hidden": true,
-      "hidden_in_bar": false,
-      "gui_position": [0, 2.55],
-      "name": "satsu_iron_man_addon_repulser",
-      "test_value": "repulser",
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:ability_wheel",
-            "cooldown": 0
-          }
-        ],
-        "unlocking": [
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon_repulser",
-                "comparator": "equals",
-                "compare_to": "repulser"
-              }
-            ]
-          },
-          {
-            "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "curios:tecnology_armor",
-            "nbtKey": "Energy",
-            "min": 1,
-            "max": 2147483647
-          },
-          {
-            "type": "palladium:string_property",
-            "property": "satsu_iron_man_addon_armor_activated",
-            "comparator": "equals",
-            "compare_to": "on"
-          },
-          {
-            "type": "palladium:or",
-            "conditions": [
-              {
-                "type": "palladium:ability_integer_property",
-                "ability": "right_arm_animation",
-                "property": "value",
-                "min": 17,
-                "max": 17
-              },
-              {
-                "type": "palladium:ability_integer_property",
-                "ability": "left_arm_animation",
-                "property": "value",
-                "min": 17,
-                "max": 17
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "weapons_wheel.red_beams": {
-      "type": "satsu_iron_man_addon:set_property_string",
-      "icon": "satsu_iron_man_addon:textures/gui/armors/red_mini_beam.png",
-      "title": { "translate": "ability.title.satsu.red.mini.beams" },
-      "description": { "translate": "description.satsu.red.mini.beams" },
-      "hidden": true,
-      "hidden_in_bar": false,
-      "list_index": 2,
-      "gui_position": [4.3, -1],
-      "name": "satsu_iron_man_addon_repulser",
-      "test_value": "red_beam",
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:ability_wheel",
-            "cooldown": 0
-          }
-        ],
-        "unlocking": [
-          {
-            "type": "palladium:not",
-            "conditions": [
-              {
-                "type": "palladium:string_property",
-                "property": "satsu_iron_man_addon_repulser",
-                "comparator": "equals",
-                "compare_to": "red_beam"
-              }
-            ]
-          },
-          {
-            "type": "satsu_iron_man_addon:slot_nbt_range_check",
-            "slot": "curios:tecnology_armor",
-            "nbtKey": "Energy",
-            "min": 1,
-            "max": 2147483647
-          },
-          {
-            "type": "palladium:string_property",
-            "property": "satsu_iron_man_addon_armor_activated",
-            "comparator": "equals",
-            "compare_to": "on"
-          },
-          {
-            "type": "palladium:or",
-            "conditions": [
-              {
-                "type": "palladium:ability_integer_property",
-                "ability": "right_arm_animation",
-                "property": "value",
-                "min": 17,
-                "max": 17
-              },
-              {
-                "type": "palladium:ability_integer_property",
-                "ability": "left_arm_animation",
-                "property": "value",
-                "min": 17,
-                "max": 17
-              }
-            ]
-          }
-        ]
-      }
-    },
     "red_beams": {
       "type": "palladium:dummy",
       "icon": "satsu_iron_man_addon:textures/gui/armors/red_mini_beam.png",
@@ -6214,6 +6551,12 @@
         "enabling": [],
         "unlocking": [
           {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 3,
+            "operation_type": ">"
+          },
+          {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
             "slot": "curios:tecnology_armor",
             "nbtKey": "Energy",
@@ -6244,6 +6587,13 @@
                 "max": 17
               }
             ]
+          }
+        ,
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
           }
         ]
       }
@@ -6263,6 +6613,12 @@
           }
         ],
         "unlocking": [
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 3,
+            "operation_type": ">"
+          },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
             "slot": "curios:tecnology_armor",
@@ -6341,6 +6697,12 @@
           }
         ],
         "unlocking": [
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 3,
+            "operation_type": ">"
+          },
           {
             "type": "satsu_iron_man_addon:slot_nbt_range_check",
             "slot": "curios:tecnology_armor",
@@ -6820,42 +7182,6 @@
         "unlocking": []
       }
     },
-    "weapons_wheel.flight_unlock": {
-      "type": "satsu_iron_man_addon:scoreboard_ability",
-      "icon": "satsu_iron_man_addon:textures/gui/armors/fly.png",
-      "title": { "translate": "ability.title.satsu.flight.edit" },
-      "description": { "translate": "description.satsu.flight.edit" },
-      "hidden": false,
-      "hidden_in_bar": false,
-      "gui_position": [-0, -1],
-      "score": "satsu.iron.man.flight.set",
-      "adjustment_type": "add",
-      "adjustment_amount": 1,
-      "conditions": {
-        "enabling": [
-          {
-            "type": "palladium:ability_wheel",
-            "cooldown": 0
-          }
-        ],
-        "unlocking": [
-          {
-            "type": "palladium:or",
-            "conditions": [
-              {
-                "type": "palladium:ability_unlocked",
-                "ability": "armor"
-              },
-              {
-                "type": "palladium:ability_enabled",
-                "power": "satsu_iron_man_addon:iron_man/main_power/main",
-                "ability": "enable_armor"
-              }
-            ]
-          }
-        ]
-      }
-    },
     "flight_unlock.set.0": {
       "type": "satsu_iron_man_addon:scoreboard_ability",
       "hidden": true,
@@ -7294,6 +7620,19 @@
                   "max": 17
                 }
               ]
+            },
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 6,
+              "operation_type": ">"
+            }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
             }
           ]
         }
@@ -7317,7 +7656,14 @@
               "cooldown": 0
             }
           ],
-          "unlocking": []
+          "unlocking": [
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
+          ]
         }
       },
       "nano_weapons_wheel.maximum.pulse": {
@@ -7338,7 +7684,14 @@
               "cooldown": 0
             }
           ],
-          "unlocking": []
+          "unlocking": [
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
+          ]
         }
       },
       "nano_weapons_wheel.nano_sword": {
@@ -7355,7 +7708,14 @@
               "cooldown": 0
             }
           ],
-          "unlocking": []
+          "unlocking": [
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
+          ]
         }
       },
       "nano_sword.set.0": {
@@ -7440,7 +7800,14 @@
               "cooldown": 0
             }
           ],
-          "unlocking": []
+          "unlocking": [
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
+          ]
         }
       },
       "force_field.set.off": {
@@ -7519,7 +7886,14 @@
               "cooldown": 0
             }
           ],
-          "unlocking": []
+          "unlocking": [
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
+          ]
         }
       },
       "nano_katar.set.0": {
@@ -7604,7 +7978,14 @@
               "cooldown": 0
             }
           ],
-          "unlocking": []
+          "unlocking": [
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
+          ]
         }
       },
       "nano_hand_blade.set.0": {
@@ -7690,7 +8071,14 @@
               "cooldown": 0
             }
           ],
-          "unlocking": []
+          "unlocking": [
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
+          ]
         }
       },
       "nano_rial.set.0": {
@@ -7775,7 +8163,14 @@
               "cooldown": 0
             }
           ],
-          "unlocking": []
+          "unlocking": [
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
+          ]
         }
       },
       "nano_mallet.set.0": {
@@ -7863,7 +8258,14 @@
               "cooldown": 0
             }
           ],
-          "unlocking": []
+          "unlocking": [
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
+          ]
         }
       },
       "nano_grenade_launcher.set.0": {
@@ -7945,7 +8347,14 @@
               "cooldown": 0
             }
           ],
-          "unlocking": []
+          "unlocking": [
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
+          ]
         }
       },
       "nano_weapons_wheel_nano_flares_flames": {
@@ -7964,7 +8373,14 @@
               "cooldown": 0
             }
           ],
-          "unlocking": []
+          "unlocking": [
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
+          ]
         }
       },
       "nano_weapons_wheel_grab_cannon": {
@@ -7988,6 +8404,13 @@
             {
               "type": "palladium:ability_unlocked",
               "ability": "nano_group.nano_weapons_wheel"
+            }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
             }
           ]
         }
@@ -8076,7 +8499,14 @@
               "cooldown": 0
             }
           ],
-          "unlocking": []
+          "unlocking": [
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
+          ]
         }
       },
       "nano_weapons_wheel.energy_canonons": {
@@ -8101,6 +8531,13 @@
             {
               "type": "palladium:ability_unlocked",
               "ability": "nano_group.nano_weapons_wheel"
+            }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
             }
           ]
         }
@@ -8133,6 +8570,13 @@
               "objective": "satsu.iron.man.addon.nano.armor.things",
               "min_score": 3,
               "max_score": 3
+            }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
             }
           ]
         }
@@ -8242,7 +8686,14 @@
           "unlocking": [
             {
               "type": "palladium:ability_unlocked",
-              "ability": "weapons_wheel"
+              "ability": "weapons_wheel.main"
+            }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
             }
           ]
         }
@@ -8435,6 +8886,13 @@
               "type": "palladium:ability_unlocked",
               "ability": "nano_group.nano_weapons_wheel"
             }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
           ]
         }
       },
@@ -8519,6 +8977,13 @@
             {
               "type": "palladium:ability_unlocked",
               "ability": "nano_group.nano_weapons_wheel"
+            }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
             }
           ]
         }
@@ -8607,6 +9072,13 @@
               "type": "palladium:ability_unlocked",
               "ability": "nano_group.nano_weapons_wheel"
             }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
           ]
         }
       },
@@ -8659,6 +9131,13 @@
               "property": "value",
               "min": 17,
               "max": 17
+            }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
             }
           ]
         }
@@ -8806,6 +9285,13 @@
                   "min_score": 1
                 }
               ]
+            }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
             }
           ]
         }
@@ -8969,6 +9455,13 @@
                 }
               ]
             }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
           ]
         }
       },
@@ -9092,6 +9585,13 @@
                   ]
                 }
               ]
+            }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
             }
           ]
         }
@@ -9359,6 +9859,13 @@
                 }
               ]
             }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
           ]
         }
       },
@@ -9402,6 +9909,13 @@
             {
               "type": "palladium:ability_enabled",
               "ability": "nano_group.nano_katar"
+            }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
             }
           ]
         }
@@ -9553,6 +10067,13 @@
               "property": "value",
               "min": 17,
               "max": 17
+            }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
             }
           ]
         }
@@ -9727,23 +10248,12 @@
               "namespaces": [],
               "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
             }
-          ]
-        }
-      },
-      "nano_wallet.destroy_speed": {
-        "type": "palladium:attribute_modifier",
-        "hidden": true,
-        "hidden_in_bar": true,
-        "gui_position": [-1, -2],
-        "attribute": "palladium:destroy_speed",
-        "amount": 20,
-        "operation": 0,
-        "uuid": "348be4fb-af04-42f2-3788-e6ccdc0d99e1",
-        "conditions": {
-          "enabling": [
+          ,
             {
-              "type": "palladium:ability_enabled",
-              "ability": "nano_group.nano_mallet"
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
             }
           ]
         }
@@ -9847,6 +10357,13 @@
                 }
               ]
             }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
           ]
         }
       },
@@ -9915,6 +10432,13 @@
             },
             {
               "type": "palladium:crouching"
+            }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
             }
           ]
         }
@@ -10518,6 +11042,13 @@
                 }
               ]
             }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
           ]
         }
       },
@@ -10746,6 +11277,13 @@
                 }
               ]
             }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            }
           ]
         }
       },
@@ -10847,6 +11385,13 @@
             },
             {
               "type": "palladium:crouching"
+            }
+          ,
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
             }
           ]
         }
@@ -11711,6 +12256,13 @@
               }
             ]
           }
+        ,
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
+          }
         ]
       }
     },
@@ -12093,6 +12645,13 @@
               }
             ]
           }
+        ,
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
+          }
         ]
       }
     },
@@ -12271,6 +12830,13 @@
             "type": "palladium:ability_enabled",
             "ability": "nano_increase_decrease"
           }
+        ,
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
+          }
         ]
       }
     },
@@ -12376,6 +12942,13 @@
             "nbtKey": "pym_particle",
             "min": 1,
             "max": 2147483647
+          }
+        ,
+          {
+            "type": "satsu_iron_man_addon:armor_durability",
+            "slot": "tecnology_armor",
+            "divider": 5,
+            "operation_type": ">"
           }
         ]
       }
@@ -13498,15 +14071,17 @@
       }
     },
     "energy_pulse_projectile.right_normal": {
-      "type": "gravecore:projectile",
+      "type": "satsu_iron_man_addon:projectile_with_offset",
       "hidden": true,
       "hidden_in_bar": true,
       "entity_type": "palladium:custom_projectile",
       "velocity": 2.5,
-      "swinging_arm": "none",
       "yawOffset": 20,
       "pitchOffset": 25,
-      "inaccuracy": 0,
+      "source_property_2": "satsu_iron_man_addon_beam_core_color",
+      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+      "source_property": "satsu_iron_man_addon_beam_glow_color",
+      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
       "damage_from_player": false,
       "ignore_player_movement": false,
       "entity_data": {
@@ -13523,7 +14098,7 @@
         "Appearances": [
           {
             "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/yellow/main"
+            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
           }
         ]
       },
@@ -13545,15 +14120,17 @@
       }
     },
     "energy_pulse_projectile.left_normal": {
-      "type": "gravecore:projectile",
+      "type": "satsu_iron_man_addon:projectile_with_offset",
       "hidden": true,
       "hidden_in_bar": true,
       "entity_type": "palladium:custom_projectile",
       "velocity": 2.5,
-      "swinging_arm": "none",
       "yawOffset": -20,
       "pitchOffset": 25,
-      "inaccuracy": 0,
+      "source_property_2": "satsu_iron_man_addon_beam_core_color",
+      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+      "source_property": "satsu_iron_man_addon_beam_glow_color",
+      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
       "damage_from_player": false,
       "ignore_player_movement": false,
       "entity_data": {
@@ -13570,7 +14147,7 @@
         "Appearances": [
           {
             "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/yellow/main"
+            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
           }
         ]
       },
@@ -13592,15 +14169,17 @@
       }
     },
     "energy_pulse_projectile.right_stronger": {
-      "type": "gravecore:projectile",
+      "type": "satsu_iron_man_addon:projectile_with_offset",
       "hidden": true,
       "hidden_in_bar": true,
       "entity_type": "palladium:custom_projectile",
       "velocity": 2.5,
-      "swinging_arm": "none",
       "yawOffset": 20,
       "pitchOffset": 25,
-      "inaccuracy": 0,
+      "source_property_2": "satsu_iron_man_addon_beam_core_color",
+      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+      "source_property": "satsu_iron_man_addon_beam_glow_color",
+      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
       "damage_from_player": false,
       "ignore_player_movement": false,
       "entity_data": {
@@ -13617,7 +14196,7 @@
         "Appearances": [
           {
             "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/yellow/main"
+            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
           }
         ]
       },
@@ -13639,15 +14218,17 @@
       }
     },
     "energy_pulse_projectile.left_stronger": {
-      "type": "gravecore:projectile",
+      "type": "satsu_iron_man_addon:projectile_with_offset",
       "hidden": true,
       "hidden_in_bar": true,
       "entity_type": "palladium:custom_projectile",
       "velocity": 2.5,
-      "swinging_arm": "none",
       "yawOffset": -20,
       "pitchOffset": 25,
-      "inaccuracy": 0,
+      "source_property_2": "satsu_iron_man_addon_beam_core_color",
+      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+      "source_property": "satsu_iron_man_addon_beam_glow_color",
+      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
       "damage_from_player": false,
       "ignore_player_movement": false,
       "entity_data": {
@@ -13664,7 +14245,7 @@
         "Appearances": [
           {
             "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/yellow/main"
+            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
           }
         ]
       },
@@ -13686,15 +14267,17 @@
       }
     },
     "nano_rial.projectile.right_normal": {
-      "type": "gravecore:projectile",
+      "type": "satsu_iron_man_addon:projectile_with_offset",
       "hidden": true,
       "hidden_in_bar": true,
       "entity_type": "palladium:custom_projectile",
       "velocity": 2.5,
-      "swinging_arm": "none",
       "yawOffset": 20,
       "pitchOffset": 25,
-      "inaccuracy": 0,
+      "source_property_2": "satsu_iron_man_addon_beam_core_color",
+      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+      "source_property": "satsu_iron_man_addon_beam_glow_color",
+      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
       "damage_from_player": false,
       "ignore_player_movement": false,
       "entity_data": {
@@ -13711,7 +14294,7 @@
         "Appearances": [
           {
             "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/yellow/main"
+            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
           }
         ]
       },
@@ -13737,15 +14320,17 @@
       }
     },
     "nano_rial.projectile.left_normal": {
-      "type": "gravecore:projectile",
+      "type": "satsu_iron_man_addon:projectile_with_offset",
       "hidden": true,
       "hidden_in_bar": true,
       "entity_type": "palladium:custom_projectile",
       "velocity": 2.5,
-      "swinging_arm": "none",
       "yawOffset": -20,
       "pitchOffset": 25,
-      "inaccuracy": 0,
+      "source_property_2": "satsu_iron_man_addon_beam_core_color",
+      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+      "source_property": "satsu_iron_man_addon_beam_glow_color",
+      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
       "damage_from_player": false,
       "ignore_player_movement": false,
       "entity_data": {
@@ -13762,7 +14347,7 @@
         "Appearances": [
           {
             "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/yellow/main"
+            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
           }
         ]
       },
@@ -13788,15 +14373,17 @@
       }
     },
     "nano_rial.projectile.right_stronger": {
-      "type": "gravecore:projectile",
+      "type": "satsu_iron_man_addon:projectile_with_offset",
       "hidden": true,
       "hidden_in_bar": true,
       "entity_type": "palladium:custom_projectile",
       "velocity": 2.5,
-      "swinging_arm": "none",
       "yawOffset": 20,
       "pitchOffset": 25,
-      "inaccuracy": 0,
+      "source_property_2": "satsu_iron_man_addon_beam_core_color",
+      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+      "source_property": "satsu_iron_man_addon_beam_glow_color",
+      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
       "damage_from_player": false,
       "ignore_player_movement": false,
       "entity_data": {
@@ -13813,7 +14400,7 @@
         "Appearances": [
           {
             "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/yellow/main"
+            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
           }
         ]
       },
@@ -13839,15 +14426,17 @@
       }
     },
     "nano_rial.projectile.left_stronger": {
-      "type": "gravecore:projectile",
+      "type": "satsu_iron_man_addon:projectile_with_offset",
       "hidden": true,
       "hidden_in_bar": true,
       "entity_type": "palladium:custom_projectile",
       "velocity": 2.5,
-      "swinging_arm": "none",
       "yawOffset": -20,
       "pitchOffset": 25,
-      "inaccuracy": 0,
+      "source_property_2": "satsu_iron_man_addon_beam_core_color",
+      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+      "source_property": "satsu_iron_man_addon_beam_glow_color",
+      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
       "damage_from_player": false,
       "ignore_player_movement": false,
       "entity_data": {
@@ -13864,7 +14453,7 @@
         "Appearances": [
           {
             "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/yellow/main"
+            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
           }
         ]
       },
@@ -13890,15 +14479,17 @@
       }
     },
     "nano_grenade_projectile.right_normal": {
-      "type": "gravecore:projectile",
+      "type": "satsu_iron_man_addon:projectile_with_offset",
       "hidden": true,
       "hidden_in_bar": true,
       "entity_type": "palladium:custom_projectile",
       "velocity": 2.5,
-      "swinging_arm": "none",
       "yawOffset": 20,
       "pitchOffset": 25,
-      "inaccuracy": 0,
+      "source_property_2": "satsu_iron_man_addon_beam_core_color",
+      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+      "source_property": "satsu_iron_man_addon_beam_glow_color",
+      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
       "damage_from_player": false,
       "ignore_player_movement": false,
       "entity_data": {
@@ -13915,7 +14506,7 @@
         "Appearances": [
           {
             "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/yellow/main"
+            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
           }
         ]
       },
@@ -13937,15 +14528,17 @@
       }
     },
     "nano_grenade_projectile.left_normal": {
-      "type": "gravecore:projectile",
+      "type": "satsu_iron_man_addon:projectile_with_offset",
       "hidden": true,
       "hidden_in_bar": true,
       "entity_type": "palladium:custom_projectile",
       "velocity": 2.5,
-      "swinging_arm": "none",
       "yawOffset": -20,
       "pitchOffset": 25,
-      "inaccuracy": 0,
+      "source_property_2": "satsu_iron_man_addon_beam_core_color",
+      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+      "source_property": "satsu_iron_man_addon_beam_glow_color",
+      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
       "damage_from_player": false,
       "ignore_player_movement": false,
       "entity_data": {
@@ -13962,7 +14555,7 @@
         "Appearances": [
           {
             "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/yellow/main"
+            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
           }
         ]
       },
@@ -13984,15 +14577,17 @@
       }
     },
     "nano_grenade_projectile.right_stronger": {
-      "type": "gravecore:projectile",
+      "type": "satsu_iron_man_addon:projectile_with_offset",
       "hidden": true,
       "hidden_in_bar": true,
       "entity_type": "palladium:custom_projectile",
       "velocity": 2.5,
-      "swinging_arm": "none",
       "yawOffset": 20,
       "pitchOffset": 25,
-      "inaccuracy": 0,
+      "source_property_2": "satsu_iron_man_addon_beam_core_color",
+      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+      "source_property": "satsu_iron_man_addon_beam_glow_color",
+      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
       "damage_from_player": false,
       "ignore_player_movement": false,
       "entity_data": {
@@ -14009,7 +14604,7 @@
         "Appearances": [
           {
             "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/yellow/main"
+            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
           }
         ]
       },
@@ -14031,15 +14626,17 @@
       }
     },
     "nano_grenade_projectile.left_stronger": {
-      "type": "gravecore:projectile",
+      "type": "satsu_iron_man_addon:projectile_with_offset",
       "hidden": true,
       "hidden_in_bar": true,
       "entity_type": "palladium:custom_projectile",
       "velocity": 2.5,
-      "swinging_arm": "none",
       "yawOffset": -20,
       "pitchOffset": 25,
-      "inaccuracy": 0,
+      "source_property_2": "satsu_iron_man_addon_beam_core_color",
+      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+      "source_property": "satsu_iron_man_addon_beam_glow_color",
+      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
       "damage_from_player": false,
       "ignore_player_movement": false,
       "entity_data": {
@@ -14056,7 +14653,7 @@
         "Appearances": [
           {
             "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/yellow/main"
+            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
           }
         ]
       },
@@ -14078,15 +14675,17 @@
       }
     },
     "grab_cannon_projectile.right_normal": {
-      "type": "gravecore:projectile",
+      "type": "satsu_iron_man_addon:projectile_with_offset",
       "hidden": true,
       "hidden_in_bar": true,
       "entity_type": "palladium:custom_projectile",
       "velocity": 3,
-      "swinging_arm": "none",
       "yawOffset": 20,
       "pitchOffset": 25,
-      "inaccuracy": 0,
+      "source_property_2": "satsu_iron_man_addon_beam_core_color",
+      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+      "source_property": "satsu_iron_man_addon_beam_glow_color",
+      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
       "damage_from_player": false,
       "ignore_player_movement": false,
       "entity_data": {
@@ -14103,7 +14702,7 @@
         "Appearances": [
           {
             "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/yellow/main"
+            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
           }
         ]
       },
@@ -14125,15 +14724,17 @@
       }
     },
     "grab_cannon_projectile.left_normal": {
-      "type": "gravecore:projectile",
+      "type": "satsu_iron_man_addon:projectile_with_offset",
       "hidden": true,
       "hidden_in_bar": true,
       "entity_type": "palladium:custom_projectile",
       "velocity": 3,
-      "swinging_arm": "none",
       "yawOffset": -20,
       "pitchOffset": 25,
-      "inaccuracy": 0,
+      "source_property_2": "satsu_iron_man_addon_beam_core_color",
+      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+      "source_property": "satsu_iron_man_addon_beam_glow_color",
+      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
       "damage_from_player": false,
       "ignore_player_movement": false,
       "entity_data": {
@@ -14150,7 +14751,7 @@
         "Appearances": [
           {
             "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/yellow/main"
+            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
           }
         ]
       },
@@ -14172,15 +14773,17 @@
       }
     },
     "grab_cannon_projectile.right_stronger": {
-      "type": "gravecore:projectile",
+      "type": "satsu_iron_man_addon:projectile_with_offset",
       "hidden": true,
       "hidden_in_bar": true,
       "entity_type": "palladium:custom_projectile",
       "velocity": 3,
-      "swinging_arm": "none",
       "yawOffset": 20,
       "pitchOffset": 25,
-      "inaccuracy": 0,
+      "source_property_2": "satsu_iron_man_addon_beam_core_color",
+      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+      "source_property": "satsu_iron_man_addon_beam_glow_color",
+      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
       "damage_from_player": false,
       "ignore_player_movement": false,
       "entity_data": {
@@ -14197,7 +14800,7 @@
         "Appearances": [
           {
             "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/yellow/main"
+            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
           }
         ]
       },
@@ -14219,15 +14822,17 @@
       }
     },
     "grab_cannon_projectile.left_stronger": {
-      "type": "gravecore:projectile",
+      "type": "satsu_iron_man_addon:projectile_with_offset",
       "hidden": true,
       "hidden_in_bar": true,
       "entity_type": "palladium:custom_projectile",
       "velocity": 3,
-      "swinging_arm": "none",
       "yawOffset": -20,
       "pitchOffset": 25,
-      "inaccuracy": 0,
+      "source_property_2": "satsu_iron_man_addon_beam_core_color",
+      "projectile_property_2": "satsu_iron_man_addon_beam_core_color",
+      "source_property": "satsu_iron_man_addon_beam_glow_color",
+      "projectile_property": "satsu_iron_man_addon_beam_glow_color",
       "damage_from_player": false,
       "ignore_player_movement": false,
       "entity_data": {
@@ -14244,7 +14849,7 @@
         "Appearances": [
           {
             "Type": "trail",
-            "Trail": "satsu_iron_man_addon:blast/yellow/main"
+            "Trail": "satsu_iron_man_addon:blast/custom_color/main"
           }
         ]
       },
@@ -15708,6 +16313,266 @@
               "max": 2147483647
             }
           ],
+          "unlocking": []
+        }
+      }
+    },
+    "locking_uuid": {
+      "set_uuid": {
+        "type": "satsu_iron_man_addon:uuid_nbt_modifier",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "slot": "curios:tecnology_armor",
+        "nbtKey": "locked_uuid",
+        "usePlayerUUID": "true",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_armor_activated",
+              "comparator": "equals",
+              "compare_to": "on"
+            },
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_ia_uuid_lock",
+              "comparator": "equals",
+              "compare_to": "on"
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "satsu_iron_man_addon:uuid_nbt_check",
+                  "slot": "curios:tecnology_armor",
+                  "nbtKey": "locked_uuid",
+                  "nbtValue": "Active",
+                  "mode": "exists",
+                  "usePlayerUUID": "true"
+                }
+              ]
+            }
+          ],
+          "unlocking": []
+        }
+      },
+      "remove_uuid": {
+        "type": "satsu_iron_man_addon:item_nbt_modifier",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "slot": "curios:tecnology_armor",
+        "nbtKey": "locked_uuid",
+        "nbtValue": "remove",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_armor_activated",
+              "comparator": "equals",
+              "compare_to": "on"
+            },
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_ia_uuid_lock",
+              "comparator": "equals",
+              "compare_to": "off"
+            },
+            {
+              "type": "satsu_iron_man_addon:uuid_nbt_check",
+              "slot": "curios:tecnology_armor",
+              "nbtKey": "locked_uuid",
+              "nbtValue": "Active",
+              "mode": "exists",
+              "usePlayerUUID": "true"
+            }
+          ],
+          "unlocking": []
+        }
+      }
+    },
+    "color_group": {
+      "set_main_color": {
+        "type": "satsu_iron_man_addon:item_nbt_modifier",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "slot": "curios:tecnology_armor",
+        "nbtKey": "main_color",
+        "nbtValue": "0xc7001d",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "satsu_iron_man_addon:slot_nbt_check",
+                  "slot": "curios:tecnology_armor",
+                  "nbtKey": "main_color",
+                  "mode": "exists"
+                }
+              ]
+            }
+          ],
+          "unlocking": []
+        }
+      },
+      "item_nbt_to_property.main_color": {
+        "type": "satsu_iron_man_addon:item_nbt_property_sync",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "slot": "curios:tecnology_armor",
+        "nbtKey": "main_color",
+        "propertyKey": "satsu_iron_man_addon.PrimaryColour",
+        "syncMode": "nbt",
+        "conditions": {
+          "enabling": [],
+          "unlocking": []
+        }
+      },
+      "set_secondary_color": {
+        "type": "satsu_iron_man_addon:item_nbt_modifier",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "slot": "curios:tecnology_armor",
+        "nbtKey": "secondary_color",
+        "nbtValue": "0xffffff",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "satsu_iron_man_addon:slot_nbt_check",
+                  "slot": "curios:tecnology_armor",
+                  "nbtKey": "secondary_color",
+                  "mode": "exists"
+                }
+              ]
+            }
+          ],
+          "unlocking": []
+        }
+      },
+      "item_nbt_to_property.secondary_color": {
+        "type": "satsu_iron_man_addon:item_nbt_property_sync",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "slot": "curios:tecnology_armor",
+        "nbtKey": "secondary_color",
+        "propertyKey": "satsu_iron_man_addon.SecondaryColour",
+        "syncMode": "nbt",
+        "conditions": {
+          "enabling": [],
+          "unlocking": []
+        }
+      },
+      "set_thirty_color": {
+        "type": "satsu_iron_man_addon:item_nbt_modifier",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "slot": "curios:tecnology_armor",
+        "nbtKey": "thirty_color",
+        "nbtValue": "0x1f1f1f",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "satsu_iron_man_addon:slot_nbt_check",
+                  "slot": "curios:tecnology_armor",
+                  "nbtKey": "thirty_color",
+                  "mode": "exists"
+                }
+              ]
+            }
+          ],
+          "unlocking": []
+        }
+      },
+      "item_nbt_to_property.thirty_color": {
+        "type": "satsu_iron_man_addon:item_nbt_property_sync",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "slot": "curios:tecnology_armor",
+        "nbtKey": "thirty_color",
+        "propertyKey": "satsu_iron_man_addon.TertiaryColour",
+        "syncMode": "nbt",
+        "conditions": {
+          "enabling": [],
+          "unlocking": []
+        }
+      },
+      "set_beam_core_color": {
+        "type": "satsu_iron_man_addon:item_nbt_modifier",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "slot": "curios:tecnology_armor",
+        "nbtKey": "beam_core_color",
+        "nbtValue": "0xc9fff1",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "satsu_iron_man_addon:slot_nbt_check",
+                  "slot": "curios:tecnology_armor",
+                  "nbtKey": "beam_core_color",
+                  "mode": "exists"
+                }
+              ]
+            }
+          ],
+          "unlocking": []
+        }
+      },
+      "item_nbt_to_property.beam_core_color": {
+        "type": "satsu_iron_man_addon:item_nbt_property_sync",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "slot": "curios:tecnology_armor",
+        "nbtKey": "beam_core_color",
+        "propertyKey": "satsu_iron_man_addon_beam_core_color",
+        "syncMode": "nbt",
+        "conditions": {
+          "enabling": [],
+          "unlocking": []
+        }
+      },
+      "set_beam_glow_color": {
+        "type": "satsu_iron_man_addon:item_nbt_modifier",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "slot": "curios:tecnology_armor",
+        "nbtKey": "beam_glow_color",
+        "nbtValue": "0xd7972a",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "satsu_iron_man_addon:slot_nbt_check",
+                  "slot": "curios:tecnology_armor",
+                  "nbtKey": "beam_glow_color",
+                  "mode": "exists"
+                }
+              ]
+            }
+          ],
+          "unlocking": []
+        }
+      },
+      "item_nbt_to_property.beam_glow_color": {
+        "type": "satsu_iron_man_addon:item_nbt_property_sync",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "slot": "curios:tecnology_armor",
+        "nbtKey": "beam_glow_color",
+        "propertyKey": "satsu_iron_man_addon_beam_glow_color",
+        "syncMode": "nbt",
+        "conditions": {
+          "enabling": [],
           "unlocking": []
         }
       }

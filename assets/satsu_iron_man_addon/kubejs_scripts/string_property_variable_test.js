@@ -360,7 +360,7 @@ PalladiumEvents.registerPropertiesClientSided((event) => {
   // Only register for players
   if (event.getEntityType() === "minecraft:player") {
       // Arguments: Key of the property, type of the property, default/starting value
-      event.registerProperty('satsu_iron_man.ia_enabled', 'string', "on");
+      event.registerProperty('satsu_iron_man.ia_enabled', 'string', "off");
     }
 });
 PalladiumEvents.registerPropertiesClientSided((event) => {
@@ -612,7 +612,28 @@ PalladiumEvents.registerPropertiesClientSided((event) => {
   // Only register for players
   if (event.getEntityType() === "minecraft:player") {
     // Arguments: Key of the property, type of the property, default/starting value
-    event.registerProperty("satsu_iron_man_addon_heat_repulsor", 'integer', 0);
+    event.registerProperty("satsu_iron_man_addon_heat_repulsor_right", 'integer', 0);
+  }
+});
+PalladiumEvents.registerPropertiesClientSided((event) => {
+  // Only register for players
+  if (event.getEntityType() === "minecraft:player") {
+    // Arguments: Key of the property, type of the property, default/starting value
+    event.registerProperty("satsu_iron_man_addon_heat_repulsor_left", 'integer', 0);
+  }
+});
+PalladiumEvents.registerPropertiesClientSided((event) => {
+  // Only register for players
+  if (event.getEntityType() === "minecraft:player") {
+    // Arguments: Key of the property, type of the property, default/starting value
+    event.registerProperty("satsu_iron_man_addon_body_heat", 'integer', 0);
+  }
+});
+PalladiumEvents.registerPropertiesClientSided((event) => {
+  // Only register for players
+  if (event.getEntityType() === "minecraft:player") {
+    // Arguments: Key of the property, type of the property, default/starting value
+    event.registerProperty("satsu_iron_man_addon_heat_repulsor_watch", 'integer', 0);
   }
 });
 PalladiumEvents.registerPropertiesClientSided((event) => {
@@ -647,6 +668,13 @@ PalladiumEvents.registerPropertiesClientSided((event) => {
   // Only register for players
   if (event.getEntityType() === "minecraft:player") {
     // Arguments: Key of the property, type of the property, default/starting value
+    event.registerProperty("satsu_iron_man_addon_ia_uuid_lock", 'string', "off");
+  }
+});
+PalladiumEvents.registerPropertiesClientSided((event) => {
+  // Only register for players
+  if (event.getEntityType() === "minecraft:player") {
+    // Arguments: Key of the property, type of the property, default/starting value
     event.registerProperty("satsu_iron_man_addon_scale_damage", 'float', 1);
   }
 });
@@ -654,17 +682,17 @@ PalladiumEvents.registerPropertiesClientSided((event) => {
   event.registerProperty(
     "satsu_iron_man_addon.PrimaryColour",
     "integer",
-    0xc7001d,
+    0xffffff,
   );
   event.registerProperty(
     "satsu_iron_man_addon.SecondaryColour",
     "integer",
-    0xffce6b,
+    0xffffff,
   );
   event.registerProperty(
     "satsu_iron_man_addon.TertiaryColour",
     "integer",
-    0x1f1f1f,
+    0xffffff,
   );
   event.registerProperty(
     "satsu_iron_man_addon_beam_core_color",

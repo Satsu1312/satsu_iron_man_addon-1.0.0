@@ -108,11 +108,22 @@
           "type": "palladium:not",
           "conditions": [
             {
-              "type": "palladium:item_in_slot",
-              "item": {
-                "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
-              },
-              "slot": "curios:hulkbuster_armor"
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
             }
           ]
         },
@@ -210,7 +221,9 @@
             "type": "palladium:ability_integer_property",
             "power": "satsu_iron_man_addon:iron_man/main_power/main",
             "ability": "flames",
-            "property": "value"
+            "property": "value",
+            "min": 0,
+            "max": 7
           },
           "SHOW_UP_right": {
             "type": "palladium:animation_timer_ability",
@@ -220,7 +233,8 @@
             "min": 0,
             "max": 1
           }
-        }
+        },
+        "output": "satsu_iron_man_addon:textures/models/flames/new_thruster_white/generated/armor_things/iron_man/marks/model_prime/nano_things/stabilizer_1_#X_#SHOW_UP_right"
       },
       "tint": {
         "type": "palladium:integer_property",

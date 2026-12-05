@@ -57,9 +57,12 @@
             "type": "palladium:ability_integer_property",
             "power": "satsu_iron_man_addon:iron_man/main_power/main",
             "ability": "flames",
-            "property": "value"
+            "property": "value",
+            "min": 0,
+            "max": 7
           }
-        }
+        },
+        "output": "satsu_iron_man_addon:textures/models/flames/new_thruster_white/generated/big_shot/main_1_#X"
       },
       "tint": {
         "type": "palladium:integer_property",
@@ -129,9 +132,12 @@
             "type": "palladium:ability_integer_property",
             "power": "satsu_iron_man_addon:iron_man/main_power/main",
             "ability": "flames",
-            "property": "value"
+            "property": "value",
+            "min": 0,
+            "max": 7
           }
-        }
+        },
+        "output": "satsu_iron_man_addon:textures/models/flames/new_thruster_white/generated/big_shot/main_2_#X"
       },
       "tint": {
         "type": "palladium:integer_property",
@@ -206,7 +212,9 @@
             "type": "palladium:ability_integer_property",
             "power": "satsu_iron_man_addon:iron_man/main_power/main",
             "ability": "flames",
-            "property": "value"
+            "property": "value",
+            "min": 0,
+            "max": 7
           },
           "TURBINE_FLAME": {
             "type": "palladium:condition",
@@ -306,6 +314,150 @@
               "entity_type_tag": "satsu_iron_man_addon:stands"
             }
           ]
+        }
+      ]
+    },
+    {
+      "model_layer": "satsu_iron_man_addon:main",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/blue_tuxedo.png",
+        "transformers": [
+          {
+            "type": "palladium:color",
+            "color": [
+              255,
+              0,
+              0
+            ],
+            "ignore_blank": true
+          },
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/heat_repulsor/right_arm/#RIGHT_HEAT.png"
+          }
+        ],
+        "variables": {
+          "RIGHT_HEAT": {
+            "type": "palladium:integer_property",
+            "property": "satsu_iron_man_addon_heat_repulsor_right",
+            "fallback": 0,
+            "divide": 50,
+            "min": 0,
+            "max": 20
+          }
+        },
+        "output": "satsu_iron_man_addon:textures/models/hand_heat/iron_man_marks_blue_tuxedo_armor_right_arm_#RIGHT_HEAT"
+      },
+      "conditions": [
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:item_in_slot",
+              "item": {
+                "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+              },
+              "slot": "curios:hulkbuster_armor"
+            },
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "satsu_iron_man_addon:slot_nbt_range_check",
+          "slot": "curios:tecnology_armor",
+          "nbtKey": "right_repulsor_heat",
+          "min": 50,
+          "max": 25555555555555,
+          "mode": "range"
+        }
+      ]
+    },
+    {
+      "model_layer": "satsu_iron_man_addon:main",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/blue_tuxedo.png",
+        "transformers": [
+          {
+            "type": "palladium:color",
+            "color": [
+              255,
+              0,
+              0
+            ],
+            "ignore_blank": true
+          },
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/heat_repulsor/left_arm/#LEFT_HEAT.png"
+          }
+        ],
+        "variables": {
+          "LEFT_HEAT": {
+            "type": "palladium:integer_property",
+            "property": "satsu_iron_man_addon_heat_repulsor_left",
+            "fallback": 0,
+            "divide": 50,
+            "min": 0,
+            "max": 20
+          }
+        },
+        "output": "satsu_iron_man_addon:textures/models/hand_heat/iron_man_marks_blue_tuxedo_armor_left_arm_#LEFT_HEAT"
+      },
+      "conditions": [
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:item_in_slot",
+              "item": {
+                "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+              },
+              "slot": "curios:hulkbuster_armor"
+            },
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "satsu_iron_man_addon:slot_nbt_range_check",
+          "slot": "curios:tecnology_armor",
+          "nbtKey": "left_repulsor_heat",
+          "min": 50,
+          "max": 25555555555555,
+          "mode": "range"
         }
       ]
     }
