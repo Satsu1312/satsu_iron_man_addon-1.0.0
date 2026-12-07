@@ -25,7 +25,7 @@ StartupEvents.registry("palladium:abilities", (event) => {
       "Number of missiles fired per volley",
     )
     .addProperty(
-      "yaw_offset",
+      "yawOffset",
       "float",
       25.0,
       "Yaw offset for shoulder separation",
