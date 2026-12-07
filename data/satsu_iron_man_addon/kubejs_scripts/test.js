@@ -22,7 +22,7 @@ function centerY(e) {
 }
 
 function isTarget(e, owner) {
-  if (e === owner || !e.alive) return false;
+  if (!e || e === owner || !e.alive) return false;
 
   let type = "" + e.type;
   if (type.includes("item") || type.includes("experience_orb")) {
@@ -125,7 +125,6 @@ function destroyBlocksInRadius(level, cx, cy, cz, radius, dropItems) {
   let baseX = Math.floor(cx);
   let baseY = Math.floor(cy);
   let baseZ = Math.floor(cz);
-  let brokenCount = 0;
 
   for (let x = -r; x <= r; x++) {
     let x2 = x * x;
@@ -155,62 +154,21 @@ function destroyBlocksInRadius(level, cx, cy, cz, radius, dropItems) {
             } catch (errDrop) {}
           }
           block.set("minecraft:air");
-          brokenCount++;
-        } catch (err) {
-          console.warn(
-            "[SATSU DEBUG] Error rompiendo en " +
-              bx +
-              "," +
-              by +
-              "," +
-              bz +
-              ": " +
-              err,
-          );
-        }
+        } catch (err) {}
       }
     }
   }
-
-  console.info(
-    "[SATSU DEBUG] Detonacion en (" +
-      baseX +
-      "," +
-      baseY +
-      "," +
-      baseZ +
-      ") radio=" +
-      radius +
-      " bloques rotos=" +
-      brokenCount,
-  );
 }
 
 function detonate(m) {
   let e = m.entity;
   let level = e ? e.level : null;
-  if (!level) {
-    console.warn("[SATSU DEBUG] detonate sin level");
-    return;
-  }
+  if (!level) return;
 
   let dxPos = m.x;
   let dyPos = m.y;
   let dzPos = m.z;
   let strength = Number(m.explosionStrength) || 0;
-
-  console.info(
-    "[SATSU DEBUG] detonate() breaks=" +
-      m.explosionBreaksBlocks +
-      " strength=" +
-      strength +
-      " pos=" +
-      dxPos.toFixed(1) +
-      "," +
-      dyPos.toFixed(1) +
-      "," +
-      dzPos.toFixed(1),
-  );
 
   if (m.directDamage > 0) {
     let nearbyDirect = around(level, dxPos, dyPos, dzPos, 2.5);
@@ -227,6 +185,29 @@ function detonate(m) {
           t.invulnerableTime = 0;
         } catch (err) {}
         break;
+      }
+    }
+  }
+
+  if (m.realExplosion && strength > 0) {
+    let blastRadius = Math.max(1.5, strength * 2.5);
+    let blastRadiusSq = blastRadius * blastRadius;
+    let nearbyArea = around(level, dxPos, dyPos, dzPos, blastRadius);
+
+    for (let i = 0; i < nearbyArea.length; i++) {
+      let t = nearbyArea[i];
+      if (!isTarget(t, m.owner)) continue;
+      let d2 = distSq(t.x, centerY(t), t.z, dxPos, dyPos, dzPos);
+      if (d2 <= blastRadiusSq) {
+        let falloff = 1 - Math.sqrt(d2) / blastRadius;
+        let areaDamage = Math.max(0.5, strength * 3.0 * falloff);
+        try {
+          t.invulnerableTime = 0;
+        } catch (err) {}
+        hurt(t, areaDamage);
+        try {
+          t.invulnerableTime = 0;
+        } catch (err) {}
       }
     }
   }
@@ -277,7 +258,11 @@ ServerEvents.tick((event) => {
           let dz = m.target.z - e.z;
           let lenSq = dx * dx + dy * dy + dz * dz;
 
-          if (lenSq < 2.25) {
+          let distOwnerSq = m.owner
+            ? distSq(m.owner.x, centerY(m.owner), m.owner.z, e.x, e.y, e.z)
+            : 999;
+
+          if (lenSq < 2.25 && (distOwnerSq > 4.0 || m.age > m.launchTicks + 8)) {
             detonate(m);
             list.splice(i, 1);
             continue;
@@ -313,7 +298,6 @@ ServerEvents.tick((event) => {
         );
       }
     } catch (err) {
-      console.warn("[SATSU DEBUG] Error en tick de misil: " + err);
       list.splice(i, 1);
     }
   }

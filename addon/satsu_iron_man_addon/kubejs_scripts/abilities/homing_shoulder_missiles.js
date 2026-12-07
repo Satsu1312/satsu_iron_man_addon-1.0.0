@@ -1,5 +1,6 @@
-StartupEvents.registry("palladium:abilities", (event) => {
 
+
+StartupEvents.registry("palladium:abilities", (event) => {
   event
     .create("satsu_iron_man_addon:homing_shoulder_missiles")
     .icon(palladium.createItemIcon("minecraft:firework_rocket"))
@@ -51,7 +52,7 @@ StartupEvents.registry("palladium:abilities", (event) => {
     .addProperty(
       "launch_ticks",
       "integer",
-      6,
+      8,
       "Ticks flying upward before homing",
     )
     .addProperty("life", "integer", 140, "Max lifetime ticks")
@@ -91,15 +92,6 @@ StartupEvents.registry("palladium:abilities", (event) => {
       let EXP_STR = entry.getPropertyByName("explosion_strength");
       let EXP_BREAKS = entry.getPropertyByName("explosion_breaks_blocks");
 
-      console.info(
-        "[SATSU DEBUG] Tick disparo -> breaks=" +
-          EXP_BREAKS +
-          " str=" +
-          EXP_STR +
-          " count=" +
-          COUNT,
-      );
-
       const YAW_OFFSET = entry.getPropertyByName("yaw_offset");
       const PITCH_OFFSET = entry.getPropertyByName("pitch_offset");
       const YAW_INACC = entry.getPropertyByName("yaw_inaccuracy");
@@ -128,14 +120,14 @@ StartupEvents.registry("palladium:abilities", (event) => {
           } catch (err) {}
         }
 
-        var yaw = -toRadians(entity.getYaw() + sideYawOffset + calcYawInacc);
-        var pitch = -toRadians(
+        let yaw = -toRadians(entity.getYaw() + sideYawOffset + calcYawInacc);
+        let pitch = -toRadians(
           entity.getPitch() + PITCH_OFFSET + calcPitchInacc,
         );
 
-        var x = entity.x + Math.cos(pitch) * Math.sin(yaw);
-        var y = entity.y + entity.getEyeHeight() * 0.85 + Math.sin(pitch);
-        var z = entity.z + Math.cos(pitch) * Math.cos(yaw);
+        let x = entity.x + Math.cos(pitch) * Math.sin(yaw);
+        let y = entity.y + entity.getEyeHeight() * 0.85 + Math.sin(pitch);
+        let z = entity.z + Math.cos(pitch) * Math.cos(yaw);
 
         projectile.setPos(x, y, z);
 
@@ -175,5 +167,3 @@ StartupEvents.registry("palladium:abilities", (event) => {
 function toRadians(degrees) {
   return (degrees * Math.PI) / 180;
 }
-
-global.satsuHomingMissiles = global.satsuHomingMissiles || [];
