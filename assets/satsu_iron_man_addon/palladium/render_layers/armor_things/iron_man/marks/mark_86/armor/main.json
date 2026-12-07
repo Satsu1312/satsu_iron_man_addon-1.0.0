@@ -5,7 +5,7 @@
       "type": "geckolib:default",
       "model": "satsu_iron_man_addon:geo/armor_models/iron_man/full_body/main.geo.json",
       "texture": {
-        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0.png"
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_primary.png"
       },
       "conditions": [
         {
@@ -17,13 +17,64 @@
             }
           ]
         }
-      ]
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.PrimaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/full_body/main.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_secondary.png"
+      },
+      "conditions": [
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:entity_type_tag",
+              "entity_type_tag": "satsu_iron_man_addon:not_player"
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.SecondaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/full_body/main.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_thirty.png"
+      },
+      "conditions": [
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:entity_type_tag",
+              "entity_type_tag": "satsu_iron_man_addon:not_player"
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.TertiaryColour",
+        "fallback": 0
+      }
     },
     {
       "type": "geckolib:default",
       "model": "satsu_iron_man_addon:geo/armor_models/all_helmet/main.geo.json",
       "texture": {
-        "base": "satsu_iron_man_addon:textures/models/iron_man/mask/no_light/mark_86_0.png"
+        "base": "satsu_iron_man_addon:textures/models/iron_man/mask/no_light/mark_86_0_primary.png"
       },
       "conditions": [
         {
@@ -35,321 +86,324 @@
             }
           ]
         }
-      ]
-    },
-    {
-      "type": "geckolib:default",
-      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/chest.geo.json",
-      "texture": {
-        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0.png",
-        "transformers": [
-          {
-            "type": "palladium:alpha_mask",
-            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#CHEST.png"
-          }
-        ],
-        "variables": {
-          "CHEST": {
-            "type": "palladium:ability_integer_property",
-            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
-            "ability": "chest_animation",
-            "property": "value",
-            "min": 0,
-            "max": 15
-          }
-        },
-        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_chest/iron_man_suit_86_0_#CHEST"
-      },
-      "conditions": [
-        {
-          "type": "palladium:ability_integer_property",
-          "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
-          "ability": "chest_animation",
-          "property": "value",
-          "min": 1,
-          "max": 17
-        },
-        {
-          "type": "palladium:not",
-          "conditions": [
-            {
-              "type": "palladium:and",
-              "conditions": [
-                {
-                  "type": "palladium:item_in_slot",
-                  "item": {
-                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
-                  },
-                  "slot": "curios:hulkbuster_armor"
-                },
-                {
-                  "type": "palladium:string_property",
-                  "property": "satsu_iron_man_addon_transform_hulkbusters",
-                  "comparator": "equals",
-                  "compare_to": "on"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "geckolib:default",
-      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/chest.geo.json",
-      "texture": {
-        "base": "satsu_iron_man_addon:textures/models/iron_man/light/mark_86_0.png",
-        "transformers": [
-          {
-            "type": "palladium:alpha_mask",
-            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#CHEST.png"
-          }
-        ],
-        "variables": {
-          "CHEST": {
-            "type": "palladium:ability_integer_property",
-            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
-            "ability": "chest_animation",
-            "property": "value",
-            "min": 0,
-            "max": 15
-          }
-        },
-        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_chest/iron_man_suit_lights_86_0_#CHEST"
-      },
-      "render_type": "glow",
-      "conditions": [
-        {
-          "type": "palladium:ability_integer_property",
-          "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
-          "ability": "chest_animation",
-          "property": "value",
-          "min": 1,
-          "max": 17
-        },
-        {
-          "type": "palladium:not",
-          "conditions": [
-            {
-              "type": "palladium:and",
-              "conditions": [
-                {
-                  "type": "palladium:item_in_slot",
-                  "item": {
-                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
-                  },
-                  "slot": "curios:hulkbuster_armor"
-                },
-                {
-                  "type": "palladium:string_property",
-                  "property": "satsu_iron_man_addon_transform_hulkbusters",
-                  "comparator": "equals",
-                  "compare_to": "on"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "palladium:or",
-          "conditions": [
-            {
-              "type": "palladium:integer_property",
-              "property": "satsu_iron_man_iron_man_energy",
-              "min": 1,
-              "max": 2147483647
-            },
-            {
-              "type": "palladium:entity_type_tag",
-              "entity_type_tag": "satsu_iron_man_addon:stands"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "geckolib:default",
-      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/nano/turbine.geo.json",
-      "texture": {
-        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0.png",
-        "transformers": [
-          {
-            "type": "palladium:alpha_mask",
-            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#water_turbine.png"
-          }
-        ],
-        "variables": {
-          "water_turbine": {
-            "type": "palladium:ability_integer_property",
-            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
-            "ability": "water_turbine",
-            "property": "value",
-            "min": 0,
-            "max": 15
-          }
-        },
-        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_chest/iron_man_suit_86_0_#water_turbine"
-      },
-      "conditions": [
-        {
-          "type": "palladium:ability_integer_property",
-          "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
-          "ability": "water_turbine",
-          "property": "value",
-          "min": 1,
-          "max": 17
-        },
-        {
-          "type": "palladium:not",
-          "conditions": [
-            {
-              "type": "palladium:and",
-              "conditions": [
-                {
-                  "type": "palladium:item_in_slot",
-                  "item": {
-                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
-                  },
-                  "slot": "curios:hulkbuster_armor"
-                },
-                {
-                  "type": "palladium:string_property",
-                  "property": "satsu_iron_man_addon_transform_hulkbusters",
-                  "comparator": "equals",
-                  "compare_to": "on"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "geckolib:default",
-      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/nano/turbine.geo.json",
-      "texture": {
-        "base": "satsu_iron_man_addon:textures/models/iron_man/light/mark_86_0.png",
-        "transformers": [
-          {
-            "type": "palladium:alpha_mask",
-            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#water_turbine.png"
-          }
-        ],
-        "variables": {
-          "water_turbine": {
-            "type": "palladium:ability_integer_property",
-            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
-            "ability": "water_turbine",
-            "property": "value",
-            "min": 0,
-            "max": 15
-          }
-        },
-        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_chest/iron_man_suit_lights_86_0_#water_turbine"
-      },
-      "render_type": "glow",
-      "conditions": [
-        {
-          "type": "palladium:ability_integer_property",
-          "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
-          "ability": "water_turbine",
-          "property": "value",
-          "min": 1,
-          "max": 17
-        },
-        {
-          "type": "palladium:not",
-          "conditions": [
-            {
-              "type": "palladium:and",
-              "conditions": [
-                {
-                  "type": "palladium:item_in_slot",
-                  "item": {
-                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
-                  },
-                  "slot": "curios:hulkbuster_armor"
-                },
-                {
-                  "type": "palladium:string_property",
-                  "property": "satsu_iron_man_addon_transform_hulkbusters",
-                  "comparator": "equals",
-                  "compare_to": "on"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "palladium:or",
-          "conditions": [
-            {
-              "type": "palladium:integer_property",
-              "property": "satsu_iron_man_iron_man_energy",
-              "min": 1,
-              "max": 2147483647
-            },
-            {
-              "type": "palladium:entity_type_tag",
-              "entity_type_tag": "satsu_iron_man_addon:stands"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "geckolib:default",
-      "model": "satsu_iron_man_addon:geo/flames/nano_turbine/main.geo.json",
-      "texture": {
-        "base": "satsu_iron_man_addon:textures/models/flames/new_thruster_white/#X.png",
-        "transformers": [
-          {
-            "type": "palladium:alpha_mask",
-            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/flames/#TURBINE_FLAME.png"
-          }
-        ],
-        "variables": {
-          "X": {
-            "type": "palladium:ability_integer_property",
-            "power": "satsu_iron_man_addon:iron_man/main_power/main",
-            "ability": "flames",
-            "property": "value",
-            "min": 0,
-            "max": 7
-          },
-          "TURBINE_FLAME": {
-            "type": "palladium:condition",
-            "conditions": [
-              {
-                "type": "palladium:is_hovering_or_flying"
-              },
-              {
-                "type": "palladium:ability_integer_property",
-                "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
-                "ability": "water_turbine",
-                "property": "value",
-                "min": 13,
-                "max": 17
-              }
-            ],
-            "true_value": "1",
-            "false_value": "0"
-          }
-        },
-        "output": "satsu_iron_man_addon:textures/models/flames/new_thruster_white/#X_#TURBINE_FLAME"
-      },
+      ],
       "tint": {
-        "type": "palladium:string_property",
-        "property": "satsu_iron_man_addon_flame_color"
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.PrimaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/all_helmet/main.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/mask/no_light/mark_86_0_secondary.png"
+      },
+      "conditions": [
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:entity_type_tag",
+              "entity_type_tag": "satsu_iron_man_addon:not_player"
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.SecondaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/all_helmet/main.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/mask/no_light/mark_86_0_thirty.png"
+      },
+      "conditions": [
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:entity_type_tag",
+              "entity_type_tag": "satsu_iron_man_addon:not_player"
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.TertiaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/all_helmet/main.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/mask/light/mark_light_86_0.png"
+      },
+      "render_type": "glow",
+      "conditions": [
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:entity_type_tag",
+              "entity_type_tag": "satsu_iron_man_addon:not_player"
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon_beam_core_color",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/full_body/main.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/light/mark_86_0.png"
+      },
+      "render_type": "glow",
+      "conditions": [
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:entity_type_tag",
+              "entity_type_tag": "satsu_iron_man_addon:not_player"
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon_beam_core_color",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/chest.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_primary.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#CHEST.png"
+          }
+        ],
+        "variables": {
+          "CHEST": {
+            "type": "palladium:ability_integer_property",
+            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+            "ability": "chest_animation",
+            "property": "value",
+            "min": 0,
+            "max": 15
+          }
+        },
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_primary_0_#CHEST"
+      },
+      "conditions": [
+        {
+          "type": "palladium:ability_integer_property",
+          "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+          "ability": "chest_animation",
+          "property": "value",
+          "min": 1,
+          "max": 17
+        },
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.PrimaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/chest.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_secondary.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#CHEST.png"
+          }
+        ],
+        "variables": {
+          "CHEST": {
+            "type": "palladium:ability_integer_property",
+            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+            "ability": "chest_animation",
+            "property": "value",
+            "min": 0,
+            "max": 15
+          }
+        },
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_secondary_0_#CHEST"
+      },
+      "conditions": [
+        {
+          "type": "palladium:ability_integer_property",
+          "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+          "ability": "chest_animation",
+          "property": "value",
+          "min": 1,
+          "max": 17
+        },
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.SecondaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/chest.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_thirty.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#CHEST.png"
+          }
+        ],
+        "variables": {
+          "CHEST": {
+            "type": "palladium:ability_integer_property",
+            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+            "ability": "chest_animation",
+            "property": "value",
+            "min": 0,
+            "max": 15
+          }
+        },
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_thirty_0_#CHEST"
+      },
+      "conditions": [
+        {
+          "type": "palladium:ability_integer_property",
+          "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+          "ability": "chest_animation",
+          "property": "value",
+          "min": 1,
+          "max": 17
+        },
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.TertiaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/chest.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/light/mark_86_0.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#CHEST.png"
+          }
+        ],
+        "variables": {
+          "CHEST": {
+            "type": "palladium:ability_integer_property",
+            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+            "ability": "chest_animation",
+            "property": "value",
+            "min": 0,
+            "max": 15
+          }
+        },
+        "output": "satsu_iron_man_addon:textures/models/iron_man/light/mark_86_0_0_#CHEST"
       },
       "render_type": "glow",
       "conditions": [
         {
           "type": "palladium:ability_integer_property",
           "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
-          "ability": "water_turbine",
+          "ability": "chest_animation",
           "property": "value",
-          "min": 13,
+          "min": 1,
           "max": 17
         },
         {
@@ -390,13 +444,18 @@
             }
           ]
         }
-      ]
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon_beam_core_color",
+        "fallback": 0
+      }
     },
     {
       "type": "geckolib:default",
       "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/left_arm.geo.json",
       "texture": {
-        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0.png",
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_primary.png",
         "transformers": [
           {
             "type": "palladium:alpha_mask",
@@ -413,7 +472,7 @@
             "max": 18
           }
         },
-        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_left_arm/iron_man_suit_86_0_#LEFT_ARM"
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_left_arm/iron_man_suit_86_primary_0_#LEFT_ARM"
       },
       "conditions": [
         {
@@ -447,7 +506,136 @@
             }
           ]
         }
-      ]
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.PrimaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/left_arm.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_secondary.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#LEFT_ARM.png"
+          }
+        ],
+        "variables": {
+          "LEFT_ARM": {
+            "type": "palladium:ability_integer_property",
+            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+            "ability": "left_arm_animation",
+            "property": "value",
+            "min": 0,
+            "max": 18
+          }
+        },
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_left_arm/iron_man_suit_86_secondary_0_#LEFT_ARM"
+      },
+      "conditions": [
+        {
+          "type": "palladium:ability_integer_property",
+          "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+          "ability": "left_arm_animation",
+          "property": "value",
+          "min": 1,
+          "max": 18
+        },
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.SecondaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/left_arm.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_thirty.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#LEFT_ARM.png"
+          }
+        ],
+        "variables": {
+          "LEFT_ARM": {
+            "type": "palladium:ability_integer_property",
+            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+            "ability": "left_arm_animation",
+            "property": "value",
+            "min": 0,
+            "max": 18
+          }
+        },
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_left_arm/iron_man_suit_86_thirty_0_#LEFT_ARM"
+      },
+      "conditions": [
+        {
+          "type": "palladium:ability_integer_property",
+          "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+          "ability": "left_arm_animation",
+          "property": "value",
+          "min": 1,
+          "max": 18
+        },
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.TertiaryColour",
+        "fallback": 0
+      }
     },
     {
       "type": "geckolib:default",
@@ -520,13 +708,18 @@
             }
           ]
         }
-      ]
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon_beam_core_color",
+        "fallback": 0
+      }
     },
     {
       "type": "geckolib:default",
       "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/left_leg.geo.json",
       "texture": {
-        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0.png",
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_primary.png",
         "transformers": [
           {
             "type": "palladium:alpha_mask",
@@ -543,7 +736,7 @@
             "max": 18
           }
         },
-        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_left_leg/iron_man_suit_86_0_#LEFT_LEG"
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_left_leg/iron_man_suit_86_primary_0_#LEFT_LEG"
       },
       "conditions": [
         {
@@ -577,7 +770,136 @@
             }
           ]
         }
-      ]
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.PrimaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/left_leg.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_secondary.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#LEFT_LEG.png"
+          }
+        ],
+        "variables": {
+          "LEFT_LEG": {
+            "type": "palladium:ability_integer_property",
+            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+            "ability": "left_leg_animation",
+            "property": "value",
+            "min": 0,
+            "max": 18
+          }
+        },
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_left_leg/iron_man_suit_86_secondary_0_#LEFT_LEG"
+      },
+      "conditions": [
+        {
+          "type": "palladium:ability_integer_property",
+          "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+          "ability": "left_leg_animation",
+          "property": "value",
+          "min": 1,
+          "max": 18
+        },
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.SecondaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/left_leg.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_thirty.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#LEFT_LEG.png"
+          }
+        ],
+        "variables": {
+          "LEFT_LEG": {
+            "type": "palladium:ability_integer_property",
+            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+            "ability": "left_leg_animation",
+            "property": "value",
+            "min": 0,
+            "max": 18
+          }
+        },
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_left_leg/iron_man_suit_86_thirty_0_#LEFT_LEG"
+      },
+      "conditions": [
+        {
+          "type": "palladium:ability_integer_property",
+          "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+          "ability": "left_leg_animation",
+          "property": "value",
+          "min": 1,
+          "max": 18
+        },
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.TertiaryColour",
+        "fallback": 0
+      }
     },
     {
       "type": "geckolib:default",
@@ -650,13 +972,18 @@
             }
           ]
         }
-      ]
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon_beam_core_color",
+        "fallback": 0
+      }
     },
     {
       "type": "geckolib:default",
       "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/left_shoulder.geo.json",
       "texture": {
-        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0.png",
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_primary.png",
         "transformers": [
           {
             "type": "palladium:alpha_mask",
@@ -673,7 +1000,7 @@
             "max": 18
           }
         },
-        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_left_shoulder/iron_man_suit_86_0_#LEFT_SHOULDER"
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_left_shoulder/iron_man_suit_86_primary_0_#LEFT_SHOULDER"
       },
       "conditions": [
         {
@@ -707,7 +1034,136 @@
             }
           ]
         }
-      ]
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.PrimaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/left_shoulder.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_secondary.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#LEFT_SHOULDER.png"
+          }
+        ],
+        "variables": {
+          "LEFT_SHOULDER": {
+            "type": "palladium:ability_integer_property",
+            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+            "ability": "left_shoulder_animation",
+            "property": "value",
+            "min": 0,
+            "max": 18
+          }
+        },
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_left_shoulder/iron_man_suit_86_secondary_0_#LEFT_SHOULDER"
+      },
+      "conditions": [
+        {
+          "type": "palladium:ability_integer_property",
+          "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+          "ability": "left_shoulder_animation",
+          "property": "value",
+          "min": 1,
+          "max": 18
+        },
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.SecondaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/left_shoulder.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_thirty.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#LEFT_SHOULDER.png"
+          }
+        ],
+        "variables": {
+          "LEFT_SHOULDER": {
+            "type": "palladium:ability_integer_property",
+            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+            "ability": "left_shoulder_animation",
+            "property": "value",
+            "min": 0,
+            "max": 18
+          }
+        },
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_left_shoulder/iron_man_suit_86_thirty_0_#LEFT_SHOULDER"
+      },
+      "conditions": [
+        {
+          "type": "palladium:ability_integer_property",
+          "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+          "ability": "left_shoulder_animation",
+          "property": "value",
+          "min": 1,
+          "max": 18
+        },
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.TertiaryColour",
+        "fallback": 0
+      }
     },
     {
       "type": "geckolib:default",
@@ -780,13 +1236,18 @@
             }
           ]
         }
-      ]
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon_beam_core_color",
+        "fallback": 0
+      }
     },
     {
       "type": "geckolib:default",
       "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/right_arm.geo.json",
       "texture": {
-        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0.png",
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_primary.png",
         "transformers": [
           {
             "type": "palladium:alpha_mask",
@@ -803,7 +1264,7 @@
             "max": 18
           }
         },
-        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_right_arm/iron_man_suit_86_0_#RIGHT_ARM"
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_right_arm/iron_man_suit_86_primary_0_#RIGHT_ARM"
       },
       "conditions": [
         {
@@ -837,7 +1298,136 @@
             }
           ]
         }
-      ]
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.PrimaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/right_arm.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_secondary.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#RIGHT_ARM.png"
+          }
+        ],
+        "variables": {
+          "RIGHT_ARM": {
+            "type": "palladium:ability_integer_property",
+            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+            "ability": "right_arm_animation",
+            "property": "value",
+            "min": 0,
+            "max": 18
+          }
+        },
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_right_arm/iron_man_suit_86_secondary_0_#RIGHT_ARM"
+      },
+      "conditions": [
+        {
+          "type": "palladium:ability_integer_property",
+          "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+          "ability": "right_arm_animation",
+          "property": "value",
+          "min": 1,
+          "max": 18
+        },
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.SecondaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/right_arm.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_thirty.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#RIGHT_ARM.png"
+          }
+        ],
+        "variables": {
+          "RIGHT_ARM": {
+            "type": "palladium:ability_integer_property",
+            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+            "ability": "right_arm_animation",
+            "property": "value",
+            "min": 0,
+            "max": 18
+          }
+        },
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_right_arm/iron_man_suit_86_thirty_0_#RIGHT_ARM"
+      },
+      "conditions": [
+        {
+          "type": "palladium:ability_integer_property",
+          "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+          "ability": "right_arm_animation",
+          "property": "value",
+          "min": 1,
+          "max": 18
+        },
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.TertiaryColour",
+        "fallback": 0
+      }
     },
     {
       "type": "geckolib:default",
@@ -910,13 +1500,18 @@
             }
           ]
         }
-      ]
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon_beam_core_color",
+        "fallback": 0
+      }
     },
     {
       "type": "geckolib:default",
       "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/right_leg.geo.json",
       "texture": {
-        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0.png",
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_primary.png",
         "transformers": [
           {
             "type": "palladium:alpha_mask",
@@ -933,7 +1528,7 @@
             "max": 18
           }
         },
-        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_right_leg/iron_man_suit_86_0_#RIGHT_LEG"
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_right_leg/iron_man_suit_86_primary_0_#RIGHT_LEG"
       },
       "conditions": [
         {
@@ -967,7 +1562,136 @@
             }
           ]
         }
-      ]
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.PrimaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/right_leg.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_secondary.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#RIGHT_LEG.png"
+          }
+        ],
+        "variables": {
+          "RIGHT_LEG": {
+            "type": "palladium:ability_integer_property",
+            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+            "ability": "right_leg_animation",
+            "property": "value",
+            "min": 0,
+            "max": 18
+          }
+        },
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_right_leg/iron_man_suit_86_secondary_0_#RIGHT_LEG"
+      },
+      "conditions": [
+        {
+          "type": "palladium:ability_integer_property",
+          "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+          "ability": "right_leg_animation",
+          "property": "value",
+          "min": 1,
+          "max": 18
+        },
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.SecondaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/right_leg.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_thirty.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#RIGHT_LEG.png"
+          }
+        ],
+        "variables": {
+          "RIGHT_LEG": {
+            "type": "palladium:ability_integer_property",
+            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+            "ability": "right_leg_animation",
+            "property": "value",
+            "min": 0,
+            "max": 18
+          }
+        },
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_right_leg/iron_man_suit_86_thirty_0_#RIGHT_LEG"
+      },
+      "conditions": [
+        {
+          "type": "palladium:ability_integer_property",
+          "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+          "ability": "right_leg_animation",
+          "property": "value",
+          "min": 1,
+          "max": 18
+        },
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.TertiaryColour",
+        "fallback": 0
+      }
     },
     {
       "type": "geckolib:default",
@@ -1040,13 +1764,18 @@
             }
           ]
         }
-      ]
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon_beam_core_color",
+        "fallback": 0
+      }
     },
     {
       "type": "geckolib:default",
       "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/right_shoulder.geo.json",
       "texture": {
-        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0.png",
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_primary.png",
         "transformers": [
           {
             "type": "palladium:alpha_mask",
@@ -1063,7 +1792,7 @@
             "max": 18
           }
         },
-        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_right_shoulder/iron_man_suit_86_0_#RIGHT_SHOULDER"
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_right_shoulder/iron_man_suit_86_primary_0_#RIGHT_SHOULDER"
       },
       "conditions": [
         {
@@ -1097,7 +1826,136 @@
             }
           ]
         }
-      ]
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.PrimaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/right_shoulder.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_secondary.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#RIGHT_SHOULDER.png"
+          }
+        ],
+        "variables": {
+          "RIGHT_SHOULDER": {
+            "type": "palladium:ability_integer_property",
+            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+            "ability": "right_shoulder_animation",
+            "property": "value",
+            "min": 0,
+            "max": 18
+          }
+        },
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_right_shoulder/iron_man_suit_86_secondary_0_#RIGHT_SHOULDER"
+      },
+      "conditions": [
+        {
+          "type": "palladium:ability_integer_property",
+          "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+          "ability": "right_shoulder_animation",
+          "property": "value",
+          "min": 1,
+          "max": 18
+        },
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.SecondaryColour",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "geckolib:default",
+      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/each_part/right_shoulder.geo.json",
+      "texture": {
+        "base": "satsu_iron_man_addon:textures/models/iron_man/no_light/mark_86_0_thirty.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/ensamble/nano_armor/transformation_#RIGHT_SHOULDER.png"
+          }
+        ],
+        "variables": {
+          "RIGHT_SHOULDER": {
+            "type": "palladium:ability_integer_property",
+            "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+            "ability": "right_shoulder_animation",
+            "property": "value",
+            "min": 0,
+            "max": 18
+          }
+        },
+        "output": "satsu_iron_man_addon:textures/models/iron_man/no_light_right_shoulder/iron_man_suit_86_thirty_0_#RIGHT_SHOULDER"
+      },
+      "conditions": [
+        {
+          "type": "palladium:ability_integer_property",
+          "power": "satsu_iron_man_addon:iron_man/marks/mark_86/main",
+          "ability": "right_shoulder_animation",
+          "property": "value",
+          "min": 1,
+          "max": 18
+        },
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon.TertiaryColour",
+        "fallback": 0
+      }
     },
     {
       "type": "geckolib:default",
@@ -1170,7 +2028,12 @@
             }
           ]
         }
-      ]
+      ],
+      "tint": {
+        "type": "palladium:integer_property",
+        "property": "satsu_iron_man_addon_beam_core_color",
+        "fallback": 0
+      }
     },
     {
       "type": "geckolib:default",
