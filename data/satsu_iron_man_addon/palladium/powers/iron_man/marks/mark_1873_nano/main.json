@@ -10988,6 +10988,57 @@
             ]
           }
         },
+        "missiles.open": {
+          "type": "geckolib:render_layer_animation",
+          "hidden": true,
+          "hidden_in_bar": true,
+          "render_layer": "satsu_iron_man_addon:armor_things/iron_man/marks/mark_1873_nano/armor_stuff/missiles/main",
+          "controller": "missiles",
+          "animation_trigger": "open",
+          "conditions": {
+            "enabling": [
+              {
+                "type": "palladium:ability_enabled",
+                "ability": "nano_group.nano_fireworks.main"
+              },
+              {
+                "type": "palladium:ability_integer_property",
+                "ability": "nano_group.nano_fireworks.main",
+                "property": "value",
+                "min": 2,
+                "max": 2
+              }
+            ]
+          }
+        },
+        "missiles.close": {
+          "type": "geckolib:render_layer_animation",
+          "hidden": true,
+          "hidden_in_bar": true,
+          "render_layer": "satsu_iron_man_addon:armor_things/iron_man/marks/mark_1873_nano/armor_stuff/missiles/main",
+          "controller": "missiles",
+          "animation_trigger": "close",
+          "conditions": {
+            "enabling": [
+              {
+                "type": "palladium:not",
+                "conditions": [
+                  {
+                    "type": "palladium:ability_enabled",
+                    "ability": "nano_group.nano_fireworks.main"
+                  }
+                ]
+              },
+              {
+                "type": "palladium:ability_integer_property",
+                "ability": "nano_group.nano_fireworks.main",
+                "property": "value",
+                "min": 8,
+                "max": 8
+              }
+            ]
+          }
+        },
         "back": {
           "type": "palladium:animation_timer",
           "icon": "satsu_iron_man_addon:textures/gui/armors/fire_work.png",
