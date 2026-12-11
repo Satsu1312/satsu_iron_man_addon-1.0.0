@@ -14115,15 +14115,14 @@
     "spinjitzu": {
       "main": {
         "type": "palladium:render_layer",
-        "icon": "minecraft:blaze_rod",
-        "title": "null",
-        "bar_color": "light_gray",
-        "hidden": true,
+        "icon": "satsu_iron_man_addon:textures/gui/armors/marks_abilities/dragon/spinjitzu.png",
+        "title": { "translate": "ability.title.satsu.spinjitzu" },
+        "description": { "translate": "description.satsu.spinjitzu" },
+        "hidden": false,
         "hidden_in_bar": false,
+        "gui_position": [-1, -4],
         "list_index": 12,
-        "gui_position": "null",
         "gui_frame_type": "task",
-        "description": "null",
         "render_layer": "satsu_iron_man_addon:armor_things/iron_man/marks/dragon_armor/spinjitzu/main",
         "conditions": {
           "enabling": [
@@ -14136,6 +14135,48 @@
             }
           ],
           "unlocking": [
+            {
+              "type": "satsu_iron_man_addon:slot_nbt_range_check",
+              "slot": "curios:tecnology_armor",
+              "nbtKey": "Energy",
+              "min": 1,
+              "max": 2147483647
+            },
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "armor"
+            },
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_armor_activated",
+              "comparator": "equals",
+              "compare_to": "on"
+            },
+            {
+              "type": "palladium:or",
+              "conditions": [
+                {
+                  "type": "palladium:ability_integer_property",
+                  "ability": "right_leg_animation",
+                  "property": "value",
+                  "min": 17,
+                  "max": 17
+                },
+                {
+                  "type": "palladium:ability_integer_property",
+                  "ability": "left_leg_animation",
+                  "property": "value",
+                  "min": 17,
+                  "max": 17
+                }
+              ]
+            },
+            {
+              "type": "satsu_iron_man_addon:armor_durability",
+              "slot": "tecnology_armor",
+              "divider": 5,
+              "operation_type": ">"
+            },
             {
               "type": "palladium:not",
               "conditions": [
