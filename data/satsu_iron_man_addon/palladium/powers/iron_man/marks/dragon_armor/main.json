@@ -5455,7 +5455,8 @@
           "nano_group.nano_weapons_wheel.nano_rial",
           "nano_group.nano_weapons_wheel.grab_cannon",
           "nano_group.nano_weapons_wheel.water_movement",
-          "weapons_wheel.flight_unlock"
+          "weapons_wheel.flight_unlock",
+          "weapons_wheel.stabilizer.main"
         ],
         "texture": "null",
         "disable_mouse_scrolling": false,
@@ -5848,6 +5849,103 @@
               "operation_type": ">"
             }
           ]
+        }
+      },
+      "stabilizer": {
+        "main": {
+          "type": "palladium:dummy",
+          "icon": "satsu_iron_man_addon:textures/gui/armors/abilities/model_75/stabilizer_boost.png",
+          "title": {
+            "translate": "ability.title.satsu.model.75_stabilier_boost"
+          },
+          "description": {
+            "translate": "description.satsu.model_75_stabilier_boost"
+          },
+          "hidden": false,
+          "hidden_in_bar": false,
+          "gui_position": [1, -4],
+          "conditions": {
+            "enabling": [
+              {
+                "type": "palladium:ability_wheel",
+                "cooldown": 0
+              }
+            ],
+            "unlocking": [
+              {
+                "type": "palladium:ability_unlocked",
+                "ability": "wings.main"
+              },
+              {
+                "type": "satsu_iron_man_addon:armor_durability",
+                "slot": "tecnology_armor",
+                "divider": 5,
+                "operation_type": ">"
+              }
+            ]
+          }
+        },
+        "boost_off": {
+          "type": "satsu_iron_man_addon:set_property_string",
+          "hidden": true,
+          "hidden_in_bar": true,
+          "name": "satsu_iron_man_addon_dragon_wings_flight_boost",
+          "test_value": "off",
+          "conditions": {
+            "enabling": [
+              {
+                "type": "palladium:ability_enabled",
+                "ability": "weapons_wheel.stabilizer.main"
+              },
+              {
+                "type": "palladium:string_property",
+                "property": "satsu_iron_man_addon_dragon_wings_flight_boost",
+                "comparator": "equals",
+                "compare_to": "on"
+              },
+              {
+                "type": "palladium:not",
+                "conditions": [
+                  {
+                    "type": "palladium:ability_enabled",
+                    "ability": "weapons_wheel.stabilizer.boost_on"
+                  }
+                ]
+              }
+            ],
+            "unlocking": []
+          }
+        },
+        "boost_on": {
+          "type": "satsu_iron_man_addon:set_property_string",
+          "hidden": true,
+          "hidden_in_bar": true,
+          "name": "satsu_iron_man_addon_dragon_wings_flight_boost",
+          "test_value": "on",
+          "conditions": {
+            "enabling": [
+              {
+                "type": "palladium:ability_enabled",
+                "ability": "weapons_wheel.stabilizer.main"
+              },
+              {
+                "type": "palladium:string_property",
+                "property": "satsu_iron_man_addon_dragon_wings_flight_boost",
+                "comparator": "equals",
+                "compare_to": "off"
+              },
+              {
+                "type": "palladium:not",
+                "conditions": [
+                  {
+                    "type": "palladium:ability_enabled",
+                    "ability": "weapons_wheel.stabilizer.boost_off"
+                  }
+                ]
+              }
+            ],
+            "unlocking": []
+          }
         }
       }
     },
@@ -16047,6 +16145,233 @@
               "ignore_powers": ["fsang:space_power", "fsang_hero:dampened"]
             }
           ]
+        }
+      },
+      "boost": {
+        "main": {
+          "type": "palladium:animation_timer",
+          "hidden": true,
+          "hidden_in_bar": true,
+          "start_value": 0,
+          "max_value": 4,
+          "conditions": {
+            "enabling": [
+              {
+                "type": "palladium:ability_unlocked",
+                "ability": "armor"
+              },
+              {
+                "type": "palladium:ability_unlocked",
+                "ability": "wings.main"
+              },
+              {
+                "type": "palladium:or",
+                "conditions": [
+                  {
+                    "type": "palladium:and",
+                    "conditions": [
+                      {
+                        "type": "palladium:is_hovering_or_flying"
+                      },
+                      {
+                        "type": "palladium:is_fast_flying"
+                      },
+                      {
+                        "type": "palladium:string_property",
+                        "property": "satsu_iron_man_addon_dragon_wings_flight_boost",
+                        "comparator": "equals",
+                        "compare_to": "on"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "palladium:and",
+                    "conditions": [
+                      {
+                        "type": "palladium:ability_enabled",
+                        "ability": "water_movement"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "palladium:string_property",
+                "property": "satsu_iron_man_addon_armor_activated",
+                "comparator": "equals",
+                "compare_to": "on"
+              },
+              {
+                "type": "palladium:ability_integer_property",
+                "ability": "chest_animation",
+                "property": "value",
+                "min": 17,
+                "max": 17
+              },
+              {
+                "type": "palladium:string_property",
+                "property": "satsu_iron_man_addon.chest",
+                "comparator": "equals",
+                "compare_to": "on"
+              }
+            ]
+          }
+        },
+        "boost.stat": {
+          "type": "satsu_iron_man_addon:property_stat_modifier",
+          "hidden": true,
+          "hidden_in_bar": true,
+          "property_value": "satsu_iron_man_flight_speed_choose",
+          "Division_Amount": "120",
+          "Attribute_Type": "palladium:flight_speed",
+          "UUID": "2b073566-beb6-4be4-8717-7715041aaedb",
+          "gui_position": [1, 0.5],
+          "conditions": {
+            "enabling": [
+              {
+                "type": "palladium:ability_enabled",
+                "ability": "wings.boost.main"
+              }
+            ]
+          }
+        },
+        "open_velocity_chest": {
+          "type": "geckolib:render_layer_animation",
+          "hidden": true,
+          "hidden_in_bar": false,
+          "render_layer": "satsu_iron_man_addon:armor_things/iron_man/marks/dragon_armor/armor/main",
+          "controller": "boost",
+          "animation_trigger": "boost_on",
+          "conditions": {
+            "enabling": [
+              {
+                "type": "palladium:ability_enabled",
+                "power": "null",
+                "ability": "wings.boost.main"
+              },
+              {
+                "type": "palladium:animation_timer_ability",
+                "power": "null",
+                "ability": "wings.boost.main",
+                "min": 2,
+                "max": 2
+              }
+            ],
+            "unlocking": [
+              {
+                "type": "satsu_iron_man_addon:armor_durability",
+                "slot": "tecnology_armor",
+                "divider": 5,
+                "operation_type": ">"
+              }
+            ]
+          }
+        },
+        "open_velocity_flames": {
+          "type": "geckolib:render_layer_animation",
+          "hidden": true,
+          "hidden_in_bar": false,
+          "render_layer": "satsu_iron_man_addon:armor_things/iron_man/marks/model_75/flames/main",
+          "controller": "wings",
+          "animation_trigger": "open_velocity",
+          "conditions": {
+            "enabling": [
+              {
+                "type": "palladium:ability_enabled",
+                "power": "null",
+                "ability": "wings.boost.main"
+              },
+              {
+                "type": "palladium:animation_timer_ability",
+                "power": "null",
+                "ability": "wings.boost.main",
+                "min": 2,
+                "max": 2
+              }
+            ],
+            "unlocking": [
+              {
+                "type": "satsu_iron_man_addon:armor_durability",
+                "slot": "tecnology_armor",
+                "divider": 5,
+                "operation_type": ">"
+              }
+            ]
+          }
+        },
+        "close_velocity_chest": {
+          "type": "geckolib:render_layer_animation",
+          "hidden": true,
+          "hidden_in_bar": false,
+          "render_layer": "satsu_iron_man_addon:armor_things/iron_man/marks/dragon_armor/armor/main",
+          "controller": "boost",
+          "animation_trigger": "boost_off",
+          "conditions": {
+            "enabling": [
+              {
+                "type": "palladium:not",
+                "conditions": [
+                  {
+                    "type": "palladium:ability_enabled",
+                    "power": "null",
+                    "ability": "wings.boost.main"
+                  }
+                ]
+              },
+              {
+                "type": "palladium:animation_timer_ability",
+                "power": "null",
+                "ability": "wings.boost.main",
+                "min": 2,
+                "max": 2
+              }
+            ],
+            "unlocking": [
+              {
+                "type": "satsu_iron_man_addon:armor_durability",
+                "slot": "tecnology_armor",
+                "divider": 5,
+                "operation_type": ">"
+              }
+            ]
+          }
+        },
+        "close_velocity_flames": {
+          "type": "geckolib:render_layer_animation",
+          "hidden": true,
+          "hidden_in_bar": false,
+          "render_layer": "satsu_iron_man_addon:armor_things/iron_man/marks/model_75/flames/main",
+          "controller": "wings",
+          "animation_trigger": "close_velocity",
+          "conditions": {
+            "enabling": [
+              {
+                "type": "palladium:not",
+                "conditions": [
+                  {
+                    "type": "palladium:ability_enabled",
+                    "power": "null",
+                    "ability": "wings.boost.main"
+                  }
+                ]
+              },
+              {
+                "type": "palladium:animation_timer_ability",
+                "power": "null",
+                "ability": "wings.boost.main",
+                "min": 2,
+                "max": 2
+              }
+            ],
+            "unlocking": [
+              {
+                "type": "satsu_iron_man_addon:armor_durability",
+                "slot": "tecnology_armor",
+                "divider": 5,
+                "operation_type": ">"
+              }
+            ]
+          }
         }
       }
     },
