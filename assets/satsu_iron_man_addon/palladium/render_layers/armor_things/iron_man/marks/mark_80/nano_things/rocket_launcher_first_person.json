@@ -5,7 +5,7 @@
       "type": "geckolib:default",
       "model": "satsu_iron_man_addon:geo/armor_models/iron_man/nano_armors/each_arms/right/rocket_launcher_first_person.geo.json",
       "texture": {
-        "base": "satsu_iron_man_addon:textures/models/iron_man/nano_stuff/nano_rocket_launcher/no_light/mark_80_0_primary.png",
+        "base": "satsu_iron_man_addon:textures/models/armor_stuff/first_person_rockets/main.png",
         "transformers": [
           {
             "type": "palladium:alpha_mask",
@@ -16,24 +16,56 @@
           "TIMER": {
             "type": "palladium:ability_integer_property",
             "power": "satsu_iron_man_addon:iron_man/marks/mark_80/main",
-            "ability": "rocket",
+            "ability": "nano_group.nano_rockets.main",
             "property": "value",
             "min": 0,
             "max": 5
           }
         },
-        "output": "satsu_iron_man_addon:textures/models/iron_man/nano_stuff/nano_rocket_launcher_first_person/right/no_light/iron_man_suit_80_primary_#TIMER"
+        "output": "satsu_iron_man_addon:textures/models/armor_stuff/first_person_rockets/dragon_armor/main_#TIMER"
       },
-      "first_person_conditions": true,
-      "third_person_conditions": false,
+      "animation_file": "satsu_iron_man_addon:animations/armor_system/main_animation.geo.json",
+      "animation_controller": [
+        {
+          "name": "first_person_rocket",
+          "transition_tick_time": 10,
+          "triggers": {
+            "first_person_rocket.open": "first_person_rocket.open",
+            "first_person_rocket.close": "first_person_rocket.close"
+          }
+        }
+      ],
       "conditions": [
         {
           "type": "palladium:ability_integer_property",
           "power": "satsu_iron_man_addon:iron_man/marks/mark_80/main",
-          "ability": "rocket",
+          "ability": "nano_group.nano_rockets.main",
           "property": "value",
           "min": 1,
           "max": 20
+        },
+        {
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
         }
       ],
       "tint": {
@@ -46,83 +78,64 @@
       "type": "geckolib:default",
       "model": "satsu_iron_man_addon:geo/armor_models/iron_man/nano_armors/each_arms/right/rocket_launcher_first_person.geo.json",
       "texture": {
-        "base": "satsu_iron_man_addon:textures/models/iron_man/nano_stuff/nano_rocket_launcher/no_light/mark_80_0_secondary.png",
+        "base": "satsu_iron_man_addon:textures/models/armor_stuff/first_person_rockets/gray.png",
         "transformers": [
-          {
-            "type": "palladium:alpha_mask",
-            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/nano_things/rocket_launcher/rocket_launcher_#TIMER.png"
-          }
         ],
         "variables": {
           "TIMER": {
             "type": "palladium:ability_integer_property",
             "power": "satsu_iron_man_addon:iron_man/marks/mark_80/main",
-            "ability": "rocket",
+            "ability": "nano_group.nano_rockets.main",
             "property": "value",
             "min": 0,
             "max": 5
           }
-        },
-        "output": "satsu_iron_man_addon:textures/models/iron_man/nano_stuff/nano_rocket_launcher_first_person/right/no_light/iron_man_suit_80_secondary_#TIMER"
+        }
       },
-      "first_person_conditions": true,
-      "third_person_conditions": false,
+      "animation_file": "satsu_iron_man_addon:animations/armor_system/main_animation.geo.json",
+      "animation_controller": [
+        {
+          "name": "first_person_rocket",
+          "transition_tick_time": 10,
+          "triggers": {
+            "first_person_rocket.open": "first_person_rocket.open",
+            "first_person_rocket.close": "first_person_rocket.close"
+          }
+        }
+      ],
       "conditions": [
         {
           "type": "palladium:ability_integer_property",
           "power": "satsu_iron_man_addon:iron_man/marks/mark_80/main",
-          "ability": "rocket",
+          "ability": "nano_group.nano_rockets.main",
           "property": "value",
           "min": 1,
           "max": 20
-        }
-      ],
-      "tint": {
-        "type": "palladium:integer_property",
-        "property": "satsu_iron_man_addon.SecondaryColour",
-        "fallback": 0
-      }
-    },
-    {
-      "type": "geckolib:default",
-      "model": "satsu_iron_man_addon:geo/armor_models/iron_man/nano_armors/each_arms/right/rocket_launcher_first_person.geo.json",
-      "texture": {
-        "base": "satsu_iron_man_addon:textures/models/iron_man/nano_stuff/nano_rocket_launcher/no_light/mark_80_0_thirty.png",
-        "transformers": [
-          {
-            "type": "palladium:alpha_mask",
-            "mask": "satsu_iron_man_addon:textures/models/alpha_masks/armors/nano_things/rocket_launcher/rocket_launcher_#TIMER.png"
-          }
-        ],
-        "variables": {
-          "TIMER": {
-            "type": "palladium:ability_integer_property",
-            "power": "satsu_iron_man_addon:iron_man/marks/mark_80/main",
-            "ability": "rocket",
-            "property": "value",
-            "min": 0,
-            "max": 5
-          }
         },
-        "output": "satsu_iron_man_addon:textures/models/iron_man/nano_stuff/nano_rocket_launcher_first_person/right/no_light/iron_man_suit_80_thirty_#TIMER"
-      },
-      "first_person_conditions": true,
-      "third_person_conditions": false,
-      "conditions": [
         {
-          "type": "palladium:ability_integer_property",
-          "power": "satsu_iron_man_addon:iron_man/marks/mark_80/main",
-          "ability": "rocket",
-          "property": "value",
-          "min": 1,
-          "max": 20
+          "type": "palladium:not",
+          "conditions": [
+            {
+              "type": "palladium:and",
+              "conditions": [
+                {
+                  "type": "palladium:item_in_slot",
+                  "item": {
+                    "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                  },
+                  "slot": "curios:hulkbuster_armor"
+                },
+                {
+                  "type": "palladium:string_property",
+                  "property": "satsu_iron_man_addon_transform_hulkbusters",
+                  "comparator": "equals",
+                  "compare_to": "on"
+                }
+              ]
+            }
+          ]
         }
-      ],
-      "tint": {
-        "type": "palladium:integer_property",
-        "property": "satsu_iron_man_addon.TertiaryColour",
-        "fallback": 0
-      }
+      ]
     }
   ]
 }
