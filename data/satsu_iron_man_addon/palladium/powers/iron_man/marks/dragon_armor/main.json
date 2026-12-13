@@ -303,10 +303,36 @@
                 "type": "palladium:or",
                 "conditions": [
                   {
+                    "type": "satsu_iron_man_addon:uuid_nbt_check",
+                    "slot": "curios:tecnology_armor",
+                    "nbtKey": "locked_uuid",
+                    "nbtValue": "Active",
+                    "mode": "notEquals",
+                    "usePlayerUUID": "true"
+                  },
+                  {
                     "type": "palladium:string_property",
                     "property": "satsu_iron_man_addon_armor_recharge_mode",
                     "comparator": "equals",
                     "compare_to": "on"
+                  },
+                  {
+                    "type": "palladium:and",
+                    "conditions": [
+                      {
+                        "type": "palladium:item_in_slot",
+                        "item": {
+                          "tag": "satsu_iron_man_addon:armors/iron_man/hulkbusters/main"
+                        },
+                        "slot": "curios:hulkbuster_armor"
+                      },
+                      {
+                        "type": "palladium:string_property",
+                        "property": "satsu_iron_man_addon_transform_hulkbusters",
+                        "comparator": "equals",
+                        "compare_to": "on"
+                      }
+                    ]
                   },
                   {
                     "type": "palladium:has_tag",
@@ -8783,6 +8809,13 @@
                 "ability": "nano_group.nano_weapons_wheel.main"
               },
               {
+                "type": "palladium:ability_integer_property",
+                "ability": "right_arm_animation",
+                "property": "value",
+                "min": 17,
+                "max": 17
+              },
+              {
                 "type": "palladium:not",
                 "conditions": [
                   {
@@ -13496,6 +13529,25 @@
                 "ability": "armor"
               },
               {
+                "type": "palladium:ability_integer_property",
+                "ability": "chest_animation",
+                "property": "value",
+                "min": 17,
+                "max": 17
+              },
+              {
+                "type": "palladium:string_property",
+                "property": "satsu_iron_man_addon.right_shoulder",
+                "comparator": "equals",
+                "compare_to": "on"
+              },
+              {
+                "type": "palladium:string_property",
+                "property": "satsu_iron_man_addon.left_shoulder",
+                "comparator": "equals",
+                "compare_to": "on"
+              },
+              {
                 "type": "palladium:ability_unlocked",
                 "ability": "nano_group.nano_weapons_wheel.main"
               },
@@ -16610,6 +16662,79 @@
               "nbtKey": "Energy",
               "min": 0,
               "max": 2147483647
+            }
+          ],
+          "unlocking": []
+        }
+      }
+    },
+    "locking_uuid": {
+      "set_uuid": {
+        "type": "satsu_iron_man_addon:uuid_nbt_modifier",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "slot": "curios:tecnology_armor",
+        "nbtKey": "locked_uuid",
+        "usePlayerUUID": "true",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_armor_activated",
+              "comparator": "equals",
+              "compare_to": "on"
+            },
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_ia_uuid_lock",
+              "comparator": "equals",
+              "compare_to": "on"
+            },
+            {
+              "type": "palladium:not",
+              "conditions": [
+                {
+                  "type": "satsu_iron_man_addon:uuid_nbt_check",
+                  "slot": "curios:tecnology_armor",
+                  "nbtKey": "locked_uuid",
+                  "nbtValue": "Active",
+                  "mode": "exists",
+                  "usePlayerUUID": "true"
+                }
+              ]
+            }
+          ],
+          "unlocking": []
+        }
+      },
+      "remove_uuid": {
+        "type": "satsu_iron_man_addon:item_nbt_modifier",
+        "hidden": true,
+        "hidden_in_bar": true,
+        "slot": "curios:tecnology_armor",
+        "nbtKey": "locked_uuid",
+        "nbtValue": "remove",
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_armor_activated",
+              "comparator": "equals",
+              "compare_to": "on"
+            },
+            {
+              "type": "palladium:string_property",
+              "property": "satsu_iron_man_addon_ia_uuid_lock",
+              "comparator": "equals",
+              "compare_to": "off"
+            },
+            {
+              "type": "satsu_iron_man_addon:uuid_nbt_check",
+              "slot": "curios:tecnology_armor",
+              "nbtKey": "locked_uuid",
+              "nbtValue": "Active",
+              "mode": "exists",
+              "usePlayerUUID": "true"
             }
           ],
           "unlocking": []
