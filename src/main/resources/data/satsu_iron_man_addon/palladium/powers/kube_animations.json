@@ -1,0 +1,320 @@
+{
+  "name": "Force User",
+  "icon": "minecraft:arrow",
+  "abilities": {
+    "animation_falling": {
+      "type": "palladium:animation_timer",
+      "hidden": true,
+      "hidden_in_bar": false,
+      "list_index": 0,
+      "start_value": 0,
+      "max_value": 6,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "satsu_iron_man_addon:is_falling",
+            "distance": 25
+          }
+        ],
+        "unlocking": [
+          {
+            "type": "palladium:string_property",
+            "property": "satsu_iron_man_addon_armor_activated",
+            "comparator": "equals",
+            "compare_to": "on"
+          },
+          {
+            "type": "satsu_iron_man_addon:is_falling",
+            "distance": 5
+          }
+        ]
+      }
+    },
+    "animation_falling.command_land": {
+      "type": "satsu_iron_man_addon:command",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "first_tick_commands": ["tag @s add land_enabled"],
+      "last_tick_commands": [""],
+      "commands": [""],
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:animation_timer_ability",
+            "power": "null",
+            "ability": "animation_falling",
+            "min": 6,
+            "max": 6
+          }
+        ],
+        "unlocking": []
+      }
+    },
+    "fall_flying": {
+      "type": "palladium:animation_timer",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "start_value": 0,
+      "max_value": 6,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:string_property",
+            "property": "satsu_iron_man_addon_armor_activated",
+            "comparator": "equals",
+            "compare_to": "on"
+          },
+          {
+            "type": "palladium:or",
+            "conditions": [
+              {
+                "type": "palladium:has_tag",
+                "tag": "land_enabled"
+              },
+              {
+                "type": "palladium:and",
+                "conditions": [
+                  {
+                    "type": "palladium:or",
+                    "conditions": [
+                      {
+                        "type": "palladium:ability_integer_property",
+                        "power": "satsu_iron_man_addon:reactor_ark_power/main",
+                        "ability": "flight.fall.animation",
+                        "property": "value",
+                        "min": 44,
+                        "max": 50
+                      },
+                      {
+                        "type": "palladium:ability_integer_property",
+                        "power": "satsu_iron_man_addon:iron_heart/main_power/main",
+                        "ability": "flight.fall.animation",
+                        "property": "value",
+                        "min": 44,
+                        "max": 50
+                      },
+                      {
+                        "type": "palladium:ability_integer_property",
+                        "power": "satsu_iron_man_addon:iron_man/main_power/main",
+                        "ability": "flight.fall.animation",
+                        "property": "value",
+                        "min": 44,
+                        "max": 50
+                      },
+                      {
+                        "type": "palladium:ability_integer_property",
+                        "power": "satsu_iron_man_addon:war_machine/main_power/main",
+                        "ability": "flight.fall.animation",
+                        "property": "value",
+                        "min": 44,
+                        "max": 50
+                      }
+                    ]
+                  },
+                  {
+                    "type": "palladium:sprinting"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "palladium:on_ground"
+          },
+          {
+            "type": "palladium:not",
+            "conditions": [
+              {
+                "type": "palladium:command_result",
+                "command": "execute if entity @e[tag=sentinel,sort=nearest,distance=0..] if score @s grave.ID = @e[tag=sentinel,limit=1,sort=nearest] grave.ID"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "fall_flying.command_land": {
+      "type": "satsu_iron_man_addon:command",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "first_tick_commands": ["tag @s remove land_enabled"],
+      "last_tick_commands": [""],
+      "commands": [""],
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:animation_timer_ability",
+            "power": "null",
+            "ability": "fall_flying",
+            "min": 6,
+            "max": 6
+          }
+        ],
+        "unlocking": []
+      }
+    },
+    "slowness": {
+      "type": "satsu_iron_man_addon:command",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "first_tick_commands": [
+        "effect give @s minecraft:slowness infinite 255 true"
+      ],
+      "commands": [""],
+      "last_tick_commands": ["effect clear @s minecraft:slowness"],
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:and",
+            "conditions": [
+              {
+                "type": "palladium:or",
+                "conditions": [
+                  {
+                    "type": "palladium:and",
+                    "conditions": [
+                      {
+                        "type": "palladium:ability_integer_property",
+                        "power": "satsu_iron_man_addon:kube_animations",
+                        "ability": "fall_flying",
+                        "property": "value",
+                        "min": 1,
+                        "max": 6
+                      },
+                      {
+                        "type": "palladium:string_property",
+                        "property": "satsu_iron_man_addon_armor_activated",
+                        "comparator": "equals",
+                        "compare_to": "on"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "palladium:and",
+                    "conditions": [
+                      {
+                        "type": "palladium:or",
+                        "conditions": [
+                          {
+                            "type": "palladium:ability_integer_property",
+                            "power": "satsu_iron_man_addon:kube_animations",
+                            "ability": "armor_sentinel_anim",
+                            "property": "value",
+                            "min": 1,
+                            "max": 6
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "palladium:and",
+                    "conditions": [
+                      {
+                        "type": "palladium:ability_integer_property",
+                        "power": "satsu_iron_man_addon:ia_stuff/ia_voice_commands",
+                        "ability": "enabled_remote_slowness.timer",
+                        "property": "value",
+                        "min": 1,
+                        "max": 15
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "flight_animation_fast": {
+      "type": "palladium:animation_timer",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "start_value": 0,
+      "max_value": 3,
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:has_movement_input"
+          },
+          {
+            "type": "palladium:is_fast_flying"
+          },
+          {
+            "type": "palladium:is_hovering_or_flying"
+          },
+          {
+            "type": "palladium:not",
+            "conditions": [
+              {
+                "type": "palladium:or",
+                "conditions": [
+                  {
+                    "type": "palladium:ability_enabled",
+                    "power": "null",
+                    "ability": "personalization"
+                  },
+                  {
+                    "type": "palladium:ability_enabled",
+                    "power": "null",
+                    "ability": "personalization_armor"
+                  },
+                  {
+                    "type": "palladium:has_tag",
+                    "tag": "sel"
+                  },
+                  {
+                    "type": "palladium:has_tag",
+                    "tag": "ark.decharge"
+                  },
+                  {
+                    "type": "palladium:ability_enabled",
+                    "ability": "im_superior"
+                  },
+                  {
+                    "type": "palladium:ability_enabled",
+                    "power": "satsu_iron_man_addon:iron_man/marks/mark_1873_nano/main",
+                    "ability": "mark_1873.clap_smoke_hands"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "armor_sentinel_anim": {
+      "type": "palladium:animation_timer",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "start_value": 0,
+      "max_value": 6,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:or",
+            "conditions": [
+              {
+                "type": "palladium:ability_integer_property",
+                "power": "satsu_iron_man_addon:ia_stuff/ia",
+                "ability": "animation_timer_sentinel",
+                "property": "value",
+                "min": 2,
+                "max": 20
+              },
+              {
+                "type": "palladium:ability_integer_property",
+                "power": "satsu_iron_man_addon:ia_stuff/ia",
+                "ability": "animation_timer_kill_sentinel",
+                "property": "value",
+                "min": 1,
+                "max": 10
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
