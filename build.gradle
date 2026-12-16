@@ -1,0 +1,115 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+}
+
+group = mod_group_id
+version = mod_version
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+            arg "-mixin.config=${mod_id}.mixins.json"
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        client {
+            property 'forge.enabledGameTestNamespaces', mod_id
+        }
+
+        server {
+            property 'forge.enabledGameTestNamespaces', mod_id
+            args '--nogui'
+        }
+    }
+}
+
+repositories {
+    maven { url = 'https://maven.threetag.net' }
+    maven { url = 'https://maven.theillusivec4.top/' }
+    maven { url = 'https://maven.kosmx.dev/' }
+    flatDir { dirs 'libs' }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+
+    compileOnly fg.deobf("net.threetag:palladium-forge:${palladium_version}:forge@jar")
+    // palladium-4.5.10-dev no longer lists its nested PlayerAnimator, which ForgeGradle can't remap,
+    // so the remapped copy below gets loaded instead.
+    runtimeOnly fg.deobf("local:palladium:4.5.10-dev")
+    runtimeOnly fg.deobf("dev.kosmx.player-anim:player-animation-lib-forge:1.0.2-rc1+1.20@jar")
+    implementation fg.deobf("net.threetag:palladiumcore-forge:${palladiumcore_version}:forge@jar")
+
+    compileOnly fg.deobf("top.theillusivec4.curios:curios-forge:${curios_version}:api@jar")
+    runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:${curios_version}@jar")
+
+    // Jars copied from the game profile into libs/ so runClient starts with everything mods.toml requires.
+    // pehkui-3.8.2-dev drops its two ScreenHandlerMixin entries: they target a lambda whose parameter
+    // order changes when ForgeGradle recompiles Minecraft, which crashes the dev client.
+    def localMods = [
+            'geckolib:4.8.4', 'kubejs:2001.6.5', 'rhino:2001.2.3', 'architectury:9.2.14', 'pehkui:3.8.2-dev',
+            'gravecore:1.2.6', 'lodestone:1.6.4.1', 'packetfixer:3.3.2', 'corewithstuff:1.6'
+    ]
+    localMods.each { runtimeOnly fg.deobf("local:${it}") }
+    compileOnly fg.deobf("local:pehkui:3.8.2-dev")
+    compileOnly fg.deobf("local:geckolib:4.8.4")
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            forge_version_range    : forge_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/mods.toml']) {
+        expand replaceProperties
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : mod_authors,
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : mod_authors,
+                'MixinConfigs'            : "${mod_id}.mixins.json"
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
